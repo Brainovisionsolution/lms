@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 6 - Context Windows and Context Engineering | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 6: Part 6 &bull; Context Windows and Context Engineering</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-5/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 5 Review
+        </a>
+        
+        <a href="/agentic-ai/day-6/part7.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 7</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 6</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 6</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 6 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 33%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 05 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 06
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 06: Memory and Context Engineering
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Make AI agents retain, organise, retrieve and use relevant information across conversations and tasks.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 6</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Context Windows and Context Engineering
+        </h2>
+      </div>
+
+      <!-- 6.1 WHAT IS A CONTEXT WINDOW -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">6.1 What is a Context Window?</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          A <strong>context window</strong> is the maximum combined token budget that a Large Language Model can ingest and generate within a single API request cycle. It must accommodate system prompts, conversational history, retrieved memories, tool schemas, external documents, and the generated completion.
+        </p>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          A <strong>token</strong> is the fundamental atomic unit of text processed by an LLM (typically ~4 characters in English). A 10-word sentence does not equal 10 tokens; tokenization depends on sub-word algorithms such as Byte-Pair Encoding (BPE).
+        </p>
+
+        <!-- Image: ByteByteGo Context Engineering -->
+        <div class="my-6 rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img 
+            src="https://images.openai.com/static-rsc-4/5WDDuDdqobZCBPGpXnzqaT8gCfqGznhzhvN5yjsXZGdRa8RSUiIa6YuxhLTmI7kAxvbaS-8wl0VW5qKzUFhoGrHKZS_uKSPzV3Kraa70X6bi987cvUjoHwz5TiQ6e8VOTZFl-Xs_Xli1NF9jzK_56vWc1GF-_hYeK00Ye4bOBZM?purpose=inline" 
+            alt="A Guide to Context Engineering for LLMs" 
+            class="w-full h-auto object-cover"
+          >
+          <div class="p-3 bg-slate-50 border-t border-slate-200 text-sm text-slate-500 flex items-center justify-between">
+            <span>Figure 6.1: Context Engineering and Dynamic Token Budgeting for Enterprise LLM Systems (ByteByteGo)</span>
+            <a href="https://blog.bytebytego.com/p/a-guide-to-context-engineering-for?utm_source=chatgpt.com" target="_blank" rel="noopener" class="text-brand-600 hover:underline font-semibold">Source: blog.bytebytego.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6.2 VISUALIZING CONTEXT BUDGET -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">6.2 Illustrative Token Budget Allocation</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Consider an illustrative 16,000-token context budget. An enterprise context orchestrator must parcel out capacity deliberately:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-brand-50 text-blue-900 border-b border-slate-200">
+              <tr>
+                <th class="p-3 font-bold">Content Layer</th>
+                <th class="p-3 font-bold">Allocated Token Budget</th>
+                <th class="p-3 font-bold">Operational Purpose</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="p-3 font-semibold text-slate-900">System Instructions</td><td class="p-3 font-mono">1,000 tokens</td><td class="p-3">Core persona, behavioral boundaries, tool instructions</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Conversation History</td><td class="p-3 font-mono">4,000 tokens</td><td class="p-3">Recent message turns for dialogue continuity</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Retrieved Memories &amp; Knowledge</td><td class="p-3 font-mono">5,000 tokens</td><td class="p-3">User profile, semantic facts, retrieved documents</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Current User Request</td><td class="p-3 font-mono">1,000 tokens</td><td class="p-3">Immediate query and attached parameters</td></tr>
+              <tr><td class="p-3 font-semibold text-blue-900">Available Output Budget</td><td class="p-3 font-mono text-blue-900 font-bold">5,000 tokens</td><td class="p-3">Reserved headroom for complete model completion</td></tr>
+              <tr class="bg-slate-50 font-bold"><td class="p-3 text-slate-900">Total Window Budget</td><td class="p-3 font-mono text-slate-900">16,000 tokens</td><td class="p-3">Strict physical upper ceiling</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6.3 WHAT HAPPENS WHEN CONTEXT OVERFLOWS -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">6.3 The Consequences of Context Exhaustion</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900">
+            <span class="font-bold block mb-1">API Rejection</span>
+            <span>Provider HTTP 400 error: <code class="font-mono text-xs">maximum context length exceeded</code>.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+            <span class="font-bold block mb-1">Information Truncation</span>
+            <span>Older messages or retrieved facts are cut off, causing catastrophic amnesia.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-blue-900">
+            <span class="font-bold block mb-1">Lost in the Middle</span>
+            <span>Attention attenuation where the model forgets facts positioned in the middle of long contexts.</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 space-y-2">
+          <h4 class="font-bold text-blue-900 text-sm">6.4 Prompt Engineering vs Context Engineering</h4>
+          <p>
+            <strong>Prompt Engineering</strong> focuses heavily on crafting instructions, phrasing, and few-shot examples inside a prompt template.
+          </p>
+          <p>
+            <strong>Context Engineering</strong> is the holistic architectural discipline of selecting, prioritizing, structuring, and budgeting the dynamic information stream supplied to an agent: memory stores, retrieval ranking, sliding history, summaries, tool outputs, and state boundaries.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-6/part5.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 6 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-6/part7.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 7</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 6: Part 6
+  </footer>
+
+</body>
+</html>

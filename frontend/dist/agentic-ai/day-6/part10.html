@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 10 - Memory Management Strategies | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 6: Part 10 &bull; Memory Management Strategies</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-5/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 5 Review
+        </a>
+        
+        <a href="/agentic-ai/day-6/part11.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 11</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 6</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 10</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 10 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 55%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 05 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 06
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 06: Memory and Context Engineering
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Make AI agents retain, organise, retrieve and use relevant information across conversations and tasks.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 10</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Memory Management Strategies
+        </h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Blindly recording every token results in context degradation, memory pollution, and security vulnerabilities. Professional agents follow strict <strong>Memory Management Strategies</strong>.
+      </p>
+
+      <!-- 10.1 & 10.2 SELECTIVE MEMORY & CATEGORIZATION -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">10.1 Selective Memory &amp; Categorization</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Not every utterance is a personal fact. <em>"What is the capital of France?"</em> is a transient educational query that must be discarded from long-term memory. Conversely, <em>"I am preparing for UPSC 2028"</em> is an enduring personal fact.
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-brand-50 text-blue-900 border-b border-slate-200">
+              <tr>
+                <th class="p-3 font-bold">Category</th>
+                <th class="p-3 font-bold">Description</th>
+                <th class="p-3 font-bold">Concrete Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="p-3 font-semibold text-slate-900">Personal Profile</td><td class="p-3">Identity, academic role, contact data</td><td class="p-3 font-mono">"Name: Rahul, Role: CS Student"</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Preferences</td><td class="p-3">Communication styles, learning preferences</td><td class="p-3 font-mono">"Prefers code samples with type hints"</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Goals</td><td class="p-3">Aspirations, targets, target certifications</td><td class="p-3 font-mono">"Aiming for AI Engineer by 2027"</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Projects</td><td class="p-3">Active repositories, software architectures</td><td class="p-3 font-mono">"Building Smart Inventory Agent"</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Decisions</td><td class="p-3">Technical, operational, architectural rulings</td><td class="p-3 font-mono">"Selected MySQL over MongoDB"</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Pending Tasks</td><td class="p-3">To-dos, milestones, unresolved questions</td><td class="p-3 font-mono">"Implement tool execution dispatcher"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 10.3, 10.4, 10.5 UPDATES & LIFECYCLE -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">10.3 Updates, Expirations, and Confidence</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+            <span class="font-bold text-blue-900 block">Supersession &amp; Updates</span>
+            <span class="text-slate-600">If user switches from MongoDB to MySQL, update the existing record or flag the old one as superseded. Avoid dual conflicting records.</span>
+          </div>
+
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+            <span class="font-bold text-blue-900 block">TTL &amp; Expiration</span>
+            <span class="text-slate-600">Temporary facts (e.g., "Meeting tomorrow at 3 PM") must have Time-To-Live (TTL) timestamps and auto-purge upon expiration.</span>
+          </div>
+
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+            <span class="font-bold text-blue-900 block">Explicit vs Inferred</span>
+            <span class="text-slate-600">Never silently turn a tentative LLM inference into a confirmed fact without explicit user verification.</span>
+          </div>
+        </div>
+
+        <!-- Image: Medium Memory Architectures -->
+        <div class="my-6 rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img 
+            src="https://images.openai.com/static-rsc-4/nmy_b8TEHxyY_2zAx0d6Cn0mcg68hjUGP7yHUi4NDLOqOQEFbq9TldB9UxFE7pKlnbU__3CfBe761LwzdGCtC8RxI4kV-0gWTk0Kc94g4pEQmWsrKvzyrNrnhrwIlf1Pkj1pekF1K9WMtCDhOkJKXqSwFkr9Lc_RAtNPYuB7dYE?purpose=inline" 
+            alt="Memory Architectures for Stateful AI Agents" 
+            class="w-full h-auto object-cover"
+          >
+          <div class="p-3 bg-slate-50 border-t border-slate-200 text-sm text-slate-500 flex items-center justify-between">
+            <span>Figure 10.1: Full Lifecycle of Memory Extraction, Verification, and Eviction in Stateful Agents (Medium)</span>
+            <a href="https://medium.com/%40arun.george_36337/memory-architectures-for-stateful-ai-agents-488532496d14?utm_source=chatgpt.com" target="_blank" rel="noopener" class="text-brand-600 hover:underline font-semibold">Source: medium.com</a>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 space-y-1">
+          <h4 class="font-bold text-blue-900 text-sm">10.6 The 8-Stage Memory Lifecycle</h4>
+          <p>
+            1. Extract Information &rarr; 2. Classify Category &rarr; 3. Check Validity &rarr; 4. Persist in MySQL &rarr; 5. Retrieve on Query &rarr; 6. Update on Change &rarr; 7. Summarize Old Turns &rarr; 8. Expire Obsolete Records.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-6/part9.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 6 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-6/part11.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 11</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 6: Part 10
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 2: Part 6 - Natural Language Processing (NLP) Foundations | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 2: Part 6 &bull; Natural Language Processing (NLP)</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-2/part5.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Prev: Part 5
+        </a>
+        <a href="/agentic-ai/day-2/part7.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 7</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 2</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 6</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 6 of 13</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[46%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <!-- HEADER CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+        Part 6 of 13 &bull; Natural Language Processing
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Natural Language Processing (NLP): From Raw Text to Transformers
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Before diving into LLM internals, understand how computers read human language—from splitting text into tokens, cleaning words, extracting meaning with vectors, to self-attention in Transformers.
+      </p>
+    </div>
+
+    <!-- SECTION 6.1: WHAT IS NLP & THE PIPELINE -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">6.1 Concept + Visual Pipeline</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">What is NLP &amp; Why Is Human Language Hard?</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        <strong>Natural Language Processing (NLP)</strong> combines Computer Science, Linguistics, Mathematics, and AI so computers can understand and generate human language. Computers only understand numbers (<code>010101</code>), while human words change meaning with context:
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-200">
+          <strong class="text-blue-900 block">"Apple released a new phone."</strong>
+          <span class="text-slate-600">Here, <em>Apple</em> means a technology company.</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900 block">"I ate an apple."</strong>
+          <span class="text-slate-600">Here, <em>apple</em> means a fruit. Context decides meaning!</span>
+        </div>
+      </div>
+
+      <!-- Visual SVG: NLP Pipeline -->
+      <div class="overflow-x-auto pt-1">
+        <svg viewBox="0 0 820 120" class="w-full min-w-[640px] h-auto" role="img" aria-label="NLP Pipeline">
+          <defs>
+            <marker id="arr-nlp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="6" y="22" width="112" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+          <text x="62" y="54" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">1. Raw Text</text>
+          <text x="62" y="72" text-anchor="middle" fill="#475569" font-size="9">"I love AI!"</text>
+          <line x1="118" y1="58" x2="136" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-nlp)"/>
+
+          <rect x="140" y="22" width="118" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+          <text x="199" y="54" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">2. Tokenize</text>
+          <text x="199" y="72" text-anchor="middle" fill="#475569" font-size="9">Split into pieces</text>
+          <line x1="258" y1="58" x2="276" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-nlp)"/>
+
+          <rect x="280" y="22" width="122" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+          <text x="341" y="54" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">3. Clean &amp; Norm</text>
+          <text x="341" y="72" text-anchor="middle" fill="#475569" font-size="9">Lower, stem, lemma</text>
+          <line x1="402" y1="58" x2="420" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-nlp)"/>
+
+          <rect x="424" y="22" width="118" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+          <text x="483" y="54" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">4. POS &amp; NER</text>
+          <text x="483" y="72" text-anchor="middle" fill="#475569" font-size="9">Roles &amp; entities</text>
+          <line x1="542" y1="58" x2="560" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-nlp)"/>
+
+          <rect x="564" y="22" width="122" height="72" rx="10" fill="#0f172a"/>
+          <text x="625" y="54" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700">5. Vectorize</text>
+          <text x="625" y="72" text-anchor="middle" fill="#34d399" font-size="9">TF-IDF / Embeddings</text>
+          <line x1="686" y1="58" x2="704" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-nlp)"/>
+
+          <rect x="708" y="22" width="106" height="72" rx="10" fill="#059669"/>
+          <text x="761" y="54" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">6. Model</text>
+          <text x="761" y="72" text-anchor="middle" fill="#ecfdf5" font-size="9">Transformer / LLM</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 6.2: TOKENIZATION & BPE -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">6.2 Concept + Program + Interactive Lab</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Tokenization &amp; Byte Pair Encoding (BPE)</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        <strong>Tokenization</strong> splits raw text into smaller units called tokens. Modern LLMs (GPT, Gemini, Claude, LLaMA) use <strong>Subword Tokenization (BPE)</strong>—splitting rare words like <code>"unbelievable"</code> into <code>["un", "believ", "able"]</code> so the vocabulary stays compact while handling new words cleanly.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900 block">Word Tokenization</strong>
+          <code class="text-sm text-brand-700 block mt-1">"I love AI" &rarr; ["I", "love", "AI"]</code>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900 block">Sentence Tokenization</strong>
+          <code class="text-sm text-brand-700 block mt-1">"Hi. Bye." &rarr; ["Hi.", "Bye."]</code>
+        </div>
+        <div class="p-3 rounded-xl bg-brand-50 border border-brand-200">
+          <strong class="text-blue-900 block">Subword (BPE)</strong>
+          <code class="text-sm text-brand-800 block mt-1">"unbelievable" &rarr; ["un","believ","able"]</code>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-900 text-white">
+              <th class="p-2.5 border-r border-brand-800 font-semibold">Special Token</th>
+              <th class="p-2.5 border-r border-brand-800 font-semibold">Meaning</th>
+              <th class="p-2.5 font-semibold">Usage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr><td class="p-2.5 font-mono font-bold text-brand-800 border-r border-slate-200">[CLS] / [SEP]</td><td class="p-2.5 border-r border-slate-200">Classification / Separator</td><td class="p-2.5 text-slate-600">Marks start of sequence &amp; separates sentences (BERT)</td></tr>
+            <tr><td class="p-2.5 font-mono font-bold text-brand-800 border-r border-slate-200">[PAD] / [UNK]</td><td class="p-2.5 border-r border-slate-200">Padding / Unknown</td><td class="p-2.5 text-slate-600">Aligns batch lengths &amp; marks out-of-vocab tokens</td></tr>
+            <tr><td class="p-2.5 font-mono font-bold text-brand-800 border-r border-slate-200">&lt;s&gt; / &lt;/s&gt;</td><td class="p-2.5 border-r border-slate-200">Start / End of Sequence</td><td class="p-2.5 text-slate-600">Marks prompt boundaries in causal LLMs (GPT / LLaMA)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Word, Sentence &amp; Character Tokenization</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">tokenize_demo.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>text = "I love Natural Language Processing. It powers AI agents!"
+
+word_tokens = text.split()
+char_tokens = list(text)
+sentences = [s.strip() for s in text.replace("!", ".").split(".") if s.strip()]
+
+print("Words:", word_tokens)
+print("Sentences:", sentences)
+print("First 10 chars:", char_tokens[:10])</pre>
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>text.split()</code> breaks text on spaces into word tokens, <code>list(text)</code> splits every character, and splitting on punctuation gives sentence chunks.
+        </div>
+      </div>
+
+      <!-- Interactive Tokenization Demo -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-brand-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <strong class="text-sm font-bold text-blue-900 uppercase tracking-wider">Try It Live: Interactive Tokenizer</strong>
+        </div>
+        <textarea id="nlpTokenText" rows="2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">I love unbelievable artificial intelligence and natural language processing!</textarea>
+        <button type="button" onclick="runNlpTokenizer()" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">Tokenize Text</button>
+        <pre id="nlpTokenOut" class="hidden p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-sm overflow-x-auto whitespace-pre-wrap"></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 6.3: TEXT CLEANING, STOPWORDS, STEMMING & LEMMATIZATION -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">6.3 Concept + Program + Interactive Lab</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Text Cleaning, Stopwords, Stemming &amp; Lemmatization</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Before feeding text to classic ML models, we remove punctuation noise, normalize case, optionally filter <strong>stopwords</strong> (common words like <code>the</code>, <code>is</code>, <code>and</code>), and reduce words to a base form. (Note: Modern Transformers keep stopwords because context matters!)
+      </p>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-900 text-white">
+              <th class="p-2.5 border-r border-brand-800 font-semibold">Original Word</th>
+              <th class="p-2.5 border-r border-brand-800 font-semibold">Stemming (Fast Rule Cut)</th>
+              <th class="p-2.5 font-semibold">Lemmatization (Dictionary Base)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr><td class="p-2.5 font-mono border-r border-slate-200">running</td><td class="p-2.5 font-mono border-r border-slate-200">run</td><td class="p-2.5 font-mono text-emerald-700 font-semibold">run</td></tr>
+            <tr><td class="p-2.5 font-mono border-r border-slate-200">studies</td><td class="p-2.5 font-mono border-r border-slate-200 text-amber-700">studi (not a real word)</td><td class="p-2.5 font-mono text-emerald-700 font-semibold">study</td></tr>
+            <tr><td class="p-2.5 font-mono border-r border-slate-200">better / went</td><td class="p-2.5 font-mono border-r border-slate-200">better / went</td><td class="p-2.5 font-mono text-emerald-700 font-semibold">good / go</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Clean Text &amp; Remove Stopwords</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">clean_text.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>import re
+
+def clean_and_filter(text: str) -&gt; str:
+    stopwords = {"the", "is", "an", "a", "for", "this", "in", "and"}
+    cleaned = re.sub(r"[^\w\s]", "", text.lower())
+    words = [w for w in cleaned.split() if w not in stopwords]
+    return " ".join(words)
+
+raw = "Hello!!!! This is an AMAZING day for learning NLP!!!"
+print("Cleaned:", clean_and_filter(raw))</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Cleaned: hello amazing day learning nlp
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>text.lower()</code> normalizes casing, <code>re.sub(r"[^\w\s]", "", ...)</code> strips punctuation/emojis, and the list comprehension drops stopwords.
+        </div>
+      </div>
+
+      <!-- Interactive Cleaner -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-brand-200 space-y-3">
+        <strong class="text-sm font-bold text-blue-900 uppercase tracking-wider block">Try It Live: Text Cleaner &amp; Stopword Remover</strong>
+        <textarea id="nlpCleanText" rows="2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">Hello!!!! This is an AMAZING day! We are learning Natural Language Processing. #NLP</textarea>
+        <button type="button" onclick="runNlpCleaner()" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">Clean Text</button>
+        <pre id="nlpCleanOut" class="hidden p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-sm overflow-x-auto whitespace-pre-wrap"></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 6.4: POS TAGGING, NER & DEPENDENCY PARSING -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">6.4 Concept + Program</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">POS Tagging, Named Entity Recognition (NER) &amp; Dependency Parsing</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        <strong>POS Tagging</strong> labels grammatical roles (Noun, Verb, Adjective). <strong>NER</strong> extracts real-world entities (People, Companies, Places, Dates). <strong>Dependency Parsing</strong> maps relationships (who did what to whom) to resolve sentence ambiguity.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <strong class="text-brand-800 block">POS Tagging</strong>
+          <p class="text-slate-600 font-mono text-base">"John is running" &rarr; John (NOUN), is (VERB), running (VERB)</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <strong class="text-brand-800 block">NER Entities</strong>
+          <p class="text-slate-600 font-mono text-base">"Elon Musk founded SpaceX" &rarr; PERSON, ORG</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <strong class="text-brand-800 block">Dependency Tree</strong>
+          <p class="text-slate-600 font-mono text-base">"cat chased mouse" &rarr; cat (nsubj) &larr; chased &rarr; mouse (dobj)</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Extract Entities &amp; Dependencies with spaCy</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">spacy_ner.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>import spacy
+
+nlp = spacy.load("en_core_web_sm")
+doc = nlp("Elon Musk founded SpaceX in California in 2002.")
+
+for ent in doc.ents:
+    print(f"Entity: {ent.text:12} -&gt; {ent.label_}")
+
+for token in doc:
+    print(f"{token.text:10} | POS: {token.pos_:5} | Dep: {token.dep_:6} | Head: {token.head.text}")</pre>
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>nlp(text)</code> runs tokenization, POS tagging, dependency parsing, and NER in a single pass. Real apps use NER for resume parsing, banking receipts, and medical records.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6.5: FEATURE EXTRACTION & WORD EMBEDDINGS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">6.5 Concept + Program + Interactive Lab</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Feature Extraction: BoW, TF-IDF &amp; Word Embeddings</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Machine learning models need numbers instead of raw words. <strong>Bag of Words (BoW)</strong> counts words, <strong>TF-IDF</strong> gives higher weight to rare important keywords, and <strong>Word Embeddings</strong> (Word2Vec, GloVe) place words with similar meanings close together as vectors—enabling math like <code>King - Man + Woman &approx; Queen</code>.
+      </p>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Compute TF-IDF Vectors with Scikit-Learn</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">tfidf_demo.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>from sklearn.feature_extraction.text import TfidfVectorizer
+
+docs = ["I love AI and Python", "Python powers AI agents"]
+vectorizer = TfidfVectorizer()
+matrix = vectorizer.fit_transform(docs)
+
+print("Vocabulary:", vectorizer.get_feature_names_out())
+print("Matrix shape:", matrix.shape)</pre>
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>TfidfVectorizer</code> scores common words like <code>"ai"</code> lower across docs and gives higher weights to distinctive words like <code>"agents"</code> or <code>"love"</code>.
+        </div>
+      </div>
+
+      <!-- Interactive Similarity Demo -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-brand-200 space-y-3">
+        <strong class="text-sm font-bold text-blue-900 uppercase tracking-wider block">Try It Live: Word Embedding Similarity</strong>
+        <p class="text-base text-slate-600">Compare words like <code>king / queen</code>, <code>cat / dog</code>, <code>computer / laptop</code>, or <code>king / cat</code>:</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="nlpW1" type="text" value="king" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono">
+          <input id="nlpW2" type="text" value="queen" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono">
+          <button type="button" onclick="runNlpSimilarity()" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">Compare</button>
+        </div>
+        <pre id="nlpEmbedOut" class="hidden p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-sm overflow-x-auto whitespace-pre-wrap"></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 6.6: RNN, LSTM & THE TRANSFORMER REVOLUTION -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">6.6 Concept + Visual + Program</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">From RNN &amp; LSTM to Transformers (Self-Attention)</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Early <strong>RNNs</strong> read words one-by-one and forgot early words in long sentences (<em>vanishing gradient</em>). <strong>LSTMs</strong> added a memory cell highway, but remained slow because they could not run in parallel. In 2017, <strong>Transformers</strong> solved both using <strong>Self-Attention</strong>—every word looks at all other words simultaneously using <strong>Query (Q)</strong>, <strong>Key (K)</strong>, and <strong>Value (V)</strong> vectors!
+      </p>
+
+      <!-- Visual SVG: Self-Attention Example -->
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 760 140" class="w-full min-w-[580px] h-auto" role="img" aria-label="Self-Attention Example">
+          <rect x="10" y="16" width="350" height="108" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="185" y="40" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">RNN / LSTM (Sequential)</text>
+          <text x="185" y="64" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">Word 1 &rarr; Word 2 &rarr; Word 3 &rarr; Word 4</text>
+          <text x="185" y="88" text-anchor="middle" fill="#be123c" font-size="10">Slow, sequential; struggles on long texts</text>
+
+          <rect x="385" y="16" width="365" height="108" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="567" y="40" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">Transformer Self-Attention (Parallel)</text>
+          <text x="567" y="64" text-anchor="middle" fill="#0f172a" font-size="10">"The animal didn't cross because <tspan font-weight="700" fill="#1d4ed8">it</tspan> was tired"</text>
+          <text x="567" y="88" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">Attention links "it" &rarr; "animal" directly in parallel!</text>
+        </svg>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-900 text-white">
+              <th class="p-2.5 border-r border-brand-800 font-semibold">Feature</th>
+              <th class="p-2.5 border-r border-brand-800 font-semibold">BERT (Encoder)</th>
+              <th class="p-2.5 font-semibold">GPT / Gemini / Claude (Decoder)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr><td class="p-2.5 font-semibold border-r border-slate-200">Direction</td><td class="p-2.5 border-r border-slate-200">Bidirectional (reads left &amp; right)</td><td class="p-2.5">Causal (predicts next token left-to-right)</td></tr>
+            <tr><td class="p-2.5 font-semibold border-r border-slate-200">Best For</td><td class="p-2.5 border-r border-slate-200">Search, classification, embeddings, NER</td><td class="p-2.5">Chat, reasoning, code, tool calling, agents</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Scaled Dot-Product Attention in Python</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">attention_demo.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>import math
+
+# Simplified 2-token Query (Q), Key (K), Value (V)
+Q = [1.0, 0.0]
+keys = [[0.9, 0.1], [0.1, 0.9]]        # Token 0 matches Q closely
+values = [[10.0], [2.0]]
+
+scores = [sum(q * k for q, k in zip(Q, key)) / math.sqrt(2) for key in keys]
+exp_scores = [math.exp(s) for s in scores]
+weights = [e / sum(exp_scores) for e in exp_scores]
+output = sum(w * v[0] for w, v in zip(weights, values))
+
+print("Attention weights:", [round(w, 2) for w in weights])
+print("Weighted output:", round(output, 2))</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Attention weights: [0.64, 0.36] &bull; Weighted output: 7.1
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> That 5-line calculation—<code>softmax(Q · K / sqrt(d)) · V</code>—is the mathematical heart of GPT, Gemini, and Claude. Tokens that match the query receive higher weights and contribute more to the output.
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-950 leading-relaxed">
+        <strong>Big Picture Takeaway:</strong> Once you understand <strong>Tokenization &rarr; Cleaning &rarr; Embeddings &rarr; Self-Attention &rarr; Transformers</strong>, you understand 80% of how modern LLMs (GPT, Gemini, Claude) and RAG/Agentic systems work!
+      </div>
+    </section>
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/day-2/part5.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous: Part 5</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 2 Master View
+        </a>
+        <a href="/agentic-ai/day-2/part7.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 7 &bull; LLM Architecture &amp; Parameters</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 2: Part 6
+  </footer>
+
+  <script>
+    function runNlpTokenizer() {
+      const text = document.getElementById('nlpTokenText').value;
+      const words = text.match(/\b[a-zA-Z0-9']+\b/g) || [];
+      const subwords = [];
+      for (const w of words) {
+        if (w.length > 6) {
+          subwords.push(w.slice(0, 3), w.slice(3, 6), w.slice(6));
+        } else {
+          subwords.push(w);
+        }
+      }
+      const out = document.getElementById('nlpTokenOut');
+      out.classList.remove('hidden');
+      out.textContent = `Word Tokens (${words.length}): [${words.join(', ')}]\nSubword Simulation (${subwords.length}): [${subwords.join(', ')}]`;
+    }
+
+    function runNlpCleaner() {
+      const text = document.getElementById('nlpCleanText').value;
+      const cleaned = text.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+      const stops = new Set(['the','a','an','and','of','to','in','for','on','with','is','am','are','we','this']);
+      const filtered = cleaned.split(' ').filter(w => w && !stops.has(w)).join(' ');
+      const out = document.getElementById('nlpCleanOut');
+      out.classList.remove('hidden');
+      out.textContent = `Cleaned: "${cleaned}"\nWithout Stopwords: "${filtered}"`;
+    }
+
+    function runNlpSimilarity() {
+      const w1 = document.getElementById('nlpW1').value.trim().toLowerCase();
+      const w2 = document.getElementById('nlpW2').value.trim().toLowerCase();
+      const vecs = {
+        king: [0.95, 0.85, 0.75, 0.65], queen: [0.94, 0.84, 0.76, 0.64],
+        cat: [0.35, 0.25, 0.85, 0.75], dog: [0.34, 0.24, 0.86, 0.74],
+        computer: [0.85, 0.15, 0.25, 0.35], laptop: [0.84, 0.14, 0.26, 0.34],
+        apple: [0.15, 0.85, 0.25, 0.15], orange: [0.14, 0.86, 0.24, 0.14]
+      };
+      const out = document.getElementById('nlpEmbedOut');
+      out.classList.remove('hidden');
+      if (!vecs[w1] || !vecs[w2]) {
+        out.textContent = `Try available pairs: ${Object.keys(vecs).join(', ')}`;
+        return;
+      }
+      let dot = 0, m1 = 0, m2 = 0;
+      for (let i = 0; i < 4; i++) {
+        dot += vecs[w1][i] * vecs[w2][i];
+        m1 += vecs[w1][i] ** 2;
+        m2 += vecs[w2][i] ** 2;
+      }
+      const sim = dot / (Math.sqrt(m1) * Math.sqrt(m2));
+      out.textContent = `"${w1}" vs "${w2}" -> Cosine Similarity: ${sim.toFixed(4)} (${sim > 0.9 ? 'High semantic match' : 'Different categories'})`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 2: Part 5 - Python-to-Agent Mapping &amp; Mini AI Agent Project | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 2: Part 5 &bull; Build a Mini AI Agent</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-2/part4.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Prev: Part 4
+        </a>
+        <a href="/agentic-ai/day-2/part6.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 6</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 2</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 5</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 5 of 13</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[38%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <!-- HEADER CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+        Part 5 of 13 &bull; Connecting Python to Agents
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Python for Actual Agents &amp; Mini AI Agent Project
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Do not learn Python as a separate subject and then start AI—implement each concept directly inside an agent component. Below is how every Python concept maps to Agentic AI, followed by a complete Mini AI Agent program.
+      </p>
+    </div>
+
+    <!-- SECTION 1: CONCEPT MAPPING + VISUAL -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">5.1 Concept Mapping</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python Concepts &rarr; What You Build in Agentic AI</h2>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-900 text-white">
+              <th class="p-2.5 border-r border-brand-800 font-semibold w-1/2">Python Concept</th>
+              <th class="p-2.5 font-semibold">What You Build</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Functions</td><td class="p-2.5 text-slate-600">Agent tools (calculator, search, file reader)</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Classes</td><td class="p-2.5 text-slate-600">Agent &amp; tool components</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Dictionaries</td><td class="p-2.5 text-slate-600">Agent state &amp; action payloads</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Lists</td><td class="p-2.5 text-slate-600">Message history &amp; tool results</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">JSON</td><td class="p-2.5 text-slate-600">Structured tool calls</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Async / Await</td><td class="p-2.5 text-slate-600">Concurrent asynchronous agents</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Exception Handling</td><td class="p-2.5 text-slate-600">Tool &amp; API failure recovery</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Pydantic</td><td class="p-2.5 text-slate-600">Input &amp; output schema validation</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">API Integration &amp; File Handling</td><td class="p-2.5 text-slate-600">LLM connectivity &amp; knowledge retrieval</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Modules</td><td class="p-2.5 text-slate-600">Multi-file agent architecture</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Visual Drawing + Reference Image -->
+      <div class="space-y-3 pt-2">
+        <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm max-w-xl mx-auto">
+          <img src="https://images.openai.com/static-rsc-4/R_NNUQ1L6AzoMphtIS8ZF4JPZgZxDXTYrgFlGCV7qCAl2KhP9oLjpJ69TOVPnCSqEg9znUi9o99qvj7Y_SraZ1t147ktYmjcKQLRhfY-ERvdXphlWBAEaSztkM2n2KS_9Q8xMLxyEmCn7_i03w79ZgUN7g3rWNFoTgWO8XZwYRM?purpose=inline" alt="How LLM Agents Work" class="w-full h-auto object-cover" loading="lazy">
+        </div>
+        <p class="text-base text-slate-500 text-center">
+          How Intelligent AI Assistants Work &bull; Source: <a href="https://www.xpace.de/de/blog/llm-agents-overview/?utm_source=chatgpt.com" target="_blank" rel="noreferrer" class="underline text-brand-600">xpace.de</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MINI AI AGENT PROJECT -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">5.2 Practical Readiness Project</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python-Based Mini AI Agent</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Before jumping into LangChain or LangGraph, build this Mini AI Agent in pure Python. It accepts an instruction, asks the LLM for a structured JSON decision, runs the matching Python tool (<code>calculator</code>, <code>web_search</code>, <code>file_reader</code>, <code>get_datetime</code>, or <code>query_db</code>), feeds the result back, and stops safely.
+      </p>
+
+      <!-- Clean SVG Loop Drawing -->
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 760 120" class="w-full min-w-[580px] h-auto" role="img" aria-label="Mini AI Agent Execution Loop">
+          <defs>
+            <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="8" y="24" width="130" height="68" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="73" y="54" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700" font-family="Poppins, sans-serif">User Prompt</text>
+          <text x="73" y="72" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">Instruction input</text>
+          <line x1="138" y1="58" x2="158" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="162" y="24" width="135" height="68" rx="10" fill="#0f172a"/>
+          <text x="229" y="52" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700" font-family="Poppins, sans-serif">LLM Decision</text>
+          <text x="229" y="70" text-anchor="middle" fill="#34d399" font-size="9.5" font-family="monospace">{"action": ...}</text>
+          <line x1="297" y1="58" x2="317" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="321" y="24" width="140" height="68" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="391" y="52" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700" font-family="Poppins, sans-serif">Run Python Tool</text>
+          <text x="391" y="70" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">calc / search / file</text>
+          <line x1="461" y1="58" x2="481" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="485" y="24" width="135" height="68" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="552" y="52" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700" font-family="Poppins, sans-serif">Return Result</text>
+          <text x="552" y="70" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">Loop until done</text>
+          <line x1="620" y1="58" x2="640" y2="58" stroke="#2563eb" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="644" y="24" width="108" height="68" rx="10" fill="#059669"/>
+          <text x="698" y="52" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Poppins, sans-serif">Safe Stop</text>
+          <text x="698" y="70" text-anchor="middle" fill="#ecfdf5" font-size="9.5" font-family="Inter, sans-serif">Final Answer</text>
+        </svg>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Complete Simple Program: Python Mini AI Agent</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">mini_agent.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>import json
+from datetime import datetime
+
+# 1. Define Python Tools
+def calculator(expr: str) -&gt; str:
+    allowed = set("0123456789+-*/.() ")
+    if not set(expr).issubset(allowed):
+        return "Invalid math expression"
+    return str(eval(expr))
+
+def get_datetime(_: str = "") -&gt; str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M")
+
+def web_search(query: str) -&gt; str:
+    return f"Search summary for '{query}': Agentic AI uses tools and loops."
+
+TOOLS = {
+    "calculator": calculator,
+    "get_datetime": get_datetime,
+    "web_search": web_search,
+}
+
+# 2. Simulated LLM Planner (replace with Gemini/OpenRouter API call)
+def ask_llm(history: list) -&gt; str:
+    if len(history) == 1:
+        return json.dumps({"action": "calculator", "input": "25 * 4 + 10"})
+    return json.dumps({"action": "final_answer", "input": f"Done! Result from tool: {history[-1]}"})
+
+# 3. Agent Execution Loop
+def run_agent(goal: str, max_steps: int = 4):
+    history = [f"User: {goal}"]
+    for step in range(1, max_steps + 1):
+        try:
+            decision = json.loads(ask_llm(history))
+            action, arg = decision.get("action"), decision.get("input", "")
+            if action == "final_answer":
+                return arg
+            tool_fn = TOOLS.get(action)
+            observation = tool_fn(arg) if tool_fn else f"Unknown tool: {action}"
+            history.append(f"Step {step} [{action}]: {observation}")
+        except Exception as exc:
+            return f"Agent stopped safely due to error: {exc}"
+    return "Stopped safely: max steps reached."
+
+print(run_agent("Calculate 25 * 4 + 10"))</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Done! Result from tool: Step 1 [calculator]: 110
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Notice how every concept from Parts 1–4 comes together: <code>TOOLS</code> is a dictionary of functions, <code>history</code> is a list, <code>json.loads()</code> parses the structured decision, the <code>for</code> loop caps execution at <code>max_steps</code>, and <code>try/except</code> guarantees a safe stop.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LEARNING SEQUENCE & WHAT TO SKIP -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">5.3 Study Plan</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">12–14 Day Learning Sequence &amp; What to Skip</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm">
+        <div class="p-3 rounded-xl bg-brand-50 border border-brand-200"><strong class="text-blue-900 block">Phase 1 (2–3 Days)</strong><span class="text-slate-600">Fundamentals &amp; Exceptions</span></div>
+        <div class="p-3 rounded-xl bg-brand-50 border border-brand-200"><strong class="text-blue-900 block">Phase 2 (3 Days)</strong><span class="text-slate-600">OOP, Modules, Decorators</span></div>
+        <div class="p-3 rounded-xl bg-brand-50 border border-brand-200"><strong class="text-blue-900 block">Phase 3 (2 Days)</strong><span class="text-slate-600">JSON, APIs, Pydantic, Files</span></div>
+        <div class="p-3 rounded-xl bg-brand-50 border border-brand-200"><strong class="text-blue-900 block">Phase 4 (2 Days)</strong><span class="text-slate-600">Async, Await &amp; Gather</span></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><strong class="text-emerald-900 block">Phase 5 (3–4 Days)</strong><span class="text-emerald-800">Mini AI Agent Project</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <strong class="text-slate-900 block text-sm">What You Can Skip For Now</strong>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>Metaclasses &amp; advanced decorator internals</li>
+            <li>GUI development (Tkinter) &amp; Game development</li>
+            <li>Competitive programming algorithms</li>
+            <li>Deep NumPy, Pandas, Django, or Flask internals</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-brand-900 text-white space-y-2">
+          <strong class="text-brand-200 block text-sm">The Core Connection Path</strong>
+          <p class="text-slate-200 leading-relaxed">
+            <strong>Python Fundamentals</strong> (Functions, Dicts, Classes, Exceptions) &rarr;
+            <strong>LLM Integration</strong> (APIs, JSON, Structured Outputs) &rarr;
+            <strong>Agent Components</strong> (Tools, Memory, State) &rarr;
+            <strong>Orchestration</strong> (Loops, Async) &rarr;
+            <strong>LangChain &rarr; LangGraph &rarr; Multi-Agent Systems</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/day-2/part4.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous: Part 4</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 2 Master View
+        </a>
+        <a href="/agentic-ai/day-2/part6.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 6 &bull; Natural Language Processing (NLP)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 2: Part 5
+  </footer>
+
+</body>
+</html>

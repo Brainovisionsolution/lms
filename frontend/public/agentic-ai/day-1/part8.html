@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 1: Part 8 - 1990s Statistical Machine Learning | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 1: Part 8 &bull; 1990s Statistical ML</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-1/part7.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Prev: Part 7
+        </a>
+        <a href="/agentic-ai/day-1/part9.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all flex items-center gap-1 shadow-sm">
+          <span>Next: Part 9</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 1</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 8</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 8 of 15</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[56%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider block">Data-Driven Era</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+          PART 8 – 1990s: The Rise of Statistical Machine Learning
+        </h1>
+      </div>
+
+      <div class="space-y-3 text-base sm:text-lg text-slate-700 leading-relaxed">
+        <p>
+          The 1990s marked a fundamental paradigm shift: from manually written rules to <strong>learning empirical patterns from data</strong> through mathematical probability and optimization.
+        </p>
+      </div>
+
+      <!-- 11.1 - 11.3 Three Learning Paradigms -->
+      <div class="space-y-4 pt-4 border-t border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">11. The Three Primary Machine Learning Frameworks</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+          <!-- Supervised -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/cy-4OBTPOr6o_73Y1kA9Zh2l1IewHJ4Bp2wetVEsQS7-whAKJ0pY_kHKwbeZjky4ctPJGdX1PHbxXrwqs3x5QkXpFCoOyV3OlLwA0rbCDXBWqxBspfogI_P7qn28E5VG0gWKUV4P9BG2yjXc8cFOxhwsy29w187is_8o-d3XfiQ?purpose=inline" 
+              alt="Supervised Learning Diagram" 
+              class="w-full h-28 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">11.1 Supervised Learning</strong>
+            <p class="text-slate-600 leading-relaxed">
+              Learns a mapping function from input features to known target ground-truth labels (Spam classification, house price regression).
+            </p>
+          </div>
+
+          <!-- Unsupervised -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/0l3d8wgNJPoq9ud7dnMtKi8Te1vW9J6WVjMC83g3WrAfn3u7GepBHuh_axoalKVZ2Z6gWRNPKEgiSDJPMEjcThEzdS7N3gDae_2FGoV-CXZQLf3llJezcNiil-VOzAxXqStd5ItsdKmo0S2g2pvpF4WtqFMIbDQrPSxI45EFeyQ?purpose=inline" 
+              alt="Hierarchical Clustering Diagram" 
+              class="w-full h-28 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">11.2 Unsupervised Learning</strong>
+            <p class="text-slate-600 leading-relaxed">
+              Discovers latent clusters, associations, and manifold density representations without human labels (K-Means, PCA).
+            </p>
+          </div>
+
+          <!-- Reinforcement -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/C5fftL_LGW66znpaMX39noe_UBbc7r2ctyetssw3c1ZLgA9OWpDVpC0LLmBy5v-e_R8wLNQvmh73wMQtMW_YdPTF0xxLJ5FWzonODyH4i7Upi_MenKphkSBTzfYc0DHy65DyoI3DPTM8SPaaUR98zIKJde71LzFvSmFbOiVnpaA?purpose=inline" 
+              alt="Reinforcement Learning Diagram" 
+              class="w-full h-28 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">11.3 Reinforcement Learning</strong>
+            <p class="text-slate-600 leading-relaxed">
+              An agent interacts with an environment, learning an optimal policy via scalar reward and penalty feedback signals.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11.5 Backpropagation 1986 -->
+      <div class="space-y-4 pt-4 border-t border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">11.5 Backpropagation (Rumelhart, Hinton, Williams – 1986)</h3>
+        
+        <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-200 flex flex-col sm:flex-row gap-5 items-center">
+          <img 
+            src="https://images.openai.com/static-rsc-4/3sfZe4CwLIPOm9KmFGf0pBc5-SVRsG2GNepDxZ2-Q0tf_AtkPDw4bVDGt3JcLe0mpjdL2WacLdjvefzjvr9APi5bVOiMf1mZxvwmDJ28n5fOjYX6MLP_xfEYXj3wVX5f7D0tppzmrFqaVhOZRtC9KF-Oh0ITU4kXR2un8668qyw?purpose=inline" 
+            alt="Backpropagation Calculation Graph"
+            class="w-full sm:w-56 rounded-lg border border-slate-300 bg-white"
+            loading="lazy"
+          >
+          <div class="text-base sm:text-lg text-slate-700 space-y-2">
+            <strong class="text-slate-900 block">Multilayer Gradient Descent Solution:</strong>
+            <p>
+              Solved the Minsky-Papert XOR barrier by applying the calculus chain rule backward through multiple hidden layers:
+            </p>
+            <div class="p-2 bg-white rounded border border-slate-300 font-mono text-sm text-blue-900">
+              w_ij(new) = w_ij(old) - &eta; * (&part;Loss / &part;w_ij)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11.6 LSTM & Deep Blue -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 text-sm">
+        
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-3">
+            <img 
+              src="https://images.openai.com/static-rsc-4/2pBXVeNUhGt6zwaZL5XacJNFCCDzZbtqG2EZ26Cu-BoyGFfimcFJEqLg0Ja5akgc18g0tlAh37F1ZwfGQDQeHdKgELIEquxrK-BkQEyhFtjDNMal6NbvxMFtoqslt9mWx38n8DHcnueqI_hfREZYOrEaphcnpdSANwc3XbPptPA?purpose=inline" 
+              alt="LSTM Architecture 1997" 
+              class="w-16 h-16 object-cover rounded border border-slate-300 flex-shrink-0"
+              loading="lazy"
+            >
+            <div>
+              <strong class="text-slate-900 text-sm block">11.6 Long Short-Term Memory (1997)</strong>
+              <span class="text-slate-500 text-xs">Hochreiter & Schmidhuber</span>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            Introduced gated cell memory states (Forget, Input, Output gates) overcoming the vanishing gradient problem in sequential data.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-3">
+            <img 
+              src="https://images.openai.com/static-rsc-4/ZF6bDl2tkHBk-KBhjS583jlzx_66cBCx_p1lQE59-hRq9lxkE_Y7fRn3DaKNOnlqiOZhe9w8eiC-jwjLMmULgBSOFRI0i_vp1Tcp9aWC6l6AWXBEYNlrSkBTAz-fCY3H-Y8zmsCMnDNbmXvWLTDpj0uFeTe3gf-oQYdmAbaNs1Q?purpose=inline" 
+              alt="Garry Kasparov vs Deep Blue 1997" 
+              class="w-16 h-16 object-cover rounded border border-slate-300 flex-shrink-0"
+              loading="lazy"
+            >
+            <div>
+              <strong class="text-slate-900 text-sm block">11.7 IBM Deep Blue Defeats Kasparov (1997)</strong>
+              <span class="text-slate-500 text-xs">First Machine World Champion</span>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            Evaluated 200 million chess board states per second using custom VLSI chips and alpha-beta minimax search trees.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/day-1/part7.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Prev: Part 7 &bull; 1980s Expert Systems</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-1/part9.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 9 &bull; 2000s Big Data & GPUs</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 1: Part 8
+  </footer>
+
+</body>
+</html>

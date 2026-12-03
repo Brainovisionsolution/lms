@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 2: Part 1 - Python Fundamentals for Agentic AI | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 2: Part 1 &bull; Python Fundamentals for Agentic AI</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-2/all.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Master View
+        </a>
+        <a href="/agentic-ai/day-2/part2.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 2</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 2</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 1</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 1 of 13</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[8%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <!-- HEADER CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest">
+        Part 1 of 13 &bull; Focused Python Roadmap
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Python Fundamentals for Agentic AI
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        You do not need to master the entire Python language to build Agentic AI systems. Learn only the core building blocks used for AI inputs, agent state, decision logic, reusable tools, and error handling—each explained simply with one runnable program.
+      </p>
+    </div>
+
+    <!-- VISUAL DRAWING: PYTHON ROADMAP FOR AGENTIC AI -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">Visual Roadmap</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">How Python Connects to Agentic AI (Parts 1 to 5)</h2>
+      </div>
+
+      <!-- Clean SVG Diagram -->
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 820 140" class="w-full min-w-[640px] h-auto" role="img" aria-label="5-Part Python Roadmap for Agentic AI">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Part 1 -->
+          <rect x="8" y="20" width="140" height="96" rx="12" fill="#1e3a8a"/>
+          <text x="78" y="46" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700" font-family="Poppins, sans-serif">PART 1 (ACTIVE)</text>
+          <text x="78" y="68" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Poppins, sans-serif">Fundamentals</text>
+          <text x="78" y="88" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-family="Inter, sans-serif">Dicts, Lists, Loops,</text>
+          <text x="78" y="102" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-family="Inter, sans-serif">Functions, Exceptions</text>
+          <line x1="148" y1="68" x2="170" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Part 2 -->
+          <rect x="174" y="20" width="140" height="96" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="244" y="46" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="700" font-family="Poppins, sans-serif">PART 2</text>
+          <text x="244" y="68" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Poppins, sans-serif">Intermediate</text>
+          <text x="244" y="88" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">Classes, Decorators,</text>
+          <text x="244" y="102" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">Type Hints, Modules</text>
+          <line x1="314" y1="68" x2="336" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Part 3 -->
+          <rect x="340" y="20" width="140" height="96" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="410" y="46" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="700" font-family="Poppins, sans-serif">PART 3</text>
+          <text x="410" y="68" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Poppins, sans-serif">Python for LLMs</text>
+          <text x="410" y="88" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">JSON, APIs, .env,</text>
+          <text x="410" y="102" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">Pydantic, Files, Regex</text>
+          <line x1="480" y1="68" x2="502" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Part 4 -->
+          <rect x="506" y="20" width="140" height="96" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="576" y="46" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="700" font-family="Poppins, sans-serif">PART 4</text>
+          <text x="576" y="68" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Poppins, sans-serif">Async Python</text>
+          <text x="576" y="88" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">async / await,</text>
+          <text x="576" y="102" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter, sans-serif">asyncio.gather()</text>
+          <line x1="646" y1="68" x2="668" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Part 5 -->
+          <rect x="672" y="20" width="140" height="96" rx="12" fill="#059669"/>
+          <text x="742" y="46" text-anchor="middle" fill="#d1fae5" font-size="10" font-weight="700" font-family="Poppins, sans-serif">PART 5</text>
+          <text x="742" y="68" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Poppins, sans-serif">Mini AI Agent</text>
+          <text x="742" y="88" text-anchor="middle" fill="#ecfdf5" font-size="9.5" font-family="Inter, sans-serif">Tools, Loop, State &amp;</text>
+          <text x="742" y="102" text-anchor="middle" fill="#ecfdf5" font-size="9.5" font-family="Inter, sans-serif">Safe Error Recovery</text>
+        </svg>
+      </div>
+
+      <!-- Priority Summary Table -->
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-900 text-white">
+              <th class="p-2.5 border-r border-brand-800 font-semibold">Topic</th>
+              <th class="p-2.5 border-r border-brand-800 font-semibold">What You Need to Understand</th>
+              <th class="p-2.5 font-semibold">Why It Matters in Agentic AI</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Variables &amp; Data Types</td><td class="p-2.5 border-r border-slate-200">str, int, float, bool, None</td><td class="p-2.5 text-slate-600">Store agent inputs and outputs</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Lists</td><td class="p-2.5 border-r border-slate-200">Creating, accessing, updating</td><td class="p-2.5 text-slate-600">Store messages, tools, and results</td></tr>
+            <tr class="bg-brand-50/40"><td class="p-2.5 font-bold text-brand-800 border-r border-slate-200">Dictionaries ★</td><td class="p-2.5 border-r border-slate-200">Key-value pairs</td><td class="p-2.5 text-slate-700 font-medium">Represent agent states and LLM responses</td></tr>
+            <tr><td class="p-2.5 font-semibold text-slate-900 border-r border-slate-200">Conditional Statements</td><td class="p-2.5 border-r border-slate-200">if, elif, else</td><td class="p-2.5 text-slate-600">Agent decision-making</td></tr>
+            <tr class="bg-brand-50/40"><td class="p-2.5 font-bold text-brand-800 border-r border-slate-200">Loops ★</td><td class="p-2.5 border-r border-slate-200">for, while</td><td class="p-2.5 text-slate-700 font-medium">Repeated task &amp; agent step execution</td></tr>
+            <tr class="bg-brand-50/40"><td class="p-2.5 font-bold text-brand-800 border-r border-slate-200">Functions ★</td><td class="p-2.5 border-r border-slate-200">Parameters, arguments, return</td><td class="p-2.5 text-slate-700 font-medium">Build reusable agent tools</td></tr>
+            <tr class="bg-brand-50/40"><td class="p-2.5 font-bold text-brand-800 border-r border-slate-200">Exception Handling ★</td><td class="p-2.5 border-r border-slate-200">try, except, finally, raise</td><td class="p-2.5 text-slate-700 font-medium">Handle tool and API failures safely</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-base text-brand-800 font-semibold">★ Priority Focus: Master dictionaries, functions, loops, and exception handling especially well.</p>
+    </section>
+
+    <!-- TOPIC 1: VARIABLES & DATA TYPES -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.1 Concept + Program</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Variables &amp; Data Types (Store Agent Inputs &amp; Outputs)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        A <strong>variable</strong> stores a piece of data in memory using <code>name = value</code>. Python automatically detects whether the value is text (<code>str</code>), a whole number (<code>int</code>), a decimal (<code>float</code>), a true/false flag (<code>bool</code>), or empty (<code>None</code>).
+      </p>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Store Agent Input &amp; Config</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">agent_vars.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>user_query = "Find AI internships"   # str (agent input)
+max_steps = 5                        # int (loop limit)
+temperature = 0.2                    # float (model setting)
+is_ready = True                      # bool (flag)
+last_error = None                    # None (no error yet)
+
+print(f"Goal: {user_query} | Steps: {max_steps} | Temp: {temperature} | Ready: {is_ready}")</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Goal: Find AI internships | Steps: 5 | Temp: 0.2 | Ready: True
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Each line stores an agent setting without declaring a type keyword. Using <code>None</code> for <code>last_error</code> clearly marks that no failure has happened yet, and the f-string <code>f"..."</code> prints all values cleanly.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 2: LISTS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.2 Concept + Program</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Lists (Store Messages, Tools &amp; Results)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        A <strong>list</strong> (<code>[...]</code>) keeps items in order and lets you add, read by index (starting at <code>0</code>), or update items anytime. In Agentic AI, lists store conversation messages, available tool names, and retrieved search results.
+      </p>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Manage Agent Message History</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">message_list.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>messages = ["User: Hello", "Agent: Hi! How can I help?"]
+messages.append("User: Search AI trends")     # add new message
+messages[0] = "User: Hi there"                # update first item
+
+print("Total messages:", len(messages))
+print("Latest:", messages[-1])                # -1 gets the last item</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Total messages: 3 &bull; Latest: User: Search AI trends
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>.append()</code> adds new messages to the end of the conversation, <code>messages[0]</code> updates the first message, and <code>messages[-1]</code> always grabs the newest message.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 3: DICTIONARIES -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.3 Concept + Program ★ Priority</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Dictionaries (Represent Agent State &amp; LLM Responses)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        A <strong>dictionary</strong> (<code>{"key": value}</code>) stores labeled data. Every LLM API response and agent state object works like a dictionary—you read fields safely using <code>.get("key", default)</code> and update fields directly.
+      </p>
+
+      <!-- Visual Drawing: Dict = Agent State -->
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <svg viewBox="0 0 680 105" class="w-full h-auto" role="img" aria-label="Dictionary as Agent State and Action">
+          <rect x="10" y="12" width="200" height="80" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="110" y="34" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700" font-family="Poppins, sans-serif">Agent State (dict)</text>
+          <text x="110" y="54" text-anchor="middle" fill="#334155" font-size="10" font-family="monospace">"goal": "Research AI"</text>
+          <text x="110" y="70" text-anchor="middle" fill="#334155" font-size="10" font-family="monospace">"step": 1, "done": False</text>
+
+          <line x1="215" y1="52" x2="255" y2="52" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="260" y="12" width="190" height="80" rx="10" fill="#0f172a"/>
+          <text x="355" y="34" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" font-family="Poppins, sans-serif">LLM Action (dict)</text>
+          <text x="355" y="54" text-anchor="middle" fill="#34d399" font-size="10" font-family="monospace">"action": "search"</text>
+          <text x="355" y="70" text-anchor="middle" fill="#34d399" font-size="10" font-family="monospace">"query": "Latest AI"</text>
+
+          <line x1="455" y1="52" x2="495" y2="52" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="500" y="12" width="170" height="80" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="585" y="38" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700" font-family="Poppins, sans-serif">Tool Result</text>
+          <text x="585" y="58" text-anchor="middle" fill="#047857" font-size="10" font-family="Inter, sans-serif">Updated back into</text>
+          <text x="585" y="74" text-anchor="middle" fill="#047857" font-size="10" font-family="Inter, sans-serif">Agent State dict</text>
+        </svg>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Read LLM Action &amp; Update Agent State</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">agent_state.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>agent_state = {"goal": "Check weather", "steps": 0, "done": False}
+llm_response = {"action": "search", "query": "Hyderabad weather"}
+
+action = llm_response.get("action", "none")
+agent_state["steps"] += 1
+agent_state["last_query"] = llm_response.get("query")
+
+print("Running action:", action)
+print("Updated state:", agent_state)</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Running action: search &bull; Updated state: {'goal': 'Check weather', 'steps': 1, 'done': False, 'last_query': 'Hyderabad weather'}
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>llm_response.get("action", "none")</code> safely fetches the action without crashing if the key is missing, and <code>agent_state["steps"] += 1</code> tracks execution progress inside the state dictionary.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 4: CONDITIONAL STATEMENTS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.4 Concept + Program</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Conditional Statements (<code>if / elif / else</code> — Agent Decision-Making)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Agents constantly decide what to do next based on the LLM's response—for example, whether to run a search tool, run a calculator, or return the final answer to the user.
+      </p>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Route an Agent Action</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">action_router.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>action = "calculate"
+
+if action == "search":
+    print("Calling web search tool...")
+elif action == "calculate":
+    print("Calling calculator tool...")
+elif action == "final_answer":
+    print("Replying to user...")
+else:
+    print("Unknown action, stopping safely.")</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Calling calculator tool...
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Python evaluates each condition from top to bottom. Only the matching branch (<code>elif action == "calculate"</code>) executes, and <code>else</code> catches unexpected outputs safely.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 5: LOOPS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.5 Concept + Program ★ Priority</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Loops (<code>for</code> &amp; <code>while</code> — Repeated Agent Execution)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        An AI agent does not stop after one line—it loops until the task is complete or a maximum step limit is reached. Use <code>for</code> to process items in a list and <code>while</code> to run multi-step agent loops safely.
+      </p>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Multi-Step Agent Loop with Step Limit</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">agent_loop.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>tasks = ["search docs", "summarize", "reply"]
+for idx, task in enumerate(tasks, start=1):
+    print(f"Queued step {idx}: {task}")
+
+step = 1
+max_steps = 3
+while step &lt;= max_steps:
+    print(f"Executing agent cycle {step}")
+    step += 1</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Queued step 1..3 &bull; Executing agent cycle 1, 2, 3
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> The <code>for</code> loop visits each planned task, while the <code>while</code> loop runs up to <code>max_steps</code> (<code>3</code>) so the agent can never loop forever.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 6: FUNCTIONS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.6 Concept + Program ★ Priority</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Functions (Build Reusable Agent Tools)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Every tool an AI agent can call—like a calculator, weather lookup, or database query—is just a Python <strong>function</strong> defined with <code>def</code>, accepting parameters and returning a result.
+      </p>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Reusable Calculator Tool Function</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">calculator_tool.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>def calculate(a: float, b: float, op: str = "add") -&gt; float:
+    if op == "add":
+        return a + b
+    if op == "multiply":
+        return a * b
+    return 0.0
+
+result = calculate(12, 4, op="multiply")
+print("Tool result:", result)</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Tool result: 48
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> <code>calculate()</code> accepts two numbers and an operation name (defaulting to <code>"add"</code>). Returning the value lets an agent pass the tool's output directly back to the LLM.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 7: EXCEPTION HANDLING -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider">1.7 Concept + Program ★ Priority</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Exception Handling (<code>try / except / finally / raise</code>)</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        APIs time out, tools receive bad inputs, and JSON can fail to parse. Wrap risky operations in <code>try / except</code> so your agent recovers gracefully instead of crashing, use <code>raise</code> to reject invalid inputs early, and use <code>finally</code> for cleanup.
+      </p>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-900">Simple Program: Safe Division Tool with Error Recovery</span>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">safe_tool.py</span>
+        </div>
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>def divide_tool(a: float, b: float) -&gt; str:
+    try:
+        if b == 0:
+            raise ValueError("Cannot divide by zero")
+        return f"Result: {a / b:.2f}"
+    except ValueError as err:
+        return f"Tool error: {err}"
+    finally:
+        print("Tool execution finished.")
+
+print(divide_tool(10, 0))</pre>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 text-sm font-mono text-slate-700 border-t border-slate-200">
+          <strong>Output:</strong> Tool execution finished. &bull; Tool error: Cannot divide by zero
+        </div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> When <code>b == 0</code>, <code>raise ValueError(...)</code> triggers the <code>except</code> block, returning a clean error message the LLM can read and recover from, while <code>finally</code> always runs at the end.
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/index.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Program Overview</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 2 Master View
+        </a>
+        <a href="/agentic-ai/day-2/part2.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 2 &bull; Intermediate Python</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 2: Part 1
+  </footer>
+
+</body>
+</html>

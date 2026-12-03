@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 3: Part 7 - Complete AI Tools Directory &amp; Tool-Specific Prompting | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, p, li, td, th, a, span, button, input, select { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-blue-700 font-bold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-sky-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 hidden sm:inline">Module 3: Part 7 &bull; Complete AI Tools Directory</span>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-3/part6.html" class="px-3 py-1.5 rounded-lg border border-sky-200 text-slate-700 hover:bg-sky-50 font-semibold">Prev: Part 6</a>
+        <a href="/agentic-ai/day-3/part8.html" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 8</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-sky-50 border-b border-sky-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-blue-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-blue-700">AI Generalist</a><span>/</span>
+        <span>Module 3: Prompt Engineering</span><span>/</span>
+        <span class="text-blue-800 font-bold">Part 7</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-600">
+        <span class="font-semibold text-blue-700">Part 7 of 9</span>
+        <span class="w-24 h-2 bg-sky-100 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-gradient-to-r from-sky-500 to-blue-600" style="width: 78%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 3 &bull; Part 7 of 9 &bull; The Complete AI Landscape
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Master Directory of Modern AI Tools &amp; How Each One Thinks
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Great prompt engineers never use one prompt style for every AI tool. An LLM chatbot, a reasoning model, a coding agent, an image diffuser, and a video generator each parse language differently. Explore every major AI tool across 7 categories and learn the exact prompting mindset behind each one.
+      </p>
+    </div>
+
+    <!-- VETERAN PRINCIPLE: HOW PROMPTING CHANGES PER AI MODALITY -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Veteran Insight &bull; Modality Shift</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">One Law Every Master Prompt Engineer Knows: Match the Model Architecture</h2>
+      </div>
+
+      
+      <figure class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2">
+        <img src="/agentic-ai/day-3/images/ai-tools-ecosystem.jpg" alt="The Unified AI Tools Landscape: One Core Prompt Blueprint Adapted Across Every Modality" class="w-full rounded-lg border border-sky-200 shadow-sm object-cover max-h-[420px]">
+        <figcaption class="text-sm text-blue-900 font-semibold text-center">The Unified AI Tools Landscape: One Core Prompt Blueprint Adapted Across Every Modality</figcaption>
+      </figure>
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 820 150" class="w-full min-w-[640px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle">
+            <rect x="8" y="16" width="152" height="118" rx="12" fill="#0284c7"/>
+            <text x="84" y="42" fill="#ffffff" font-size="12" font-weight="700">Chat LLMs</text>
+            <text x="84" y="64" fill="#e0f2fe" font-size="10.5">GPT-4o, Claude, Gemini</text>
+            <text x="84" y="88" fill="#ffffff" font-size="10">Prompt with Role +</text>
+            <text x="84" y="104" fill="#ffffff" font-size="10">Few-Shot + Format</text>
+
+            <rect x="172" y="16" width="152" height="118" rx="12" fill="#2563eb"/>
+            <text x="248" y="42" fill="#ffffff" font-size="12" font-weight="700">Reasoning Models</text>
+            <text x="248" y="64" fill="#dbeafe" font-size="10.5">o1 / o3, DeepSeek-R1</text>
+            <text x="248" y="88" fill="#ffffff" font-size="10">Give Goal + Constraints;</text>
+            <text x="248" y="104" fill="#ffffff" font-size="10">skip micro-steps!</text>
+
+            <rect x="336" y="16" width="152" height="118" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <text x="412" y="42" fill="#0369a1" font-size="12" font-weight="700">AI Coding Agents</text>
+            <text x="412" y="64" fill="#334155" font-size="10.5">Cursor, Windsurf, Copilot</text>
+            <text x="412" y="88" fill="#0f172a" font-size="10">Give Specs, File Paths</text>
+            <text x="412" y="104" fill="#0f172a" font-size="10">&amp; Test Assertions</text>
+
+            <rect x="500" y="16" width="152" height="118" rx="12" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="576" y="42" fill="#1e40af" font-size="12" font-weight="700">Image Diffusion</text>
+            <text x="576" y="64" fill="#334155" font-size="10.5">Midjourney, Flux, Ideogram</text>
+            <text x="576" y="88" fill="#0f172a" font-size="10">Visual Nouns, Lens,</text>
+            <text x="576" y="104" fill="#0f172a" font-size="10">Lighting, Texture</text>
+
+            <rect x="664" y="16" width="148" height="118" rx="12" fill="#1d4ed8"/>
+            <text x="738" y="42" fill="#ffffff" font-size="12" font-weight="700">Video &amp; Audio AI</text>
+            <text x="738" y="64" fill="#dbeafe" font-size="10.5">Sora, Runway, Suno</text>
+            <text x="738" y="88" fill="#ffffff" font-size="10">Camera Motion +</text>
+            <text x="738" y="104" fill="#ffffff" font-size="10">Timeline / BPM Tags</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FILTERABLE DIRECTORY OF ALL AI TOOLS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Interactive Explorer &bull; Complete AI Ecosystem</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">All Major AI Tools Available (Browse by Category or Search)</h2>
+        </div>
+        <input id="toolSearchInput" type="text" oninput="filterAiTools()" placeholder="Search tool name or task (e.g. Claude, Cursor, video, SQL)..." class="w-full md:w-80 px-3.5 py-2 rounded-lg border border-sky-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="toolCatButtons">
+        <button type="button" onclick="setToolCat('all')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white">All Tools (32)</button>
+        <button type="button" onclick="setToolCat('llm')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">LLMs &amp; Reasoning</button>
+        <button type="button" onclick="setToolCat('research')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Search &amp; Research</button>
+        <button type="button" onclick="setToolCat('code')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Coding &amp; App Builders</button>
+        <button type="button" onclick="setToolCat('image')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Image &amp; Design</button>
+        <button type="button" onclick="setToolCat('video')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Video &amp; Animation</button>
+        <button type="button" onclick="setToolCat('audio')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Voice &amp; Music</button>
+        <button type="button" onclick="setToolCat('auto')" class="tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Productivity &amp; Automation</button>
+      </div>
+
+      <div id="aiToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"></div>
+    </section>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-sky-200">
+      <a href="/agentic-ai/day-3/part6.html" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Previous: Part 6 (Frameworks &amp; Eval)</span>
+      </a>
+      <a href="/agentic-ai/day-3/all.html" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 font-bold text-sm text-center">View All 9 Module 3 Parts</a>
+      <a href="/agentic-ai/day-3/part8.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+        <span>Next: Part 8 (Pro Prompt Library for Every Tool)</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-sky-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 3: Part 7
+  </footer>
+
+  <script>
+    const aiToolsCatalog = [
+      { cat: 'llm', catName: 'LLM & Reasoning', name: 'ChatGPT (GPT-4o / o-series)', best: 'All-around reasoning, data analysis, multimodal vision, voice & structured JSON.', tip: 'Use System+Developer boundaries for GPT-4o; use concise goal+constraints for o1/o3 reasoning models.' },
+      { cat: 'llm', catName: 'LLM & Reasoning', name: 'Claude (Sonnet / Opus)', best: 'Long-context writing, clean architecture refactoring, nuanced analysis & Artifacts UI.', tip: 'Wrap long specs inside XML tags like <context> and <instructions> for peak precision.' },
+      { cat: 'llm', catName: 'LLM & Reasoning', name: 'Google Gemini (2.5 Pro / Flash)', best: 'Massive 1M-2M token context (entire codebases/videos), Google Workspace & fast tool calling.', tip: 'Put massive documents first and your specific question at the very bottom of the prompt.' },
+      { cat: 'llm', catName: 'LLM & Reasoning', name: 'DeepSeek (R1 & V3)', best: 'Open-weight deep math/algorithm reasoning & low-cost API workflows.', tip: 'Avoid writing "think step by step" inside R1—give exact output verification checks instead.' },
+      { cat: 'llm', catName: 'LLM & Reasoning', name: 'Grok (xAI)', best: 'Real-time X/web pulse checks, conversational coding & technical brainstorming.', tip: 'Specify time windows and explicitly instruct primary-source verification.' },
+      { cat: 'llm', catName: 'LLM & Reasoning', name: 'Llama / Mistral / Qwen', best: 'Self-hosted, private, local or fine-tuned enterprise AI deployments via Ollama/vLLM.', tip: 'Always keep Temperature low (0.1-0.3) and supply 2-3 few-shot examples.' },
+
+      { cat: 'research', catName: 'Search & Research', name: 'Perplexity AI', best: 'Live cited web answers, market comparisons, and real-time fact checking.', tip: 'Constrain domain scope ("Use only official docs or peer-reviewed papers from 2024-2026").' },
+      { cat: 'research', catName: 'Search & Research', name: 'NotebookLM', best: 'Zero-hallucination study guides, podcasts & Q&A strictly grounded in your uploaded PDFs.', tip: 'Ask cross-source synthesis questions ("Compare Source A vs Source B with exact quotes").' },
+      { cat: 'research', catName: 'Search & Research', name: 'Elicit & Consensus', best: 'Searching scientific literature and extracting structured tables from academic papers.', tip: 'Specify population, intervention, metric, and study-type filters.' },
+      { cat: 'research', catName: 'Search & Research', name: 'Google AI Studio', best: 'Testing Gemini system prompts, temperature, token counts & JSON schemas interactively.', tip: 'Use Structured Outputs mode + System Instructions pane separately.' },
+
+      { cat: 'code', catName: 'Coding & App Builders', name: 'Cursor / Windsurf', best: 'AI-native IDEs for multi-file codebase edits, refactoring, terminal fixes & agent workflows.', tip: 'Reference exact files (@file), declare tech stack constraints, and ask for tests alongside code.' },
+      { cat: 'code', catName: 'Coding & App Builders', name: 'GitHub Copilot', best: 'Inline autocomplete, PR summaries, unit-test generation inside VS Code/JetBrains.', tip: 'Write clear docstrings & type hints right above a function—Copilot uses them as live prompts.' },
+      { cat: 'code', catName: 'Coding & App Builders', name: 'Claude Code', best: 'Terminal-first autonomous software engineering across git, builds, tests & debugging.', tip: 'State acceptance criteria ("Edit auth.py and run pytest until all tests pass").' },
+      { cat: 'code', catName: 'Coding & App Builders', name: 'Bolt.new / Lovable / Replit Agent', best: 'Prompt-to-full-stack web apps with live preview, auth, and database wiring.', tip: 'Prompt in phases: (1) Data schema + layout, (2) Core flows, (3) Polish & edge cases.' },
+      { cat: 'code', catName: 'Coding & App Builders', name: 'v0 by Vercel', best: 'Generating clean Tailwind + React UI components and dashboards in seconds.', tip: 'Specify color palette, typography, grid responsiveness, and interactive states explicitly.' },
+
+      { cat: 'image', catName: 'Image & Design', name: 'Midjourney', best: 'Cinematic photography, concept art, product mockups & editorial visuals.', tip: 'Describe concrete lighting, camera lens (85mm f/1.8), composition & aspect ratio (--ar 16:9).' },
+      { cat: 'image', catName: 'Image & Design', name: 'Flux (Black Forest Labs)', best: 'Hyper-realistic human hands/faces, accurate spatial layouts & open-weight image control.', tip: 'Write full descriptive English sentences specifying foreground, midground, and lighting.' },
+      { cat: 'image', catName: 'Image & Design', name: 'Ideogram', best: 'Posters, logos, T-shirts, and typography where exact legible English text is inside the image.', tip: 'Wrap exact text inside double quotes (e.g. "BRAINOVISION SUMMIT 2026") and specify font mood.' },
+      { cat: 'image', catName: 'Image & Design', name: 'GPT-4o Image / DALL-E 3', best: 'Conversational multi-turn diagramming, comics, infographics & character edits.', tip: 'Specify exact text labels, white/clean background rules, and spatial quadrant placement.' },
+      { cat: 'image', catName: 'Image & Design', name: 'Adobe Firefly & Leonardo AI', best: 'Commercially safe generative fill, brand textures & game asset pipelines.', tip: 'Combine style reference weights with negative exclusions ("no distorted text, no watermark").' },
+      { cat: 'image', catName: 'Image & Design', name: 'Canva Magic Studio', best: 'Instant social posts, pitch graphics & marketing layouts ready for brand editing.', tip: 'Specify format, target audience mood, and 3-color brand palette.' },
+
+      { cat: 'video', catName: 'Video & Animation', name: 'OpenAI Sora / Google Veo', best: 'Photorealistic multi-second scenes with complex lighting, physics & fluid camera tracking.', tip: 'Structure prompts chronologically: [Camera Move] -> [Subject Action] -> [Physics/Lighting].' },
+      { cat: 'video', catName: 'Video & Animation', name: 'Runway Gen-3 / Gen-4', best: 'Filmmaker control: camera panning/zooming, motion brushes & image-to-video continuity.', tip: 'Keep one clear camera movement + one primary action per clip; avoid packing 5 cuts in one prompt.' },
+      { cat: 'video', catName: 'Video & Animation', name: 'Kling AI / Luma / Pika', best: 'Dynamic character motion, 3D orbit shots & rapid marketing reels.', tip: 'Use concrete motion verbs ("slowly turns head toward sunset, wind ripples silk jacket").' },
+      { cat: 'video', catName: 'Video & Animation', name: 'HeyGen', best: 'Lip-synced AI presenter & multilingual training avatar videos from scripts.', tip: 'Write natural spoken cadence with short sentences and explicit [pause] cues.' },
+
+      { cat: 'audio', catName: 'Voice & Music', name: 'ElevenLabs', best: 'Studio-grade narration, multilingual dubbing & expressive AI voice agents.', tip: 'Use ellipses (...), em-dashes, and stage cues rather than CAPS for natural pacing.' },
+      { cat: 'audio', catName: 'Voice & Music', name: 'Suno & Udio', best: 'Full studio songs with vocals, harmonies, lyrics & genre arrangement.', tip: 'Put music style tags at top (Genre, BPM, Mood, Vocal type) and structural tags ([Verse 1], [Chorus]) in lyrics.' },
+      { cat: 'audio', catName: 'Voice & Music', name: 'Whisper / Descript', best: 'High-accuracy multilingual speech-to-text transcription and text-based video editing.', tip: 'Supply domain glossary/proper nouns as initial prompt hints to prevent spelling errors.' },
+
+      { cat: 'auto', catName: 'Productivity & Automation', name: 'Gamma', best: 'Generating complete, beautifully designed slide decks from an outline or document.', tip: 'Provide slide-by-slide bullet limits and specify "1 key visual takeaway per slide".' },
+      { cat: 'auto', catName: 'Productivity & Automation', name: 'Notion AI', best: 'Workspace Q&A, action-item extraction from meeting notes & knowledge base drafting.', tip: 'Ask for structured database properties (Owner, Priority, Due Date) in table output.' },
+      { cat: 'auto', catName: 'Productivity & Automation', name: 'n8n / Make / Zapier AI', best: 'Connecting LLMs to Gmail, Slack, CRMs, webhooks & multi-step business automations.', tip: 'Prompt intermediate LLM nodes for strict flat JSON so downstream API nodes never break.' },
+      { cat: 'auto', catName: 'Productivity & Automation', name: 'Otter.ai / Fireflies', best: 'Live meeting capture, speaker attribution & automated follow-up summaries.', tip: 'Create custom post-meeting summary prompts separating Decisions vs Risks vs Action Owners.' }
+    ];
+
+    let activeToolCat = 'all';
+    function setToolCat(cat) {
+      activeToolCat = cat;
+      document.querySelectorAll('.tool-cat-btn').forEach(btn => {
+        const isOn = btn.getAttribute('onclick').includes("'" + cat + "'");
+        btn.className = isOn
+          ? 'tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white'
+          : 'tool-cat-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200';
+      });
+      filterAiTools();
+    }
+
+    function filterAiTools() {
+      const q = document.getElementById('toolSearchInput').value.toLowerCase().trim();
+      const filtered = aiToolsCatalog.filter(t =>
+        (activeToolCat === 'all' || t.cat === activeToolCat) &&
+        (!q || t.name.toLowerCase().includes(q) || t.best.toLowerCase().includes(q) || t.tip.toLowerCase().includes(q) || t.catName.toLowerCase().includes(q))
+      );
+      document.getElementById('aiToolsGrid').innerHTML = filtered.map(t => `
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-white border border-sky-200 text-sky-700">${t.catName}</span>
+            <h3 class="text-base font-bold text-blue-950">${t.name}</h3>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong>Best for:</strong> ${t.best}</p>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-sky-200 text-sm text-blue-900">
+            <strong>Pro Prompt Tip:</strong> ${t.tip}
+          </div>
+        </div>
+      `).join('') || '<div class="col-span-full text-center py-6 text-slate-500">No tools matched your search.</div>';
+    }
+    filterAiTools();
+  </script>
+</body>
+</html>

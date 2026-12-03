@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 1: Part 5 - 1960s Programming Languages & Intelligent Programs | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 1: Part 5 &bull; 1960s Languages & Systems</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-1/part4.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Prev: Part 4
+        </a>
+        <a href="/agentic-ai/day-1/part6.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all flex items-center gap-1 shadow-sm">
+          <span>Next: Part 6</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 1</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 5</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 5 of 15</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[35%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider block">Symbolic Era</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+          PART 5 – 1960s: Early AI, Programming Languages and Intelligent Programs
+        </h1>
+      </div>
+
+      <!-- 7. Languages in Early AI -->
+      <div class="space-y-4">
+        <h2 class="text-base font-bold text-slate-900">7. Historical Reality of Early AI Languages</h2>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Early AI researchers lacked modern Python, GPUs, and high-level libraries. They operated on mainframe main memories measuring kilobytes.
+        </p>
+
+        <!-- Chronological Table of AI Programming Languages -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl my-4">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-brand-900 text-white uppercase text-xs tracking-wider">
+              <tr>
+                <th class="py-2.5 px-4">Language / Technology</th>
+                <th class="py-2.5 px-4">Historical Role in Computing & AI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-900">Assembly Language</td>
+                <td class="py-2.5 px-4">Low-level machine instruction control of early electronic hardware.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-slate-900">FORTRAN (1957)</td>
+                <td class="py-2.5 px-4">Formula Translation; scientific computing and matrix linear algebra.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-brand-700">LISP (1958)</td>
+                <td class="py-2.5 px-4">List Processing; the definitive language of Symbolic AI, trees, and logic.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-slate-900">ALGOL (1958/1960)</td>
+                <td class="py-2.5 px-4">Structured algorithmic and recursive mathematical computation.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-900">C Language (1972)</td>
+                <td class="py-2.5 px-4">Developed by Dennis Ritchie for Unix systems; not original 1960s AI tool.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-slate-900">MATLAB (Late 1970s / 1984)</td>
+                <td class="py-2.5 px-4">Interactive matrix calculator for engineering; not a 1960s AI language.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-900">R Language (1990s)</td>
+                <td class="py-2.5 px-4">Developed by Ihaka & Gentleman for statistical data science modeling.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LISP Deep Dive with McCarthy Photo -->
+        <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-200 flex flex-col sm:flex-row gap-5 items-center">
+          <img 
+            src="https://images.openai.com/static-rsc-4/Z1BthrmdPEp0netuyjjjAxl2i7fiMTNPIJZOUKdX7XcISyMQJTi4n_3Gojs10Hb1XI7xg6NubmSyZSqda1GKrgZ8uw4Ruwag5LV2DXKLzI6uf4IrnivOCnTQHXrZnUaVdlEqp6D7HF4USKj-sJZH5tvbgSWXEBhrwxzTKwQCMIg?purpose=inline" 
+            alt="John McCarthy with LISP"
+            class="w-32 h-40 object-cover rounded-lg border border-slate-300"
+            loading="lazy"
+          >
+          <div class="text-base sm:text-lg text-slate-700 space-y-2">
+            <strong class="text-slate-900 block">7.1 John McCarthy & LISP (1958)</strong>
+            <p>
+              LISP treated code and data identically through nested symbolic expressions (S-expressions). For example:
+            </p>
+            <div class="p-2 bg-white rounded border border-slate-300 font-mono text-sm text-blue-900">
+              (+ 10 (* 5 2)) ; Evaluates to 20
+            </div>
+            <p class="text-base text-slate-500">
+              Ideal for tree traversal, knowledge graphs, automated theorem proving, and natural language grammars.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Four Historic 1960s AI Programs -->
+      <div class="space-y-4 pt-4 border-t border-slate-100">
+        <h2 class="text-base font-bold text-slate-900">8. Historic 1960s AI Programs</h2>
+        <p class="text-base sm:text-lg text-slate-700">
+          Decades before ChatGPT, researchers built early prototypes for dialog, robotics, planning, and expert analysis:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- ELIZA -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/TinwbLLFsFTvnJSpmy15YqUbk_IEdn27tIV2G8MESzgCqmCFnZw2ZVdvlT_0zEcRmfj0n-0cfXgny57x0IReh2TvDEfGP0WVX8gAJJ1-Fs3nJ26fdh7xTj1NeUNw7vtI2owtql4rp4YK5zUWSo1xQtES9W7JJlQ50KdpxPZOsqg?purpose=inline" 
+              alt="ELIZA MIT Chatbot 1966"
+              class="w-full h-32 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">ELIZA (1966) &bull; Joseph Weizenbaum (MIT)</strong>
+            <p class="text-slate-600 text-base leading-relaxed">
+              First conversational chatbot; simulated a Rogerian psychotherapist using pattern-matching decomposition rules.
+            </p>
+          </div>
+
+          <!-- Shakey -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/-kzjD8eJoQDbhWc866xX4657NMpnWceIsLR1CNc4u6IzXjoTVGJ4v4vNOb-wQFxdwFxIr5Xe9-OzgrprMRTETQy7F_BcjzXrSuiIiN5duP_v1FOMWfBFT5lusUtiq7Uv7JLqep8oMouhdFzD2ME4f_ZZKfDZvEKhKrfmAGafdCA?purpose=inline" 
+              alt="Shakey the Robot SRI 1966-1972"
+              class="w-full h-32 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">Shakey the Robot (1966–1972) &bull; SRI</strong>
+            <p class="text-slate-600 text-base leading-relaxed">
+              First mobile robot combining perception (camera/bumpers), planning (STRIPS), and physical action execution.
+            </p>
+          </div>
+
+          <!-- DENDRAL -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/Hq22VxgyV2EmFL6Xnqn6OBeaxI48g10AZfaZB3xTtkXwbwOk7L19SU0FIz_HsLy6GwtDRcYZm7JJpsK0QAQZEPFMASAMroMy-7Oirn_vl8YGvWhPax_b4FeQsry_5TYRKOTAwTNaTSaByqORppjRPBJufmOp3fxxMpdD6XfA8Nc?purpose=inline" 
+              alt="DENDRAL Expert System"
+              class="w-full h-32 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">DENDRAL (1965) &bull; Stanford University</strong>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Early expert system helping organic chemists infer unknown molecular structures from mass spectrometry.
+            </p>
+          </div>
+
+          <!-- SHRDLU -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <img 
+              src="https://images.openai.com/static-rsc-4/2E5-WC7u7AO4yqyL54RS4QJ7yHxW3dT6zDc2SL_oOs11mt1KKOTKev52EvRpALdNi9B85hqa0lPOTH1xtw-9XvqmYK94oP86oNjM0sjH6Iy5eT9OZDk4Buh4v5FSpXiW2n8_c1GSl0jeOnyrTC_0gjWS2LztBtHzRTtzr_p1lew?purpose=inline" 
+              alt="SHRDLU Blocks World 1970"
+              class="w-full h-32 object-cover rounded-lg border border-slate-300"
+              loading="lazy"
+            >
+            <strong class="text-slate-900 block text-sm">SHRDLU (1970) &bull; Terry Winograd (MIT)</strong>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Natural language understanding system that answered questions and moved virtual 3D blocks in a toy universe.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/day-1/part4.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Prev: Part 4 &bull; Early ML & Perceptrons</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-1/part6.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 6 &bull; 1970s First AI Winter</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 1: Part 5
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 9 - Knowledge Graphs | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 6: Part 9 &bull; Knowledge Graphs</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-5/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 5 Review
+        </a>
+        
+        <a href="/agentic-ai/day-6/part10.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 10</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 6</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 9</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 9 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 50%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 05 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 06
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 06: Memory and Context Engineering
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Make AI agents retain, organise, retrieve and use relevant information across conversations and tasks.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 9</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Knowledge Graphs
+        </h2>
+      </div>
+
+      <!-- 9.1 WHAT IS A KNOWLEDGE GRAPH -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">9.1 What is a Knowledge Graph?</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          A <strong>Knowledge Graph</strong> is a structured representation of information modeled as interconnected entities and the explicit semantic relationships between them. It represents knowledge as:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 bg-brand-50 border border-brand-200 rounded-lg">
+            <span class="font-bold text-blue-900 block mb-1">Nodes (Entities)</span>
+            <span class="text-slate-600">Represent objects, concepts, or people (e.g., <code class="font-mono">Rahul</code>, <code class="font-mono">Python</code>, <code class="font-mono">Inventory Project</code>).</span>
+          </div>
+          <div class="p-3 bg-brand-50 border border-brand-200 rounded-lg">
+            <span class="font-bold text-blue-900 block mb-1">Edges (Relationships)</span>
+            <span class="text-slate-600">Directed arrows expressing explicit semantic connections (e.g., <code class="font-mono">STUDIES</code>, <code class="font-mono">USES</code>, <code class="font-mono">BUILDING</code>).</span>
+          </div>
+          <div class="p-3 bg-brand-50 border border-brand-200 rounded-lg">
+            <span class="font-bold text-blue-900 block mb-1">Properties</span>
+            <span class="text-slate-600">Key-value metadata describing entities or relationships (e.g., <code class="font-mono">version: 3.12</code>, <code class="font-mono">confidence: 0.95</code>).</span>
+          </div>
+        </div>
+
+        <!-- Image: Medium Agentic Knowledge Graphs -->
+        <div class="my-6 rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img 
+            src="https://images.openai.com/static-rsc-4/OwTMzIlBEypW5uzToVxDgPPNQn9jihRyg7gdrQNhB2eSRwGJK_Eh6dmUYmno8uBGEwbjgoejeZkNTzQ82dezFudFFl8n8s4EzgyzpCAhx8Pd78RkMOCruhCC0qDeTzGrxkzKIrR1iBkgsB9OITKBTEIrHTSbVtJjqwadVy9qiFc?purpose=inline" 
+            alt="Agentic Knowledge Graphs: A Practical Guide" 
+            class="w-full h-auto object-cover"
+          >
+          <div class="p-3 bg-slate-50 border-t border-slate-200 text-sm text-slate-500 flex items-center justify-between">
+            <span>Figure 9.1: Entity-Relationship Traversal and Reasoning with Agentic Knowledge Graphs (Medium)</span>
+            <a href="https://medium.com/%40udayaravidu94/agentic-knowledge-graphs-a-practical-guide-d13b265449df?utm_source=chatgpt.com" target="_blank" rel="noopener" class="text-brand-600 hover:underline font-semibold">Source: medium.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9.2 & 9.3 TRIPLES -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">9.2 Triples: Subject &bull; Predicate &bull; Object</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Knowledge graphs represent facts through standard atomic <strong>triples</strong>:
+        </p>
+
+        <div class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto space-y-1">
+          <p>(Rahul, studies, Computer Science)</p>
+          <p>(Rahul, interested_in, Artificial Intelligence)</p>
+          <p>(Rahul, building, Inventory Project)</p>
+          <p>(Inventory Project, uses, Python)</p>
+          <p>(Inventory Project, uses, MySQL)</p>
+        </div>
+
+        <h4 class="font-bold text-slate-900 text-sm pt-2">9.4 Why Are Knowledge Graphs Powerful for Agents?</h4>
+        <p class="text-base text-slate-600 leading-relaxed">
+          If a user asks: <em>"Suggest another project using technologies I already know"</em>, a standard vector search might fail to find the exact overlap. A Knowledge Graph agent traverses the graph:
+        </p>
+        <div class="p-3 bg-brand-50 border border-brand-200 rounded-lg text-sm font-mono text-blue-900">
+          Rahul -> building -> Inventory Project -> uses -> [Python, MySQL]<br>
+          Query: Find projects requiring [Python, MySQL] matching [Artificial Intelligence]!
+        </div>
+      </div>
+
+      <!-- 9.5 & 9.6 MYSQL TRIPLE TABLE -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">9.5 Representing Knowledge Graphs in MySQL</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          You do not need a heavy enterprise graph database like Neo4j for classroom or small agent applications. Basic triples can be represented directly in MySQL:
+        </p>
+
+        <div class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto">
+<pre><code>CREATE TABLE knowledge_graph (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    subject VARCHAR(255) NOT NULL,
+    predicate VARCHAR(100) NOT NULL,
+    object VARCHAR(255) NOT NULL,
+    INDEX idx_subject (subject),
+    INDEX idx_predicate (predicate),
+    INDEX idx_object (object)
+);
+
+INSERT INTO knowledge_graph (subject, predicate, object) VALUES
+('Rahul', 'studies', 'Computer Science'),
+('Rahul', 'interested_in', 'Artificial Intelligence'),
+('Inventory Project', 'uses', 'Python'),
+('Inventory Project', 'uses', 'MySQL');</code></pre>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-950">
+          <strong>Key Architectural Difference:</strong> A <strong>Knowledge Graph</strong> models structured, discrete facts and relationships (deterministic traversal). A <strong>Vector Database</strong> models semantic similarity in high-dimensional embedding space (probabilistic retrieval). High-end agentic architectures often combine both into GraphRAG.
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-6/part8.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 6 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-6/part10.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 10</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 6: Part 9
+  </footer>
+
+</body>
+</html>

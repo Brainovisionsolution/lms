@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 15 - Assignments and Practical Challenges | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 6: Part 15 &bull; Assignments and Practical Challenges</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-5/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 5 Review
+        </a>
+        
+        <a href="/agentic-ai/day-6/part16.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 16</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 6</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 15</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 15 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 83%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 05 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 06
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 06: Memory and Context Engineering
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Make AI agents retain, organise, retrieve and use relevant information across conversations and tasks.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 15</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Assignments and Practical Challenges
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Assignment 1 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">Assignment 1: Personal Learning Assistant</h4>
+            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-xs font-bold uppercase">Core Lab</span>
+          </div>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Build an assistant that retains: student technical interests, current learning milestones, completed modules, pending coding topics, and preferred learning formats (code-heavy vs theoretical). When prompted with <em>"What should I study next?"</em>, it must formulate a personalized study agenda grounded in stored history.
+          </p>
+          <div class="text-sm text-brand-700 font-medium">Concepts: Short-Term Memory, Long-Term MySQL Persistence, Semantic Categorization.</div>
+        </div>
+
+        <!-- Assignment 2 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">Assignment 2: Project Management Assistant</h4>
+            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-xs font-bold uppercase">Enterprise</span>
+          </div>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Construct an agent that tracks multi-turn software projects: technical requirements, database architecture choices, completed sprint tasks, and pending blocker bugs. When the team lead asks <em>"What should we work on today?"</em>, it extracts pending milestones from episodic memory.
+          </p>
+          <div class="text-sm text-brand-700 font-medium">Concepts: Episodic Memory, Event Timestamps, Rolling Summarization.</div>
+        </div>
+
+        <!-- Assignment 3 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">Assignment 3: Personal Knowledge Graph Assistant</h4>
+            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-xs font-bold uppercase">Graph AI</span>
+          </div>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Build a memory system storing subject-predicate-object triples in MySQL (e.g., people, projects, technologies, repositories). The assistant must execute multi-hop graph queries to solve relational queries such as <em>"Suggest another project that uses libraries I have previously mastered."</em>
+          </p>
+          <div class="text-sm text-brand-700 font-medium">Concepts: Knowledge Graphs, Entity Triples, Graph Traversal.</div>
+        </div>
+
+        <!-- Assignment 4 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">Assignment 4: Memory Management &amp; Privacy Dashboard</h4>
+            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-xs font-bold uppercase">Governance</span>
+          </div>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Develop full CRUD management for agent memories: <code class="font-mono text-slate-800">/remember</code>, <code class="font-mono text-slate-800">/forget &lt;id&gt;</code>, <code class="font-mono text-slate-800">/list_memories</code>, and TTL-based expiration for temporary meeting reminders.
+          </p>
+          <div class="text-sm text-brand-700 font-medium">Concepts: Memory Lifecycle, Eviction Policies, GDPR Right-to-Erasure.</div>
+        </div>
+
+        <!-- Assignment 5 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">Assignment 5: Context Engineering Challenge</h4>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Capstone</span>
+          </div>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Supply the agent with a synthetic 100-message transcript (~5,000 tokens). Implement an automated context budgeter that isolates salient facts, generates an updated rolling summary, packs the last 5 turns, and executes without exceeding a strict 1,200-token input budget!
+          </p>
+          <div class="text-sm text-brand-700 font-medium">Concepts: Token Budgeting, Sliding Window, Lossless Factual Compression.</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-6/part14.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 6 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-6/part16.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 16</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 6: Part 15
+  </footer>
+
+</body>
+</html>

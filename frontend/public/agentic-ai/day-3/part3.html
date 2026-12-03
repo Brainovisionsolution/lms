@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 3: Part 3 - Step-by-Step CoT, Decomposition, ReAct, RAG, Meta &amp; Multimodal Prompting | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, p, li, td, th, a, span, button, input, select { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-blue-700 font-bold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-sky-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 hidden sm:inline">Module 3: Part 3 &bull; Reasoning, ReAct, RAG, System &amp; Multimodal Prompting</span>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-3/part2.html" class="px-3 py-1.5 rounded-lg border border-sky-200 text-slate-700 hover:bg-sky-50 font-semibold">Prev: Part 2</a>
+        <a href="/agentic-ai/day-3/part4.html" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 4</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-sky-50 border-b border-sky-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-blue-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-blue-700">AI Generalist</a><span>/</span>
+        <span>Module 3: Prompt Engineering</span><span>/</span>
+        <span class="text-blue-800 font-bold">Part 3</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-600">
+        <span class="font-semibold text-blue-700">Part 3 of 9</span>
+        <span class="w-24 h-2 bg-sky-100 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-gradient-to-r from-sky-500 to-blue-600" style="width: 33%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 3 &bull; Part 3 of 9 &bull; Advanced Prompting Patterns
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Chain-of-Thought, Task Decomposition, Iterative Critique, ReAct, RAG, Meta &amp; Multimodal Prompting
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Learn how to guide multi-step reasoning, break huge projects into clean stages, iterate toward perfection, ground answers in retrieved documents, structure system vs. user authority, and prompt across images, PDFs, audio, and video.
+      </p>
+    </div>
+
+    <!-- 14. CHAIN OF THOUGHT + 15. DECOMPOSITION + 16. ITERATIVE + 17. SELF CRITIQUE -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Concepts 14&ndash;17 &bull; Reasoning &amp; Refinement</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Step-by-Step CoT, Decomposition, Iteration &amp; Self-Critique</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">14. Chain-of-Thought (Step-by-Step Verification)</div>
+          <p class="text-base text-slate-700">
+            Example: <em>"500 students each pay &#8377;2,000; mentor receives 40%. Break the problem into logical steps, show formulas, calculations, and verify."</em><br>
+            &bull; Revenue = 500 &times; 2,000 = <strong>&#8377;10,00,000</strong><br>
+            &bull; Mentor = 40% &times; 10,00,000 = <strong>&#8377;4,00,000</strong><br>
+            &bull; Remaining = <strong>&#8377;6,00,000</strong>
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">15. Task Decomposition Prompting</div>
+          <p class="text-base text-slate-700">Never ask an LLM to build a full e-commerce app in one shot. Split into 7 ordered stages: (1) Requirements &rarr; (2) DB schema &rarr; (3) Frontend &rarr; (4) APIs &rarr; (5) Auth &rarr; (6) Payments &rarr; (7) Testing &amp; deployment.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">16. Iterative Prompting (4-Round Refinement)</div>
+          <p class="text-base text-slate-700">You rarely get perfection on Round 1. Keep refining: Round 1 draft post &rarr; Round 2 stronger hook &amp; real example &rarr; Round 3 150-word limit &rarr; Round 4 call to action + hashtags.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">17. Self-Critique &amp; Verification</div>
+          <p class="text-base text-slate-700">Ask: <em>"Review your Python code for syntax errors, unhandled exceptions, or security risks and return a fixed version."</em> (Always double-check critical code with real tests too!)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. REACT + 19. RAG + 20. META + 21. SYSTEM VS USER -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Concepts 18&ndash;21 &bull; Tool Loops, Grounding &amp; Prompt Hierarchy</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">ReAct, Retrieval-Augmented Prompting, Meta-Prompting &amp; Prompt Layers</h2>
+      </div>
+
+      <!-- ReAct SVG -->
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <div class="text-sm font-bold text-blue-900 mb-2">18. ReAct Framework (Reasoning + Acting)</div>
+        <svg viewBox="0 0 760 110" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="11" font-weight="700">
+            <rect x="12" y="20" width="165" height="68" rx="10" fill="#0284c7"/>
+            <text x="94" y="48" fill="#ffffff">1. Reason / Plan</text>
+            <text x="94" y="68" fill="#e0f2fe" font-weight="400" font-size="10">Need Hyderabad AI events</text>
+
+            <rect x="200" y="20" width="165" height="68" rx="10" fill="#2563eb"/>
+            <text x="282" y="48" fill="#ffffff">2. Action (Tool Call)</text>
+            <text x="282" y="68" fill="#dbeafe" font-weight="400" font-size="10">search_web("AI conf...")</text>
+
+            <rect x="388" y="20" width="165" height="68" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <text x="470" y="48" fill="#0369a1">3. Observation</text>
+            <text x="470" y="68" fill="#334155" font-weight="400" font-size="10">Receives fees &amp; dates</text>
+
+            <rect x="576" y="20" width="170" height="68" rx="10" fill="#e0f2fe" stroke="#2563eb" stroke-width="2"/>
+            <text x="661" y="48" fill="#1e40af">4. Answer / Loop</text>
+            <text x="661" y="68" fill="#334155" font-weight="400" font-size="10">Compares &amp; responds</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="font-bold text-blue-900 text-base">19. Retrieval-Augmented (Grounding) Prompting</div>
+          <p class="text-base text-slate-700">Provide your college's official exam policy text and instruct: <em>"Using ONLY the supplied regulations, answer eligibility criteria with citations. If missing, state it clearly."</em></p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="font-bold text-blue-900 text-base">20. Meta-Prompting</div>
+          <p class="text-base text-slate-700">Ask an LLM to act as a Prompt Engineer and design a complete reusable System Prompt (role, rules, safety guardrails, JSON format) for your next project.</p>
+        </div>
+      </div>
+
+      <!-- 21. System vs Developer vs User vs Tool table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border border-sky-200 bg-white">
+          <thead class="bg-sky-100 text-blue-900">
+            <tr><th class="p-2.5 text-left">21. Instruction Layer</th><th class="p-2.5 text-left">Purpose in Real Applications</th></tr>
+          </thead>
+          <tbody class="divide-y divide-sky-100">
+            <tr><td class="p-2.5 font-bold">System Instructions</td><td class="p-2.5">Defines overall assistant behavior &amp; refusal boundaries (<em>"Never invent hostel fees"</em>)</td></tr>
+            <tr><td class="p-2.5 font-bold">Developer Instructions</td><td class="p-2.5">Defines application-specific rules &amp; formatting contracts</td></tr>
+            <tr><td class="p-2.5 font-bold">User Prompt</td><td class="p-2.5">Live user question (<em>"What is the first-year hostel fee?"</em>)</td></tr>
+            <tr><td class="p-2.5 font-bold">Tool Output</td><td class="p-2.5">Data returned from external databases, search, or calculators</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 22. MULTIMODAL PROMPTING + INTERACTIVE TRACE + PYTHON -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Concept 22 &bull; Beyond Plain Text</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Multimodal Prompting (Images, PDFs, Audio &amp; Video)</h2>
+      </div>
+
+      
+      <figure class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2">
+        <img src="/agentic-ai/day-3/images/reasoning-multimodal.jpg" alt="Visual Architecture: Reasoning Brain Loop Connecting Documents, Images, Audio & Tools" class="w-full rounded-lg border border-sky-200 shadow-sm object-cover max-h-[420px]">
+        <figcaption class="text-sm text-blue-900 font-semibold text-center">Visual Architecture: Reasoning Brain Loop Connecting Documents, Images, Audio & Tools</figcaption>
+      </figure>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900 block mb-1">Image Prompting</strong>Upload a circuit board photo: <em>"Identify visible components, explain functions, and flag unclear areas."</em></div>
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900 block mb-1">PDF Prompting</strong>Attach a research paper: <em>"Summarize objective, methodology, results &amp; limitations."</em></div>
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900 block mb-1">Audio Prompting</strong>Provide lecture audio: <em>"Transcribe and generate structured key concepts &amp; action items."</em></div>
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900 block mb-1">Video Prompting</strong>Supply tutorial video: <em>"List the steps demonstrated in exact chronological order."</em></div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="showReason('direct')" id="rBtnDirect" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white">Direct Prompt</button>
+          <button type="button" onclick="showReason('cot')" id="rBtnCot" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">Chain-of-Thought</button>
+          <button type="button" onclick="showReason('react')" id="rBtnReact" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">ReAct Tool Loop</button>
+        </div>
+        <pre id="reasonOut" class="bg-slate-900 text-sky-100 p-4 rounded-xl font-mono text-sm overflow-x-auto leading-relaxed"></pre>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+        <div class="bg-blue-700 px-4 py-2 text-sm text-white font-mono">self_consistency_vote.py</div>
+<pre class="bg-slate-900 text-slate-100 p-4 text-sm font-mono overflow-x-auto leading-relaxed">from collections import Counter
+
+cot_run_answers = ["53", "53", "51", "53", "53"]
+winner, votes = Counter(cot_run_answers).most_common(1)[0]
+print(f"Majority Consensus Answer: {winner} ({votes}/5 runs agreed)")</pre>
+      </div>
+    </section>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-sky-200">
+      <a href="/agentic-ai/day-3/part2.html" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Previous: Part 2 (Shots &amp; Shaping)</span>
+      </a>
+      <a href="/agentic-ai/day-3/all.html" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 font-bold text-sm text-center">View All 9 Module 3 Parts</a>
+      <a href="/agentic-ai/day-3/part4.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+        <span>Next: Part 4 (Coding, Agent &amp; Security Prompts)</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-sky-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 3: Part 3
+  </footer>
+
+  <script>
+    const reasonModes = {
+      direct: 'Prompt: "12 boxes x 6 pens minus 19 sold = ? Answer only."\nOutput: 59  (Wrong! Model guessed without computing intermediate product.)',
+      cot: 'Prompt: "Solve step by step with calculations."\nOutput:\n- Step 1: 12 * 6 = 72 pens total.\n- Step 2: 72 - 19 = 53 remaining.\nVerified Answer: 53',
+      react: 'Thought: Use calculator tool for exact arithmetic.\nAction: calculator("12 * 6 - 19")\nObservation: 53\nFinal Answer: 53'
+    };
+    function showReason(mode) {
+      ['direct','cot','react'].forEach(k => {
+        const b = document.getElementById('rBtn' + k.charAt(0).toUpperCase() + k.slice(1));
+        b.className = k === mode ? 'px-4 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white' : 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200';
+      });
+      document.getElementById('reasonOut').textContent = reasonModes[mode];
+    }
+    showReason('direct');
+  </script>
+</body>
+</html>

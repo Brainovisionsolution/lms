@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>AWS Cloud Architecture &amp; DevOps: Module 1 Master Curriculum View | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/aws-devops/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AWS &amp; DevOps Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 1 Master Single-Page View</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/aws-devops/index.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Program Hub
+        </a>
+        <a href="/aws-devops/day-1/part1.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Start Chapter 1</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex items-center gap-2 text-sm text-slate-600">
+      <a href="/" class="hover:text-brand-700">LMS</a>
+      <span>/</span>
+      <a href="/aws-devops/index.html" class="hover:text-brand-700">AWS &amp; DevOps</a>
+      <span>/</span>
+      <span class="text-brand-800 font-bold">Module 1 Master View</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER WITH STICKY SIDEBAR TOC -->
+  <div class="w-full px-4 sm:px-8 lg:px-12 py-8 flex flex-col lg:flex-row gap-8 flex-1">
+    
+    <!-- STICKY SIDEBAR -->
+    <aside class="w-full lg:w-72 flex-shrink-0">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm sticky top-24 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 block">Module 1 Outline</span>
+          <h3 class="text-sm font-extrabold text-slate-900">Chapters Navigation</h3>
+        </div>
+        <div class="space-y-1">
+          <a href="#part1" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 1: AWS Account Creation: Complete 11-Step Walkthrough with DigiLocker</a><a href="#part2" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 2: Understanding Cloud Computing: On-Premise vs Cloud</a><a href="#part3" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 3: AWS Global Infrastructure: Regions, AZs and Edge Locations</a><a href="#part4" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 4: AWS Free Tier Architecture and Billing Guardrails</a><a href="#part5" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 5: Securing the Root Account: Multi-Factor Authentication (MFA)</a><a href="#part6" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 6: Identity and Access Management (IAM): Admin User Setup</a><a href="#part7" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 7: AWS Management Console and CloudShell Navigation</a><a href="#part8" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 8: AWS CLI v2 Installation and Credential Configuration</a><a href="#part9" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 9: Project Planning: Cloud Student Management System Architecture</a><a href="#part10" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 10: Development Environment: Node.js, Git, VS Code & AWS Toolkit</a><a href="#part11" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 11: Hands-on Lab: Launching First Sandbox & Verifying Billing Alarms</a><a href="#part12" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors truncate">Part 12: Module 1 Assessment, 100-Mark Rubric & Bridge to Module 2</a>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex flex-col gap-2 text-sm">
+          <a href="/aws-devops/day-1/part1.html" class="w-full text-center py-2 rounded-lg bg-brand-600 text-white font-bold hover:bg-brand-700 transition-colors">
+            Start Chapter 1
+          </a>
+          <a href="/aws-devops/index.html" class="w-full text-center py-2 rounded-lg border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 transition-colors">
+            Back to AWS Hub
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT COLUMN -->
+    <main class="flex-1 space-y-8">
+      
+      <!-- HERO -->
+      <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+            Module 1 &bull; Complete Master Curriculum
+          </span>
+          <span class="text-sm text-brand-200 font-medium">Foundations Track</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Module 1: AWS Account Creation, Cloud Infrastructure Foundations &amp; Getting Started
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+          Master the complete account setup protocol with DigiLocker verification, global infrastructure architecture, root MFA hardening, least-privilege IAM administration, and billing guardrails.
+        </p>
+      </div>
+
+      
+      <!-- PART 1 SECTION -->
+      <section id="part1" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 1 &bull; Chapter 1</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              AWS Account Creation: Complete 11-Step Walkthrough with DigiLocker
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part1.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">1.1 Step-by-Step Account Setup Protocol</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Follow the exact sequence to provision an active AWS account for academic and production practice:
+        </p>
+
+        <div class="space-y-3 text-sm">
+          <div class="p-3.5 bg-brand-50 border border-brand-200 rounded-xl space-y-1">
+            <span class="font-bold text-blue-900 block text-sm">Step 1: Navigate to AWS Console</span>
+            <p class="text-slate-700">Open your browser and navigate to <strong>https://aws.amazon.com/console/</strong> or search "AWS Console".</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl space-y-1">
+            <span class="font-bold text-slate-900 block text-sm">Step 2: Initiate Account Registration</span>
+            <p class="text-slate-700">Click on the prominent <strong>Create a New AWS Account</strong> button.</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl space-y-1">
+            <span class="font-bold text-slate-900 block text-sm">Step 3 &amp; 4: Root Email ID and Account Name</span>
+            <p class="text-slate-700">Enter your primary email address and specify an AWS account name (e.g., <code>student-aws-sandbox</code>).</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl space-y-1">
+            <span class="font-bold text-slate-900 block text-sm">Step 5: Email Verification Code</span>
+            <p class="text-slate-700">AWS will transmit a verification code to your email. Check your inbox and enter the 6-digit verification code.</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl space-y-1">
+            <span class="font-bold text-slate-900 block text-sm">Step 6: Set Root Password</span>
+            <p class="text-slate-700">Create a resilient master password incorporating uppercase letters, lowercase letters, numbers, and non-alphanumeric symbols.</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl space-y-1">
+            <span class="font-bold text-slate-900 block text-sm">Step 7: Contact Information</span>
+            <p class="text-slate-700">Provide your verified contact details: Country (India), Address line, Phone number, City, State, and optional Company name.</p>
+          </div>
+          <div class="p-3.5 bg-brand-50 border border-brand-200 rounded-xl space-y-1">
+            <span class="font-bold text-blue-900 block text-sm">Step 8 &amp; 9: Identity Confirmation &amp; Ownership Type</span>
+            <p class="text-slate-700">Select <strong>Personal use / Academic use</strong>, and choose Ownership type: <strong>Individual</strong>.</p>
+          </div>
+          <div class="p-3.5 bg-amber-50 border border-amber-300 rounded-xl space-y-1">
+            <span class="font-bold text-amber-900 block text-sm">Step 10 &amp; 11: India Identity Verification via DigiLocker</span>
+            <p class="text-amber-800 leading-relaxed">
+              Under India document verification, select <strong>Aadhaar</strong>. Click <strong>Get DigiLocker verification</strong> and authenticate via your registered mobile OTP. Once verified through DigiLocker, complete payment verification (INR 2 refundable authorization), and your account is active and ready for hands-on practice.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 2 SECTION -->
+      <section id="part2" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 2 &bull; Chapter 2</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Understanding Cloud Computing: On-Premise vs Cloud
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part2.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">2.1 The Paradigm Shift to Public Cloud</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Cloud computing is the on-demand delivery of compute power, database storage, applications, and other IT resources through a cloud services platform via the internet with pay-as-you-go pricing.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+            <span class="font-bold text-slate-900 block text-sm">On-Premises Infrastructure</span>
+            <ul class="space-y-1 text-slate-600 list-disc list-inside">
+              <li>High Capital Expenditure (CapEx) for physical servers.</li>
+              <li>Months of procurement and rack assembly lead times.</li>
+              <li>Over-provisioning hardware to accommodate peak spikes.</li>
+              <li>Continuous operational overhead (cooling, UPS, physical security).</li>
+            </ul>
+          </div>
+          <div class="p-4 bg-brand-50 border border-brand-200 rounded-xl space-y-2">
+            <span class="font-bold text-blue-900 block text-sm">AWS Cloud Infrastructure</span>
+            <ul class="space-y-1 text-slate-700 list-disc list-inside">
+              <li>Variable Operational Expense (OpEx); pay only for milliseconds used.</li>
+              <li>Instant elasticity: spin up 100 EC2 instances in 60 seconds.</li>
+              <li>Zero physical maintenance; focus exclusively on application code.</li>
+              <li>Global deployment across 34 geographic regions in minutes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 3 SECTION -->
+      <section id="part3" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 3 &bull; Chapter 3</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              AWS Global Infrastructure: Regions, AZs and Edge Locations
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part3.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">3.1 Global Topology</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          AWS infrastructure is partitioned hierarchically to guarantee high availability, fault tolerance, and minimal network latency:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <span class="font-bold text-brand-800 block text-sm mb-1">AWS Regions</span>
+            <p class="text-slate-600">Geographic locations around the world (e.g., <code>ap-south-1</code> in Mumbai, <code>ap-south-2</code> in Hyderabad). Each Region is entirely isolated.</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <span class="font-bold text-brand-800 block text-sm mb-1">Availability Zones (AZs)</span>
+            <p class="text-slate-600">Discrete data centers within a Region with redundant power, cooling, and low-latency optical networking (e.g., <code>ap-south-1a</code>, <code>ap-south-1b</code>).</p>
+          </div>
+          <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <span class="font-bold text-brand-800 block text-sm mb-1">Edge Locations</span>
+            <p class="text-slate-600">Endpoints for Amazon CloudFront CDN and Route 53 DNS that cache content close to end users globally.</p>
+          </div>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 4 SECTION -->
+      <section id="part4" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 4 &bull; Chapter 4</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              AWS Free Tier Architecture and Billing Guardrails
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part4.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">4.1 Maximizing Free Tier while Preventing Charges</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          New AWS accounts receive generous Free Tier allocations for the first 12 months:
+        </p>
+        <div class="p-4 bg-slate-900 text-slate-100 rounded-xl text-sm font-mono space-y-1">
+          <div>Amazon EC2: 750 hours/month of t2.micro or t3.micro Linux/Windows instances.</div>
+          <div>Amazon S3: 5 GB of standard object storage, 20,000 GET requests, 2,000 PUT requests.</div>
+          <div>Amazon RDS: 750 hours/month of single-AZ db.t2.micro/db.t3.micro MySQL/PostgreSQL.</div>
+          <div>AWS Lambda: 1,000,000 free requests per month (Always Free tier).</div>
+          <div>Amazon DynamoDB: 25 GB of storage with 25 Read/Write Capacity Units (Always Free).</div>
+        </div>
+        <div class="p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-sm text-amber-900">
+          <strong>Mandatory Practice:</strong> Always shut down or terminate temporary EC2 test instances after labs to preserve your 750-hour monthly allowance.
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 5 SECTION -->
+      <section id="part5" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 5 &bull; Chapter 5</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Securing the Root Account: Multi-Factor Authentication (MFA)
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part5.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">5.1 Hardening the Master Account</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          The <strong>Root User</strong> has unrestricted access to all resources and billing information. Using the root account for daily development is a catastrophic security vulnerability.
+        </p>
+        <div class="p-4 bg-brand-50 border border-brand-200 rounded-xl text-sm space-y-2">
+          <span class="font-bold text-blue-900 block">Root Security Protocol:</span>
+          <ol class="space-y-1 text-slate-700 list-decimal list-inside">
+            <li>Log into AWS Management Console as Root.</li>
+            <li>Navigate to <strong>IAM &gt; Dashboard &gt; Security Credentials</strong>.</li>
+            <li>Click <strong>Assign MFA</strong> and select Authenticator app.</li>
+            <li>Scan the QR code using Google Authenticator or Microsoft Authenticator.</li>
+            <li>Enter two consecutive 6-digit TOTP codes to bind MFA.</li>
+            <li>Lock away the root email and password; do not create root access keys.</li>
+          </ol>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 6 SECTION -->
+      <section id="part6" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 6 &bull; Chapter 6</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Identity and Access Management (IAM): Admin User Setup
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part6.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">6.1 Principle of Least Privilege</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Create an individual <strong>IAM User</strong> with administrative rights for your day-to-day cloud operations:
+        </p>
+        <div class="p-4 bg-slate-900 text-slate-100 rounded-xl text-sm font-mono">
+<pre><code>AWS Console -> IAM -> Users -> Create User
+1. User Name: cloud-admin
+2. Provide User Access to AWS Management Console -> Specify custom password
+3. Permissions -> Add user to group -> Create group "Admins"
+4. Attach Policy: "AdministratorAccess" (AWS Managed Policy)
+5. Review and Create User
+6. Copy sign-in link: https://YOUR_ACCOUNT_ID.signin.aws.amazon.com/console</code></pre>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 7 SECTION -->
+      <section id="part7" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 7 &bull; Chapter 7</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              AWS Management Console and CloudShell Navigation
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part7.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">7.1 Browser-Based Terminal Power</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          <strong>AWS CloudShell</strong> is a browser-based, pre-authenticated shell that runs Amazon Linux 2023 with 1 GB of persistent storage in your chosen Region.
+        </p>
+        <div class="p-4 bg-brand-50 border border-brand-200 rounded-xl text-sm space-y-2">
+          <span class="font-bold text-blue-900 block">First CloudShell Verification Commands:</span>
+          <div class="p-3 bg-slate-900 text-white rounded font-mono">
+            aws sts get-caller-identity<br>
+            aws ec2 describe-regions --output table
+          </div>
+          <p class="text-slate-600">Returns your current Account ID, IAM User ARN, and confirmed geographic endpoints.</p>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 8 SECTION -->
+      <section id="part8" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 8 &bull; Chapter 8</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              AWS CLI v2 Installation and Credential Configuration
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part8.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">8.1 Configuring Local Command Line Access</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          The <strong>AWS Command Line Interface (CLI)</strong> allows automating infrastructure using terminal scripts:
+        </p>
+        <div class="p-4 bg-slate-900 text-slate-100 rounded-xl text-sm font-mono space-y-2">
+<pre><code># 1. Generate IAM Access Key for cloud-admin in IAM Console
+# 2. Open Command Prompt / Terminal and run:
+aws configure
+
+# Prompt entries:
+AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
+AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+Default region name [None]: ap-south-1
+Default output format [None]: json
+
+# Verify local authentication:
+aws s3 ls</code></pre>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 9 SECTION -->
+      <section id="part9" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 9 &bull; Chapter 9</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Project Planning: Cloud Student Management System Architecture
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part9.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">9.1 Capstone Internship Project Architecture</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Throughout this track, you build the production <strong>Cloud Student Management System</strong> incorporating core and serverless AWS services:
+        </p>
+        <div class="p-4 bg-slate-900 text-slate-100 rounded-xl text-sm font-mono">
+<pre><code>                        [Internet Users]
+                               |
+                               v
+                  [Application Load Balancer (ALB)]
+                               |
+                               v
+                     [Auto Scaling Group (ASG)]
+                               |
+                   [EC2 Web / App Servers (Node.js)]
+                     /                                               v                             v
+     [Amazon RDS (MySQL)]                 [Amazon S3 Bucket]
+     (Student DB, Records)             (Resume & Certificate Storage)
+              ^                                  ^
+              |                                  |
+     [Amazon CloudWatch] ----------------> [Amazon SNS]
+     (CPU Alarms & Logs)                 (Email Alerts to Admin)</code></pre>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 10 SECTION -->
+      <section id="part10" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 10 &bull; Chapter 10</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Development Environment: Node.js, Git, VS Code & AWS Toolkit
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part10.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">10.1 Workstation Configuration</h3>
+        <div class="space-y-2 text-sm">
+          <div class="p-3 bg-white border border-slate-200 rounded-lg">
+            <strong>1. Node.js &amp; npm:</strong> Install Node.js v20+ LTS from <code>nodejs.org</code> to compile React and Vite packages.
+          </div>
+          <div class="p-3 bg-white border border-slate-200 rounded-lg">
+            <strong>2. Git Version Control:</strong> Install Git for Windows and configure identity: <code>git config --global user.name "Your Name"</code>.
+          </div>
+          <div class="p-3 bg-white border border-slate-200 rounded-lg">
+            <strong>3. Visual Studio Code:</strong> Install extensions: AWS Toolkit, Docker, Kubernetes, and ESLint.
+          </div>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 11 SECTION -->
+      <section id="part11" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 11 &bull; Chapter 11</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Hands-on Lab: Launching First Sandbox & Verifying Billing Alarms
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part11.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">11.1 Hands-on Guardrail Implementation</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Before launching any cloud compute, create an automated CloudWatch billing alert to notify you if charges exceed $1.00:
+        </p>
+        <div class="p-4 bg-slate-900 text-slate-100 rounded-xl text-sm font-mono">
+<pre><code>1. Open Billing and Cost Management Console -> Billing Preferences
+2. Check: "Receive Billing Alerts" -> Save preferences
+3. Switch Region to us-east-1 (N. Virginia, where global billing metrics reside)
+4. Open CloudWatch -> Alarms -> Create Alarm
+5. Metric: Billing -> Total Estimated Charge -> Currency: USD
+6. Condition: Static -> Greater than -> 1.00 USD
+7. Configure Action: Send notification to SNS Topic "Billing-Alerts-Topic"
+8. Enter email address -> Confirm subscription in your inbox
+9. Create Alarm: State will initialize to OK</code></pre>
+        </div>
+      </div>
+
+      </section>
+      <!-- PART 12 SECTION -->
+      <section id="part12" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Part 12 &bull; Chapter 12</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Module 1 Assessment, 100-Mark Rubric & Bridge to Module 2
+            </h2>
+          </div>
+          <a href="/aws-devops/day-1/part12.html" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-sm border border-brand-200 items-center gap-1">
+            <span>Focused View</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">12.1 Module 1 Evaluation Matrix</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+            <thead class="bg-brand-900 text-white font-bold">
+              <tr>
+                <th class="p-3">Evaluation Component</th>
+                <th class="p-3">Marks</th>
+                <th class="p-3">Verification Criteria</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="p-3 font-semibold text-slate-900">AWS Account Creation &amp; DigiLocker</td>
+                <td class="p-3 font-bold text-brand-700">25</td>
+                <td class="p-3 text-slate-600">Active account with verified Aadhaar DigiLocker identity confirmation.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900">Root MFA Hardening &amp; IAM User</td>
+                <td class="p-3 font-bold text-brand-700">25</td>
+                <td class="p-3 text-slate-600">Root account secured with TOTP MFA; dedicated admin IAM user created.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900">AWS CLI v2 &amp; CloudShell Verification</td>
+                <td class="p-3 font-bold text-brand-700">25</td>
+                <td class="p-3 text-slate-600">Local terminal configured with credentials; get-caller-identity succeeds.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900">CloudWatch Billing Alarm &amp; SNS Topic</td>
+                <td class="p-3 font-bold text-brand-700">25</td>
+                <td class="p-3 text-slate-600">Confirmed email subscription on $1.00 billing alert in us-east-1.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-4 bg-brand-50 border border-brand-200 rounded-xl text-sm flex items-center justify-between">
+          <span class="font-bold text-blue-900">Ready for Frontend Engineering?</span>
+          <a href="/aws-devops/day-1/all.html" class="px-4 py-2 rounded-lg bg-brand-600 text-white font-bold hover:bg-brand-700">
+            View Module 1 Master Overview
+          </a>
+        </div>
+      </div>
+
+      </section>
+
+      <!-- BOTTOM NAVIGATION -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+        <a href="/aws-devops/index.html" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-sm font-semibold text-slate-700 transition-colors">
+          Back to AWS Hub
+        </a>
+        <a href="/aws-devops/day-1/part1.html" class="px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Start Focused Learning (Chapter 1)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AWS Cloud Architecture &amp; DevOps &bull; Module 1 Master Curriculum
+  </footer>
+
+</body>
+</html>

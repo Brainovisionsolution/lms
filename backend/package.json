@@ -1,0 +1,22 @@
+{
+  "name": "brainovision-lms-backend",
+  "version": "1.0.0",
+  "description": "Brainovision LMS Backend API - Express, MySQL, OTP Auth, CSV Bulk Import, Quizzes & Coding Assignments",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.6.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0",
+    "nodemailer": "^6.9.16"
+  }
+}

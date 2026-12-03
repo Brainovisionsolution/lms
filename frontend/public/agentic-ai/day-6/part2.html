@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 2 - Short-Term Memory | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 6: Part 2 &bull; Short-Term Memory</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-5/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 5 Review
+        </a>
+        
+        <a href="/agentic-ai/day-6/part3.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 3</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 6</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 2</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 2 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 11%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 05 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 06
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 06: Memory and Context Engineering
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Make AI agents retain, organise, retrieve and use relevant information across conversations and tasks.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 2</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Short-Term Memory
+        </h2>
+      </div>
+
+      <!-- 2.1 WHAT IS SHORT-TERM MEMORY -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">2.1 What is Short-Term Memory?</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Short-term memory is information retained temporarily during an ongoing conversation or single task execution. It allows an agent to maintain coherence without requiring the user to restate premise data within the same interaction session.
+        </p>
+
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-sm text-slate-700">
+          <p class="font-bold text-slate-900">Example Multi-Turn Turn Interaction:</p>
+          <p><span class="font-semibold text-brand-700">User:</span> "My name is Rahul."</p>
+          <p><span class="font-semibold text-emerald-700">Assistant:</span> "Nice to meet you, Rahul."</p>
+          <p><span class="font-semibold text-brand-700">User:</span> "I am studying Computer Science."</p>
+          <p><span class="font-semibold text-emerald-700">Assistant:</span> "That's great. What domain do you want to explore?"</p>
+          <p><span class="font-semibold text-brand-700">User:</span> "Suggest a final-year project for me."</p>
+          <p class="pt-2 text-slate-600 border-t border-slate-200">
+            The assistant retains the conversational thread: <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-800">Name: Rahul</code>, <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-800">Major: Computer Science</code>, and <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-800">Goal: Final-year project</code>.
+          </p>
+        </div>
+
+        <!-- Image: Context Window Medium -->
+        <div class="my-6 rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img 
+            src="https://images.openai.com/static-rsc-4/AE2VEP-CP1EXl3_yXqz4XBBuJ7ho2DlyG0yA_Q-vGf02ZjTtMm2VPn3Q6o6mcCY9mizR4thwRfvsXzmW51ZPkTRSeNBlyh65_B-QYVg3HviVrZcPbkCDOJv419aYYkLkvOYEZ6khbkZRhfBwIw2eCbTYYyCTmOpBMPhEMA6-gWk?purpose=inline" 
+            alt="How Much Can an LLM Remember? Inside Its Context Window" 
+            class="w-full h-auto object-cover"
+          >
+          <div class="p-3 bg-slate-50 border-t border-slate-200 text-sm text-slate-500 flex items-center justify-between">
+            <span>Figure 2.1: Context Window Capacity and In-Context Working Memory Limits</span>
+            <a href="https://medium.com/%40koganti.saichandana14/how-much-can-an-llm-remember-inside-its-context-window-8f4d580882b9?utm_source=chatgpt.com" target="_blank" rel="noopener" class="text-brand-600 hover:underline font-semibold">Source: medium.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 HOW IT WORKS TECHNICALLY -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">2.2 How Does Short-Term Memory Work Technically?</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          In Python applications, short-term memory is managed by retaining an array of message dictionaries and unpacking them into the payload sent to the LLM completion API:
+        </p>
+
+        <div class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto">
+<pre><code># The application maintains a collection of messages in working memory
+conversation_history = [
+    {"role": "user", "content": "My name is Rahul."},
+    {"role": "assistant", "content": "Nice to meet you, Rahul."},
+    {"role": "user", "content": "I study Computer Science."}
+]
+
+# When the user submits a new prompt, prior messages are unpacked into the request
+messages = [
+    {"role": "system", "content": "You are a personal AI engineering assistant."},
+    *conversation_history,
+    {"role": "user", "content": "Suggest a final-year project."}
+]
+
+# The LLM receives the full thread as active input context
+# response = client.chat.completions.create(model=MODEL, messages=messages)</code></pre>
+        </div>
+      </div>
+
+      <!-- 2.3 CHARACTERISTICS -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">2.3 Short-Term Memory Characteristics</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="font-bold text-brand-800 block mb-1">Session-Bound Scope</span>
+            <span class="text-slate-600">Strictly tethered to the current active session or subtask; typically flushed upon process termination.</span>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="font-bold text-brand-800 block mb-1">Bounded by Token Budget</span>
+            <span class="text-slate-600">As conversation turns accumulate, history expands and eventually exhausts the model's maximum context window.</span>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="font-bold text-brand-800 block mb-1">Direct Coherence Enabler</span>
+            <span class="text-slate-600">Ensures pronominal references ("it", "that project", "the database we discussed") resolve accurately.</span>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="font-bold text-brand-800 block mb-1">Pure In-Context State</span>
+            <span class="text-slate-600">Requires no persistent DB lookup; exists solely within the HTTP request payload to the inference provider.</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-950">
+          <strong>Key Insight:</strong> Short-term memory is not a separate neural biological memory inside the weights of the LLM. In 99% of production systems, it is implemented purely by maintaining and re-supplying the active message list.
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-6/part1.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 6 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-6/part3.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 3</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 6: Part 2
+  </footer>
+
+</body>
+</html>

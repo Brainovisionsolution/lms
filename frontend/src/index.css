@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 18px; }
+
+  html, body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, textarea {
+    font-family: 'Cambria', Georgia, 'Times New Roman', serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  }
+
+  body {
+    @apply bg-white text-slate-900 font-sans antialiased;
+  }
+}
+
+.bov-hero-bg {
+  background: radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.35) 0%, transparent 45%),
+              radial-gradient(circle at 88% 80%, rgba(37, 99, 235, 0.35) 0%, transparent 45%),
+              linear-gradient(135deg, #0ea5e9 0%, #0284c7 45%, #2563eb 100%);
+}
+
+.bov-gradient-sky {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+}
+
+.bov-sky-border {
+  border-color: #38bdf8;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f9ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #0ea5e9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}

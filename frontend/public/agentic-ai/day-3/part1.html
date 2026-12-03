@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 3: Part 1 - Understanding Prompt Engineering &amp; The 7-Element Framework | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, p, li, td, th, a, span, button, input, select { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-blue-700 font-bold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-sky-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 hidden sm:inline">Module 3: Part 1 &bull; Understanding Prompt Engineering &amp; 7-Element Framework</span>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-2/part13.html" class="px-3 py-1.5 rounded-lg border border-sky-200 text-slate-700 hover:bg-sky-50 font-semibold">Prev: Module 2 Review</a>
+        <a href="/agentic-ai/day-3/part2.html" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 2</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-sky-50 border-b border-sky-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-blue-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-blue-700">AI Generalist</a><span>/</span>
+        <span>Module 3: Prompt Engineering</span><span>/</span>
+        <span class="text-blue-800 font-bold">Part 1</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-600">
+        <span class="font-semibold text-blue-700">Part 1 of 9</span>
+        <span class="w-24 h-2 bg-sky-100 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-gradient-to-r from-sky-500 to-blue-600" style="width: 11%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 3 &bull; Part 1 of 9 &bull; From Zero to Advanced Prompt Engineering
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Understanding Prompt Engineering, How AI Processes Prompts &amp; The 7-Element Framework
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Now that you understand how Transformers convert tokens into embeddings, run self-attention, and predict next tokens, the next essential skill is knowing how to communicate with AI models effectively to get reliable, accurate outputs every time.
+      </p>
+    </div>
+
+    <!-- 1. THE LAPTOP ANALOGY & WHAT IS PROMPT ENGINEERING -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 1 &bull; Intuition First</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">1. Why Clarity Matters: The &#8377;10,000 Laptop Analogy</h2>
+      </div>
+
+      <p class="text-base text-slate-700 leading-relaxed">
+        Imagine someone hands you &#8377;10,000 and says: <strong>"Buy me a laptop."</strong> Immediately you would ask questions: <em>Is it for coding, gaming, or video editing? What specs do you need?</em> Without details, any laptop bought is a blind guess! Now compare two instructions:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-slate-900 text-base">Vague Instruction</div>
+          <div class="bg-white p-3 rounded-lg border border-sky-200 font-mono">"Explain Python."</div>
+          <p class="text-base text-slate-600">Gives zero guidance on your level, examples, structure, or output style—so the AI gives a generic essay.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">Engineered Instruction</div>
+          <div class="bg-slate-900 text-sky-100 p-3 rounded-lg font-mono leading-relaxed">
+            "Act as a Python mentor. Explain Python programming to a beginner engineering learner who have no coding experience. Use simple language, three real-world examples and a small code demonstration. Structure into headings and finish with five beginner questions."
+          </div>
+          <p class="text-base text-blue-900">Specifies Role, Audience, Topic, Level, Examples, Output Structure, and Ending—producing a focused, useful guide.</p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+        <div class="font-bold text-blue-900 text-base">2. Definition &amp; 3. Prompt vs. Prompt Engineering</div>
+        <p class="text-base text-slate-700">
+          <strong>Prompt Engineering</strong> is the process of designing, structuring, testing, and refining instructions given to an AI model to obtain useful, relevant, and reliable outputs (<strong>Communicating with AI in a structured, effective way</strong>).
+        </p>
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-sm border border-sky-200 bg-white">
+            <thead class="bg-sky-100 text-blue-900">
+              <tr><th class="p-2.5 text-left">Prompt</th><th class="p-2.5 text-left">Prompt Engineering</th></tr>
+            </thead>
+            <tbody class="divide-y divide-sky-100">
+              <tr><td class="p-2.5">A single instruction or input given to AI</td><td class="p-2.5">Designing, testing, and improving that instruction</td></tr>
+              <tr><td class="p-2.5">Example: "Write an email"</td><td class="p-2.5">Defines audience, purpose, tone, constraints &amp; format</td></tr>
+              <tr><td class="p-2.5">Like assigning a quick task</td><td class="p-2.5">Explaining what, why, how, and what final output looks like</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW AN AI MODEL PROCESSES A PROMPT -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 2 &bull; Connecting Prompts to Transformers</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">4. How an AI Model Processes Your Prompt</h2>
+      </div>
+
+      <p class="text-base text-slate-700 leading-relaxed">
+        An AI model does not understand words like a human—it pushes your text through the Transformer pipeline you learned in Module 2. <strong>Important rule:</strong> Prompt Engineering does <em>not</em> change the internal weights or architecture of the Transformer; it changes the context and probabilities inside the window so the same model can act as a beginner tutor, senior developer, or business analyst.
+      </p>
+
+      
+      <figure class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2">
+        <img src="/agentic-ai/day-3/images/prompt-pipeline.jpg" alt="Visual Flow: How Your Prompt Flows Through Tokenization and Transformer Attention" class="w-full rounded-lg border border-sky-200 shadow-sm object-cover max-h-[420px]">
+        <figcaption class="text-sm text-blue-900 font-semibold text-center">Visual Flow: How Your Prompt Flows Through Tokenization and Transformer Attention</figcaption>
+      </figure>
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 820 110" class="w-full min-w-[620px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="10.5" font-weight="700">
+            <rect x="6" y="18" width="106" height="72" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="59" y="46" fill="#0369a1">1. User Input</text>
+            <text x="59" y="66" fill="#475569" font-weight="400">Your prompt</text>
+
+            <rect x="122" y="18" width="106" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="175" y="46" fill="#0369a1">2. Tokenize</text>
+            <text x="175" y="66" fill="#475569" font-weight="400">Split to tokens</text>
+
+            <rect x="238" y="18" width="106" height="72" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="291" y="46" fill="#0c4a6e">3. Embeddings</text>
+            <text x="291" y="66" fill="#334155" font-weight="400">Numeric vectors</text>
+
+            <rect x="354" y="18" width="114" height="72" rx="10" fill="#2563eb"/>
+            <text x="411" y="46" fill="#ffffff">4. Transformer</text>
+            <text x="411" y="66" fill="#dbeafe" font-weight="400">Self-Attention</text>
+
+            <rect x="478" y="18" width="110" height="72" rx="10" fill="#0284c7"/>
+            <text x="533" y="46" fill="#ffffff">5. Predict Next</text>
+            <text x="533" y="66" fill="#e0f2fe" font-weight="400">Token logits</text>
+
+            <rect x="598" y="18" width="106" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="651" y="46" fill="#1e40af">6. Generate</text>
+            <text x="651" y="66" fill="#334155" font-weight="400">Token by token</text>
+
+            <rect x="714" y="18" width="100" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="764" y="46" fill="#1d4ed8">7. Output</text>
+            <text x="764" y="66" fill="#475569" font-weight="400">Readable text</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5. THE 7-ELEMENT PROMPT FRAMEWORK -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 3 &bull; Anatomy of a Good Prompt</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">5. The 7-Element Prompt Framework &amp; Live Builder</h2>
+      </div>
+
+      <!-- 7-ELEMENT VISUAL DIAGRAM -->
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 840 120" class="w-full min-w-[640px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="11" font-weight="700">
+            <rect x="6" y="18" width="110" height="82" rx="10" fill="#0284c7"/><text x="61" y="50" fill="#fff">1. Role</text><text x="61" y="70" fill="#e0f2fe" font-weight="400" font-size="10">AI Persona</text>
+            <rect x="125" y="18" width="110" height="82" rx="10" fill="#2563eb"/><text x="180" y="50" fill="#fff">2. Task</text><text x="180" y="70" fill="#dbeafe" font-weight="400" font-size="10">Exact Goal</text>
+            <rect x="244" y="18" width="110" height="82" rx="10" fill="#fff" stroke="#0284c7" stroke-width="2"/><text x="299" y="50" fill="#0369a1">3. Context</text><text x="299" y="70" fill="#334155" font-weight="400" font-size="10">Background</text>
+            <rect x="363" y="18" width="110" height="82" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="418" y="50" fill="#1d4ed8">4. Audience</text><text x="418" y="70" fill="#334155" font-weight="400" font-size="10">Skill Level</text>
+            <rect x="482" y="18" width="110" height="82" rx="10" fill="#e0f2fe" stroke="#0284c7"/><text x="537" y="50" fill="#0369a1">5. Limits</text><text x="537" y="70" fill="#334155" font-weight="400" font-size="10">Constraints</text>
+            <rect x="601" y="18" width="110" height="82" rx="10" fill="#e0f2fe" stroke="#2563eb"/><text x="656" y="50" fill="#1e40af">6. Format</text><text x="656" y="70" fill="#334155" font-weight="400" font-size="10">JSON/Table</text>
+            <rect x="720" y="18" width="114" height="82" rx="10" fill="#1d4ed8"/><text x="777" y="50" fill="#fff">7. Quality</text><text x="777" y="70" fill="#dbeafe" font-weight="400" font-size="10">Pass Bar</text>
+          </g>
+        </svg>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900">01. Role:</strong> Who should the AI act as? (<em>"Experienced Python mentor"</em>)</div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900">02. Task:</strong> What should the AI do? (<em>"Explain Python functions"</em>)</div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900">03. Context:</strong> Background info? (<em>"First-year engineering study notes"</em>)</div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900">04. Audience:</strong> Who uses the output? (<em>"Students with zero prior coding"</em>)</div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900">05. Constraints:</strong> Rules &amp; limits? (<em>"Simple English, avoid heavy jargon"</em>)</div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200"><strong class="text-blue-900">06. Output Format:</strong> Desired shape? (<em>"Headings, examples, code blocks"</em>)</div>
+        <div class="p-3.5 rounded-xl bg-blue-600 text-white sm:col-span-2"><strong>07. Quality Criteria:</strong> What proves success? (<em>"Include 3 real-world examples and 5 practice checks."</em>)</div>
+      </div>
+
+      <!-- Interactive 7-Element Builder -->
+      <div class="p-5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-blue-900">Interactive 7-Element Prompt Assembler (Toggle Elements &amp; Copy)</span>
+          <button type="button" onclick="copyBuiltPrompt(this)" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-sm">Copy Prompt</button>
+        </div>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <label class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 cursor-pointer"><input type="checkbox" id="eRole" checked onchange="render7Elem()" class="accent-blue-600"> Role</label>
+          <label class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 cursor-pointer"><input type="checkbox" id="eCtx" checked onchange="render7Elem()" class="accent-blue-600"> Context</label>
+          <label class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 cursor-pointer"><input type="checkbox" id="eAud" checked onchange="render7Elem()" class="accent-blue-600"> Audience</label>
+          <label class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 cursor-pointer"><input type="checkbox" id="eCon" checked onchange="render7Elem()" class="accent-blue-600"> Constraints</label>
+          <label class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 cursor-pointer"><input type="checkbox" id="eFmt" checked onchange="render7Elem()" class="accent-blue-600"> Output Format</label>
+          <label class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 cursor-pointer"><input type="checkbox" id="eQual" checked onchange="render7Elem()" class="accent-blue-600"> Quality Criteria</label>
+        </div>
+        <pre id="pb7Preview" class="bg-slate-900 text-sky-100 p-4 rounded-xl font-mono text-sm whitespace-pre-wrap leading-relaxed"></pre>
+        <div class="flex items-center gap-3 text-sm">
+          <span class="font-bold text-blue-900">Completeness:</span>
+          <div class="flex-1 h-3 bg-sky-100 rounded-full overflow-hidden"><div id="pb7Bar" class="h-full bg-gradient-to-r from-sky-500 to-blue-600 transition-all" style="width: 11%;"></div></div>
+          <span id="pb7Score" class="font-mono font-bold text-blue-700">7/7</span>
+        </div>
+      </div>
+
+      <!-- Python Code -->
+      <div class="rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+        <div class="bg-blue-700 px-4 py-2 text-sm text-white font-mono">seven_element_prompt.py</div>
+<pre class="bg-slate-900 text-slate-100 p-4 text-sm font-mono overflow-x-auto leading-relaxed">def build_prompt(role, task, context, audience, constraints, output_format, quality):
+    return (
+        f"Role: {role}\nTask: {task}\nContext: {context}\nAudience: {audience}\n"
+        f"Constraints: {', '.join(constraints)}\nOutput Format: {output_format}\nQuality Criteria: {quality}"
+    )
+
+print(build_prompt(
+    role="Experienced AI Mentor",
+    task="Create a 30-minute study guide on Artificial Intelligence",
+    context="First-year engineering self-study notes",
+    audience="Beginners with zero prior AI background",
+    constraints=["Simple English", "Real-world examples", "No heavy math"],
+    output_format="Headings, examples, and a hands-on exercise",
+    quality="Logically structured and beginner-friendly"
+))</pre>
+      </div>
+    </section>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-sky-200">
+      <a href="/agentic-ai/day-2/part13.html" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Previous: Module 2 Review</span>
+      </a>
+      <a href="/agentic-ai/day-3/all.html" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 font-bold text-sm text-center">View All 9 Module 3 Parts</a>
+      <a href="/agentic-ai/day-3/part2.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+        <span>Next: Part 2 (Shots, Role, Context, Constraints &amp; Formats)</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-sky-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 3: Part 1
+  </footer>
+
+  <script>
+    function render7Elem() {
+      const lines = [];
+      let count = 1;
+      if (document.getElementById('eRole').checked) { lines.push("Role: Act as an experienced Artificial Intelligence tutor."); count++; }
+      lines.push("Task: Prepare a clear 30-minute self-study lesson on Artificial Intelligence.");
+      if (document.getElementById('eCtx').checked) { lines.push("Context: Designed for first-year engineering students starting their AI track."); count++; }
+      if (document.getElementById('eAud').checked) { lines.push("Audience: Absolute beginners with zero prior ML experience."); count++; }
+      if (document.getElementById('eCon').checked) { lines.push("Constraints: Use simple English, avoid unnecessary jargon, explain every technical term with real-world examples."); count++; }
+      if (document.getElementById('eFmt').checked) { lines.push("Output Format: Clear headings, everyday analogies, a small Python snippet, and 5 self-check questions."); count++; }
+      if (document.getElementById('eQual').checked) { lines.push("Quality Criteria: Interactive, logically structured, and accurate."); count++; }
+      document.getElementById('pb7Preview').textContent = lines.join("\n");
+      document.getElementById('pb7Bar').style.width = Math.round((count / 7) * 100) + "%";
+      document.getElementById('pb7Score').textContent = count + "/7";
+    }
+    function copyBuiltPrompt(btn) {
+      navigator.clipboard.writeText(document.getElementById('pb7Preview').textContent).then(() => {
+        const old = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = old; }, 1200);
+      });
+    }
+    render7Elem();
+  </script>
+</body>
+</html>

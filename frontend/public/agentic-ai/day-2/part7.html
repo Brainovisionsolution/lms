@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 2: Part 7 - Understanding Transformers: From NLP Problems to Self-Attention | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, p, li, td, th, a, span, button, input, select { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+    .math-formula { font-family: 'Cambria', Georgia, serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-blue-700 font-bold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-sky-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 hidden sm:inline">Module 2: Part 7 &bull; Transformer Foundations &amp; Self-Attention</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-2/part6.html" class="px-3 py-1.5 rounded-lg border border-sky-200 text-slate-700 hover:bg-sky-50 font-semibold">
+          Prev: Part 6
+        </a>
+        <a href="/agentic-ai/day-2/part8.html" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 8</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-sky-50 border-b border-sky-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-blue-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-blue-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-600">Module 2</span>
+        <span>/</span>
+        <span class="text-blue-800 font-bold">Part 7</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-600">
+        <span class="font-semibold text-blue-700">Part 7 of 13</span>
+        <span class="w-24 h-2 bg-sky-100 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-gradient-to-r from-sky-500 to-blue-600" style="width: 54%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <!-- HEADER CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Part 7 of 13 &bull; Understanding Transformers (Step 1 of 2)
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Understanding Transformers: Why They Exist, Token Processing &amp; Self-Attention
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Start from absolute beginner intuition and build up to the full internal mechanics of a Transformer Encoder: why RNNs and LSTMs hit a wall, how text becomes Embeddings + Positional Encodings, how Query-Key-Value Self-Attention works with Softmax, and how Feed-Forward Networks, Residual Connections, and LayerNorm fit together.
+      </p>
+    </div>
+
+    <!-- SECTION 7.1: BEFORE TRANSFORMERS — THE PROBLEM -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-6">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 7.1 &bull; Before Transformers, Understand the Problem</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">1. What Is NLP and Why Does Context Matter?</h2>
+      </div>
+
+      <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-base sm:text-lg text-slate-700 leading-relaxed space-y-2">
+        <p>
+          Think about how you talk with your friends—whether in Telugu, English, Hindi, or any language. Now suppose you give a computer a simple sentence:
+        </p>
+        <p class="font-bold text-blue-900 text-center text-base bg-white py-2 rounded-lg border border-sky-200">
+          "Today I am very happy."
+        </p>
+        <p>
+          Can a normal calculator or database know that you feel joyful? On its own, a computer only sees letters and numbers. <strong>Natural Language Processing (NLP)</strong> is the branch of Artificial Intelligence that enables computers to process, analyze, interpret, and generate human language. In short: <strong>NLP = Making computers work with human language.</strong>
+        </p>
+      </div>
+
+      <!-- 4 Real-World Applications Visual Grid -->
+      <div>
+        <h3 class="text-sm font-bold text-blue-900 mb-3">Real-World Examples You Already Use</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold">A&rarr;B</div>
+            <div class="font-bold text-slate-900">Language Translation</div>
+            <p class="text-slate-600">Converting English to Telugu, Hindi to English, and dozens of global languages automatically.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold">MIC</div>
+            <div class="font-bold text-slate-900">Voice Assistants</div>
+            <p class="text-slate-600">Siri, Google Assistant, and smart speakers understanding spoken questions.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold">AI</div>
+            <div class="font-bold text-slate-900">Chatbots &amp; LLMs</div>
+            <p class="text-slate-600">ChatGPT and automated customer-support systems answering complex questions.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold">!</div>
+            <div class="font-bold text-slate-900">Spam Detection</div>
+            <p class="text-slate-600">Filtering unwanted phishing links and suspicious emails before they reach your inbox.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause & Think Check -->
+      <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm space-y-1">
+        <div class="font-bold text-blue-900">Quick Check: How does a computer know <code>"I love this movie"</code> is positive?</div>
+        <p class="text-slate-700">
+          NLP techniques analyze words, word order, negation cues, and linguistic patterns together to classify the sentiment as Positive instead of relying on guesswork.
+        </p>
+      </div>
+
+      <!-- Important Distinction Nested SVG -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-blue-900">How AI, Machine Learning, Deep Learning, NLP &amp; Generative AI Fit Together</h3>
+        <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+          <svg viewBox="0 0 760 220" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="740" height="200" rx="16" fill="#ffffff" stroke="#7dd3fc" stroke-width="2"/>
+            <text x="30" y="34" fill="#0369a1" font-size="12" font-weight="700">Artificial Intelligence (AI) &mdash; Making machines perform intelligent tasks</text>
+
+            <rect x="30" y="48" width="520" height="146" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="48" y="70" fill="#0284c7" font-size="11.5" font-weight="700">Machine Learning (ML) &mdash; Learning patterns from data</text>
+
+            <rect x="48" y="84" width="380" height="96" rx="12" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="64" y="105" fill="#1d4ed8" font-size="11" font-weight="700">Deep Learning (DL) &mdash; Multilayer neural networks</text>
+
+            <rect x="64" y="118" width="190" height="48" rx="8" fill="#2563eb"/>
+            <text x="159" y="140" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Generative AI</text>
+            <text x="159" y="155" text-anchor="middle" fill="#dbeafe" font-size="9.5">Creates text, images, code</text>
+
+            <rect x="275" y="102" width="445" height="74" rx="12" fill="#bae6fd" fill-opacity="0.55" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="580" y="126" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="700">NLP (Human Language)</text>
+            <text x="580" y="144" text-anchor="middle" fill="#0369a1" font-size="10">Overlaps Traditional ML, Deep Learning,</text>
+            <text x="580" y="158" text-anchor="middle" fill="#0369a1" font-size="10">and Generative AI (Transformers &amp; LLMs)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 2. Evolution: Traditional NLP -> RNN -> LSTM -->
+      <div class="space-y-4 pt-2 border-t border-sky-100">
+        <h3 class="text-base font-bold text-slate-900">2. How Did Computers Read Language Before Transformers?</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Imagine reading a 500-page novel. You follow the ending because you remember what happened in Chapter 1. Teaching a computer to remember long-distance context across a sentence took three major steps:
+        </p>
+
+        <!-- A. Traditional NLP -->
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2 text-sm">
+          <div class="font-bold text-blue-900 text-sm">A. Traditional NLP (Manual Rules &amp; Dictionaries)</div>
+          <p class="text-slate-700">
+            Early systems used hand-crafted keyword scores: <code>Excellent = Positive</code>, <code>Terrible = Negative</code>. That works for <code>"The movie was excellent"</code>, but completely fails on <code>"The movie was not excellent"</code> because a keyword lookup misses the negation word <strong>"not"</strong>!
+          </p>
+        </div>
+
+        <!-- B. RNN Visual Diagram -->
+        <div class="p-4 rounded-xl bg-white border border-sky-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-blue-900 text-sm">B. RNN (Recurrent Neural Network) &mdash; Sequential Memory</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-blue-800">One Word at a Time</span>
+          </div>
+          <p class="text-base text-slate-700">
+            An RNN reads sequentially and passes a temporary memory called a <strong>Hidden State (h)</strong> forward from one word to the next:
+          </p>
+
+          <!-- RNN SVG -->
+          <div class="bg-sky-50/60 border border-sky-100 rounded-lg p-3 overflow-x-auto">
+            <svg viewBox="0 0 700 105" class="w-full min-w-[520px] h-auto" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="rnnArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7"/>
+                </marker>
+              </defs>
+              <!-- Word boxes -->
+              <rect x="20" y="55" width="95" height="34" rx="8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="67" y="76" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">"I"</text>
+              <rect x="195" y="55" width="95" height="34" rx="8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="242" y="76" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">"Love"</text>
+              <rect x="370" y="55" width="110" height="34" rx="8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="425" y="76" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">"Artificial"</text>
+              <rect x="555" y="55" width="120" height="34" rx="8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="615" y="76" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">"Intelligence"</text>
+
+              <!-- Hidden states -->
+              <rect x="30" y="10" width="75" height="28" rx="6" fill="#0284c7"/>
+              <text x="67" y="28" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">State h1</text>
+              <rect x="205" y="10" width="75" height="28" rx="6" fill="#0284c7"/>
+              <text x="242" y="28" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">State h2</text>
+              <rect x="387" y="10" width="75" height="28" rx="6" fill="#2563eb"/>
+              <text x="425" y="28" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">State h3</text>
+              <rect x="577" y="10" width="75" height="28" rx="6" fill="#1d4ed8"/>
+              <text x="615" y="28" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">State h4</text>
+
+              <line x1="67" y1="55" x2="67" y2="42" stroke="#0284c7" stroke-width="1.6" marker-end="url(#rnnArr)"/>
+              <line x1="242" y1="55" x2="242" y2="42" stroke="#0284c7" stroke-width="1.6" marker-end="url(#rnnArr)"/>
+              <line x1="425" y1="55" x2="425" y2="42" stroke="#0284c7" stroke-width="1.6" marker-end="url(#rnnArr)"/>
+              <line x1="615" y1="55" x2="615" y2="42" stroke="#0284c7" stroke-width="1.6" marker-end="url(#rnnArr)"/>
+
+              <line x1="105" y1="24" x2="198" y2="24" stroke="#0284c7" stroke-width="2" marker-end="url(#rnnArr)"/>
+              <line x1="280" y1="24" x2="380" y2="24" stroke="#0284c7" stroke-width="2" marker-end="url(#rnnArr)"/>
+              <line x1="462" y1="24" x2="570" y2="24" stroke="#0284c7" stroke-width="2" marker-end="url(#rnnArr)"/>
+            </svg>
+          </div>
+          <p class="text-base text-slate-600">
+            <strong>Three Limitations of RNNs:</strong> (1) Sequential reading prevents fast parallel GPU training, (2) earlier words fade over long paragraphs, and (3) <strong>vanishing gradients</strong> weaken learning across long distances.
+          </p>
+        </div>
+
+        <!-- C. LSTM Gates Table + Diagram -->
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-3 text-sm">
+          <div class="font-bold text-blue-900 text-sm">C. LSTM (Long Short-Term Memory) &mdash; Three Memory Gates</div>
+          <p class="text-slate-700">
+            Think of studying for an exam: you forget irrelevant chatter, save key formulas, and recall what is needed for each question. LSTMs add three gates to control information flow:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-3 rounded-lg border border-sky-200">
+              <div class="font-bold text-sky-700">1. Forget Gate</div>
+              <p class="text-slate-600 mt-1">Decides which old details to discard from memory.</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-sky-200">
+              <div class="font-bold text-blue-700">2. Input Gate</div>
+              <p class="text-slate-600 mt-1">Decides which new words/facts are important to store.</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-sky-200">
+              <div class="font-bold text-blue-900">3. Output Gate</div>
+              <p class="text-slate-600 mt-1">Decides what memory to pass forward at this step.</p>
+            </div>
+          </div>
+          <p class="text-slate-600">Even with better memory, LSTMs still read <strong>one word after another</strong>—making huge models slow to train.</p>
+        </div>
+
+        <!-- 3. Why Transformers Interactive Check -->
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-3 text-base sm:text-lg">
+          <div class="font-bold text-blue-900">3. Why Did We Need Transformers? (Interactive Long-Distance Check)</div>
+          <p class="text-slate-800 italic bg-white p-3 rounded-lg border border-sky-200">
+            "The <strong class="text-blue-700">animal</strong> didn't cross the <strong class="text-sky-700">road</strong> because <strong class="underline text-blue-800">it</strong> was tired."
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold text-slate-700">What does "it" refer to?</span>
+            <button type="button" onclick="checkItRef('animal')" class="px-3 py-1 rounded-lg bg-white border border-sky-300 hover:bg-sky-100 text-sm font-bold text-blue-800">Animal</button>
+            <button type="button" onclick="checkItRef('road')" class="px-3 py-1 rounded-lg bg-white border border-sky-300 hover:bg-sky-100 text-sm font-bold text-blue-800">Road</button>
+            <span id="itRefFeedback" class="text-sm font-semibold text-blue-800"></span>
+          </div>
+          <p class="text-base text-slate-700">
+            Instead of passing memory sequentially word-by-word, a <strong>Transformer</strong> lets <code>"it"</code> directly connect to <code>"animal"</code> across any distance in a single parallel step!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7.2: WHAT EXACTLY IS A TRANSFORMER? -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 7.2 &bull; The 2017 Architecture</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">4. What Exactly Is a Transformer? (Encoder &amp; Decoder)</h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        Introduced in the 2017 landmark paper <em>"Attention Is All You Need"</em>, a <strong>Transformer</strong> is a deep learning architecture designed to process sequential data—especially text—by learning relationships directly between all tokens using <strong>Attention</strong>. The original Transformer consists of two halves:
+      </p>
+
+      <!-- Clean High-Level Encoder vs Decoder Diagram -->
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 740 180" class="w-full min-w-[540px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="edArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+          <!-- Input -->
+          <rect x="18" y="65" width="145" height="52" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="90" y="87" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">Input Text</text>
+          <text x="90" y="104" text-anchor="middle" fill="#475569" font-size="9.5">"I love Artificial AI"</text>
+          <line x1="163" y1="91" x2="195" y2="91" stroke="#1d4ed8" stroke-width="2" marker-end="url(#edArr)"/>
+
+          <!-- Encoder -->
+          <rect x="200" y="34" width="165" height="112" rx="14" fill="#0284c7"/>
+          <text x="282" y="66" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">ENCODER</text>
+          <text x="282" y="88" text-anchor="middle" fill="#e0f2fe" font-size="10">Reads all input tokens</text>
+          <text x="282" y="104" text-anchor="middle" fill="#e0f2fe" font-size="10">&amp; builds rich contextual</text>
+          <text x="282" y="120" text-anchor="middle" fill="#e0f2fe" font-size="10">representations</text>
+          <line x1="365" y1="91" x2="405" y2="91" stroke="#1d4ed8" stroke-width="2" marker-end="url(#edArr)"/>
+
+          <!-- Decoder -->
+          <rect x="410" y="34" width="175" height="112" rx="14" fill="#2563eb"/>
+          <text x="497" y="66" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">DECODER</text>
+          <text x="497" y="88" text-anchor="middle" fill="#dbeafe" font-size="10">Uses context + prior</text>
+          <text x="497" y="104" text-anchor="middle" fill="#dbeafe" font-size="10">outputs to predict</text>
+          <text x="497" y="120" text-anchor="middle" fill="#dbeafe" font-size="10">the next token</text>
+          <line x1="585" y1="91" x2="615" y2="91" stroke="#1d4ed8" stroke-width="2" marker-end="url(#edArr)"/>
+
+          <!-- Output -->
+          <rect x="620" y="65" width="105" height="52" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="672" y="87" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">Output Tokens</text>
+          <text x="672" y="104" text-anchor="middle" fill="#475569" font-size="9.5">Step-by-step reply</text>
+        </svg>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sm text-slate-700">
+        <strong>Important Architecture Note:</strong> Not every Transformer uses both blocks! <strong>BERT-style</strong> models are <strong>Encoder-Only</strong> (great for understanding/search), while <strong>GPT-style models (ChatGPT)</strong> are <strong>Decoder-Only</strong> (built for generating text).
+      </div>
+    </section>
+
+    <!-- SECTION 7.3: HOW A TRANSFORMER PROCESSES TEXT -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-6">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 7.3 &bull; From Words to Vectors</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">5. Tokenization, 6. Embeddings &amp; 7. Positional Encoding</h2>
+      </div>
+
+      <!-- 5. Tokenization -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-blue-900">5. Tokenization &mdash; Converting Text into Token IDs</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Computers only calculate numbers, not raw words. <strong>Tokenization</strong> splits text into smaller units called <strong>tokens</strong> (complete words, subwords like <code>un + believe + able</code>, characters, or punctuation) and maps each token to an integer ID inside a <strong>Vocabulary</strong>.
+        </p>
+
+        <!-- Interactive Subword Tokenizer -->
+        <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-3">
+          <div class="text-sm font-bold text-blue-900">Interactive Demo: Try Tokenizing Any Sentence</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="tfTokInput" type="text" value="I love unbelievable Artificial Intelligence!" class="flex-1 px-3 py-2 rounded-lg border border-sky-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <button type="button" onclick="runTfTokenizer()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-sm">Tokenize</button>
+          </div>
+          <div id="tfTokOutput" class="flex flex-wrap gap-2 text-sm"></div>
+          <p class="text-base text-slate-500">Illustrative subword splits and IDs showing how unknown or long words break into known vocabulary pieces.</p>
+        </div>
+      </div>
+
+      <!-- 6. Embeddings -->
+      <div class="space-y-3 pt-4 border-t border-sky-100">
+        <h3 class="text-base font-bold text-blue-900">6. Embeddings &mdash; Converting Token IDs into Vectors</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          A Token ID (like <code>205</code>) is just a serial number—it tells the model nothing about meaning. An <strong>Embedding</strong> turns each Token ID into a dense list of learned numbers called a <strong>Vector</strong> (e.g., <code>A = [2, 4, 6]</code> in 3D, or 768&ndash;4,096 numbers in real LLMs) so the network can measure semantic similarity mathematically:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5 font-mono">
+            <div class="font-bold text-blue-900 font-sans">Illustrative Embedding Vectors</div>
+            <div class="bg-white p-2 rounded border border-sky-100">King &nbsp;&rarr; [0.25, 0.81, -0.32, 0.67]</div>
+            <div class="bg-white p-2 rounded border border-sky-100">Queen &rarr; [0.29, 0.76, -0.28, 0.72]</div>
+            <div class="bg-white p-2 rounded border border-sky-100 text-slate-500">Table &rarr; [-0.71, 0.12, 0.64, -0.30]</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-sky-200 flex items-center">
+            <!-- Vector Space Mini SVG -->
+            <svg viewBox="0 0 280 120" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <line x1="25" y1="100" x2="260" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="25" y1="100" x2="25" y2="12" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="195" cy="30" r="5" fill="#2563eb"/>
+              <text x="204" y="34" fill="#1e40af" font-size="11" font-weight="700">King</text>
+              <circle cx="212" cy="45" r="5" fill="#0ea5e9"/>
+              <text x="220" y="49" fill="#0369a1" font-size="11" font-weight="700">Queen (Close!)</text>
+              <circle cx="80" cy="82" r="5" fill="#64748b"/>
+              <text x="89" y="86" fill="#475569" font-size="10">Table (Far)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Positional Encoding -->
+      <div class="space-y-3 pt-4 border-t border-sky-100">
+        <h3 class="text-base font-bold text-blue-900">7. Positional Encoding &mdash; Understanding Word Order</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Compare <strong>"The dog chased the cat"</strong> vs <strong>"The cat chased the dog."</strong> Same words, opposite meaning! Just like students standing in a queue need both their names and their line numbers (1st, 2nd, 3rd...), Transformers add positional signals to each embedding:
+        </p>
+        <div class="math-formula bg-sky-50 border border-sky-200 rounded-lg p-3 text-center text-sm font-bold text-blue-900">
+          Input Representation = Token Embedding + Positional Information
+        </div>
+        <p class="text-base text-slate-600">
+          The 2017 Transformer used sinusoidal sine/cosine waves; modern LLMs also use learned embeddings or <strong>RoPE (Rotary Positional Embeddings)</strong>.
+        </p>
+
+        <!-- Interactive Positional Explorer -->
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+            <span class="font-bold text-blue-900">Interactive Queue: Slide Position (<code>pos = <span id="pePosVal">1</span></code>) to inspect its unique signal</span>
+            <input type="range" id="peSlider" min="0" max="10" value="1" oninput="renderPeBars()" class="w-full sm:w-52 accent-blue-600">
+          </div>
+          <div id="peBars" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7.4: SELF-ATTENTION & Q, K, V -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-6">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 7.4 &bull; The Heart of Transformers</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">8. Attention, 9. Q/K/V, 10. Softmax, 11. Scaled Formula &amp; 12. Multi-Head</h2>
+      </div>
+
+      <!-- Self-Attention SVG -->
+      <div class="space-y-2">
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          <strong>Self-Attention</strong> lets every token look across all tokens in the same sentence to figure out context mathematically. In <em>"The boy put the <strong>book</strong> on the table because <strong>it</strong> was heavy"</em>, Attention assigns strong weight from <code>"it"</code> directly back to <code>"book"</code>.
+        </p>
+      </div>
+
+      <!-- Library Analogy Diagram for Q, K, V -->
+      <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-3">
+        <h3 class="text-sm font-bold text-blue-900">9. Query (Q), Key (K) &amp; Value (V) &mdash; The Library Analogy</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white p-3.5 rounded-lg border border-sky-200">
+            <div class="font-bold text-sky-700">Query (Q = X &middot; W<sub>Q</sub>)</div>
+            <p class="text-slate-600 mt-1">What information are you searching for in the library?</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-lg border border-sky-200">
+            <div class="font-bold text-blue-700">Key (K = X &middot; W<sub>K</sub>)</div>
+            <p class="text-slate-600 mt-1">The title/label on each book spine telling what it covers.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-lg border border-sky-200">
+            <div class="font-bold text-blue-900">Value (V = X &middot; W<sub>V</sub>)</div>
+            <p class="text-slate-600 mt-1">The actual knowledge inside the matched books.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Softmax & 11. Scaled Dot Product Formula -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-blue-900">10. Softmax &amp; 11. Scaled Dot-Product Attention Formula</h3>
+        <p class="text-base sm:text-lg text-slate-700">
+          <strong>Softmax</strong> converts raw similarity scores (for example <code>[2, 1, 0]</code>) into positive weights summing to 1.0 (<code>[0.665, 0.245, 0.090]</code> &rarr; <strong>66.5%, 24.5%, 9.0%</strong>):
+        </p>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-3">
+          <div class="math-formula bg-white py-3 px-4 rounded-lg border border-blue-200 text-center text-lg sm:text-xl font-bold text-blue-900">
+            Attention(Q, K, V) = Softmax( (Q &middot; K<sup>T</sup>) / &radic;d<sub>k</sub> ) &middot; V
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm text-center">
+            <div class="bg-white p-2 rounded border border-sky-200"><strong>1. Q &middot; K<sup>T</sup></strong><br><span class="text-slate-600">Score similarity</span></div>
+            <div class="bg-white p-2 rounded border border-sky-200"><strong>2. / &radic;d<sub>k</sub></strong><br><span class="text-slate-600">Prevent huge scores</span></div>
+            <div class="bg-white p-2 rounded border border-sky-200"><strong>3. Softmax</strong><br><span class="text-slate-600">Weights sum to 1</span></div>
+            <div class="bg-white p-2 rounded border border-sky-200"><strong>4. &times; V</strong><br><span class="text-slate-600">Blend Value info</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Attention Weight Matrix -->
+      <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-blue-900">Interactive Attention Heatmap: Click a sentence to watch "it" connect</span>
+          <div class="flex gap-2">
+            <button type="button" id="btnBook" onclick="setAttnSentence('book')" class="px-3 py-1 rounded-lg text-sm font-bold bg-blue-600 text-white">"...book...because it was heavy"</button>
+            <button type="button" id="btnAnimal" onclick="setAttnSentence('animal')" class="px-3 py-1 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">"...animal...because it was tired"</button>
+          </div>
+        </div>
+        <div id="attnMatrix7" class="overflow-x-auto"></div>
+        <div id="attnNote7" class="text-sm text-slate-700 bg-white p-2.5 rounded-lg border border-sky-200"></div>
+      </div>
+
+      <!-- 12. Multi-Head Attention -->
+      <div class="space-y-2 pt-3 border-t border-sky-100">
+        <h3 class="text-sm font-bold text-blue-900">12. Multi-Head Attention</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Just like evaluating a candidate across technical skill, communication, and teamwork instead of a single trait, <strong>Multi-Head Attention</strong> runs <code>h</code> parallel attention heads simultaneously (tracking nearby words, grammar, or long-range subjects), then combines them:
+        </p>
+        <div class="math-formula bg-sky-50 border border-sky-200 rounded-lg p-2.5 text-center text-base sm:text-lg font-bold text-blue-900">
+          MultiHead(Q, K, V) = Concat(head<sub>1</sub>, &hellip;, head<sub>h</sub>) &middot; W<sub>O</sub>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7.5: AFTER ATTENTION — FFN, RESIDUAL, LAYERNORM & ENCODER BLOCK -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 7.5 &bull; Completing One Encoder Block</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">13. FFN, 14. Residual Connections, 15. LayerNorm &amp; 16. Full Encoder Block</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="font-bold text-blue-900">13. Feed-Forward Network</div>
+          <div class="font-mono text-sm bg-white p-1.5 rounded border border-sky-100 text-blue-800">FFN(x) = W2 &middot; &sigma;(W1x + b1) + b2</div>
+          <p class="text-slate-600">Attention gathers info <em>across tokens</em>; FFN transforms each token's vector independently into richer features.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="font-bold text-blue-900">14. Residual Shortcut (+x)</div>
+          <div class="font-mono text-sm bg-white p-1.5 rounded border border-sky-100 text-blue-800">Y = X + F(X)</div>
+          <p class="text-slate-600">Adds the original input back to the layer output so gradients flow smoothly and original meaning isn't lost.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="font-bold text-blue-900">15. Layer Normalization</div>
+          <div class="font-mono text-sm bg-white p-1.5 rounded border border-sky-100 text-blue-800">LayerNorm(x + Sublayer(x))</div>
+          <p class="text-slate-600">Normalizes values across each token vector so deep 12&ndash;96 layer stacks train stably without exploding numbers.</p>
+        </div>
+      </div>
+
+      <!-- 16. Complete Encoder Block SVG Diagram -->
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <div class="text-sm font-bold text-blue-900 text-center mb-2">16. Put Everything Together: One Transformer Encoder Block</div>
+        <svg viewBox="0 0 680 265" class="w-full min-w-[500px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="encA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7"/>
+            </marker>
+          </defs>
+          <rect x="200" y="220" width="280" height="32" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="340" y="240" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">Input Representations (Embed + Pos)</text>
+          <line x1="340" y1="220" x2="340" y2="198" stroke="#0284c7" stroke-width="2" marker-end="url(#encA)"/>
+
+          <rect x="200" y="156" width="280" height="36" rx="8" fill="#bae6fd" stroke="#0284c7"/>
+          <text x="340" y="178" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="700">Multi-Head Self-Attention (Token Relations)</text>
+          <line x1="340" y1="156" x2="340" y2="138" stroke="#0284c7" stroke-width="2" marker-end="url(#encA)"/>
+          <path d="M 340 208 L 155 208 L 155 120 L 200 120" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#encA)"/>
+          <text x="142" y="165" text-anchor="middle" fill="#0284c7" font-size="9" font-weight="700" transform="rotate(-90 142 165)">Residual +X</text>
+
+          <rect x="215" y="106" width="250" height="28" rx="7" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="340" y="124" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">Add &amp; Normalize (Residual + LayerNorm)</text>
+          <line x1="340" y1="106" x2="340" y2="88" stroke="#0284c7" stroke-width="2" marker-end="url(#encA)"/>
+
+          <rect x="200" y="50" width="280" height="34" rx="8" fill="#93c5fd" stroke="#2563eb"/>
+          <text x="340" y="71" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">Feed-Forward Network (Transforms Tokens)</text>
+          <line x1="340" y1="50" x2="340" y2="36" stroke="#2563eb" stroke-width="2" marker-end="url(#encA)"/>
+          <path d="M 340 97 L 155 97 L 155 19 L 200 19" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#encA)"/>
+
+          <rect x="215" y="6" width="250" height="28" rx="7" fill="#2563eb"/>
+          <text x="340" y="24" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Add &amp; Normalize &rarr; Output Representations</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-sky-200">
+      <a href="/agentic-ai/day-2/part6.html" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Previous: Part 6 (NLP Foundations)</span>
+      </a>
+      <a href="/agentic-ai/day-2/all.html" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 font-bold text-sm text-center">
+        View All 13 Module 2 Parts
+      </a>
+      <a href="/agentic-ai/day-2/part8.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+        <span>Next: Part 8 (Decoder, ChatGPT, RAG &amp; Python Demo)</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-sky-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 2: Part 7
+  </footer>
+
+  <script>
+    function checkItRef(choice) {
+      const el = document.getElementById('itRefFeedback');
+      if (choice === 'animal') {
+        el.innerHTML = 'Correct! "it" links to "animal" because roads cannot feel tired.';
+        el.className = 'text-sm font-bold text-emerald-700';
+      } else {
+        el.innerHTML = 'Not quite! Only living things get tired—Self-Attention learns to link "it" strongly to "animal".';
+        el.className = 'text-sm font-bold text-rose-700';
+      }
+    }
+
+    const demoVocab = { "i": 101, "love": 205, "ai": 908, "artificial": 412, "intelligence": 519, "un": 301, "believ": 302, "able": 303 };
+    function runTfTokenizer() {
+      const raw = document.getElementById('tfTokInput').value.trim();
+      const words = raw.match(/[a-zA-Z0-9']+|[.,!?]/g) || [];
+      const pieces = [];
+      let nextId = 700;
+      for (const w of words) {
+        const lw = w.toLowerCase();
+        if (lw === 'unbelievable') {
+          pieces.push(['un', 301], ['believ', 302], ['able', 303]);
+        } else {
+          pieces.push([w, demoVocab[lw] || nextId++]);
+        }
+      }
+      document.getElementById('tfTokOutput').innerHTML = pieces.map(([t, id]) =>
+        `<span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 shadow-sm font-mono"><strong class="text-blue-900">${t}</strong> <span class="text-sky-600 text-xs">#${id}</span></span>`
+      ).join('');
+    }
+    runTfTokenizer();
+
+    function renderPeBars() {
+      const pos = parseInt(document.getElementById('peSlider').value, 10);
+      document.getElementById('pePosVal').textContent = pos;
+      let html = '';
+      for (let d = 0; d < 8; d++) {
+        const i = Math.floor(d / 2);
+        const angle = pos / Math.pow(10000, (2 * i) / 8);
+        const val = d % 2 === 0 ? Math.sin(angle) : Math.cos(angle);
+        const pct = Math.round(((val + 1) / 2) * 100);
+        html += `<div class="bg-white p-2 rounded-lg border border-sky-200 text-center">
+          <div class="text-xs text-slate-500 font-bold">${d % 2 === 0 ? 'sin' : 'cos'} d${d}</div>
+          <div class="h-12 bg-sky-100 rounded my-1 flex items-end overflow-hidden p-0.5">
+            <div class="w-full rounded bg-gradient-to-t from-blue-600 to-sky-400" style="height:${pct}%"></div>
+          </div>
+          <div class="font-mono text-xs font-bold text-blue-800">${val.toFixed(2)}</div>
+        </div>`;
+      }
+      document.getElementById('peBars').innerHTML = html;
+    }
+    renderPeBars();
+
+    const attn7Data = {
+      book: {
+        tokens: ["boy", "put", "book", "on", "table", "because", "it", "was", "heavy"],
+        rowIt: [0.06, 0.05, 0.56, 0.03, 0.14, 0.03, 0.05, 0.02, 0.06],
+        note: 'When the sentence ends with "heavy", token "it" assigns 56% attention weight to "book"!'
+      },
+      animal: {
+        tokens: ["animal", "didn't", "cross", "road", "because", "it", "was", "too", "tired"],
+        rowIt: [0.62, 0.04, 0.05, 0.09, 0.03, 0.06, 0.02, 0.02, 0.07],
+        note: 'When the sentence ends with "tired", token "it" assigns 62% attention weight to "animal"!'
+      }
+    };
+    function setAttnSentence(mode) {
+      document.getElementById('btnBook').className = mode === 'book'
+        ? 'px-3 py-1 rounded-lg text-sm font-bold bg-blue-600 text-white'
+        : 'px-3 py-1 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200';
+      document.getElementById('btnAnimal').className = mode === 'animal'
+        ? 'px-3 py-1 rounded-lg text-sm font-bold bg-blue-600 text-white'
+        : 'px-3 py-1 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200';
+      const d = attn7Data[mode];
+      let html = '<div class="grid grid-cols-9 gap-1 min-w-[480px] text-center text-sm">';
+      d.tokens.forEach((tok, idx) => {
+        const w = d.rowIt[idx];
+        const bg = `rgba(37, 99, 235, ${Math.min(0.9, w * 1.4).toFixed(2)})`;
+        const cls = w > 0.3 ? 'text-white font-bold' : 'text-slate-800';
+        html += `<div class="p-2 rounded border border-sky-200 bg-white">
+          <div class="font-mono font-bold text-blue-900 mb-1">${tok}</div>
+          <div class="py-1 rounded font-mono ${cls}" style="background:${bg}">${(w * 100).toFixed(0)}%</div>
+        </div>`;
+      });
+      html += '</div>';
+      document.getElementById('attnMatrix7').innerHTML = html;
+      document.getElementById('attnNote7').textContent = d.note;
+    }
+    setAttnSentence('book');
+  </script>
+
+</body>
+</html>

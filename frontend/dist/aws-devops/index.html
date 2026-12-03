@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>AWS Cloud Architecture and DevOps | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- CLEAN NAVBAR -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group">
+        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 py-0.5 border border-sky-200 shadow-sm" />
+        <div class="leading-tight">
+          <div class="text-sm font-semibold text-brand-700 uppercase tracking-wider">Brainovision LMS</div>
+          <div class="text-lg sm:text-xl font-heading font-bold text-slate-900">AWS &amp; DevOps Course</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#overview" class="hover:text-brand-700 transition-colors">Overview</a>
+        <a href="#modules" class="hover:text-brand-700 transition-colors">Modules</a>
+        <a href="/" class="hover:text-brand-700 transition-colors">Main LMS</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="/aws-devops/day-1/part1.html" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shadow-sm">
+          <span>Start Learning</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <button id="menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm">
+      <a href="#overview" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Overview</a>
+      <a href="#modules" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Modules</a>
+      <a href="/" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Main LMS</a>
+      <a href="/aws-devops/day-1/part1.html" class="block mt-2 text-center px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold">Start Learning</a>
+    </div>
+  </header>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-14">
+
+    <!-- COURSE INTRODUCTION -->
+    <section id="overview" class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-700 rounded-3xl p-8 sm:p-12 text-white shadow-lg">
+      <div class="max-w-6xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-50 text-sm font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>12-Module Cloud Track &bull; AICTE Aligned</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-tight">
+          AWS Cloud Architecture &amp; DevOps
+        </h1>
+
+        <p class="text-lg sm:text-xl text-sky-50 leading-relaxed max-w-5xl">
+          Learn to build, containerize, and automate cloud applications on AWS—from IAM, EC2, RDS, and S3 to Docker, Kubernetes, Lambda, and CI/CD pipelines.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1 text-sm font-medium text-sky-50">
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">12 Practical Days</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">4 Cloud Phases</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Live Capstone App</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Module 1 Unlocked</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="/aws-devops/day-1/part1.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-brand-50 text-blue-900 font-semibold text-sm transition-colors shadow-sm">
+            <span>Start Module 01</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <a href="#modules" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-colors">
+            <span>Browse All Modules</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 12 MODULES IN ONE CLEAN SECTION -->
+    <section id="modules" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-tight">Course Modules</h2>
+          <p class="text-base text-slate-500 mt-1">12 hands-on days taking you from AWS setup to automated CI/CD delivery.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="phase-filters">
+          <button type="button" data-phase="all" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-brand-600 text-white transition-colors">All (12)</button>
+          <button type="button" data-phase="1" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Cloud Basics</button>
+          <button type="button" data-phase="2" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Scale &amp; Docker</button>
+          <button type="button" data-phase="3" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Kubernetes</button>
+          <button type="button" data-phase="4" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Serverless &amp; CI/CD</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-brand-300 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 01 &bull; Active</span>
+              <span class="text-slate-400 font-medium">Cloud Basics</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">AWS Account, IAM Security &amp; CLI</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Set up your AWS account with MFA, IAM admin roles, CLI v2, and billing guardrails.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/aws-devops/day-1/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
+              <span>Start Lesson</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <a href="/aws-devops/day-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+          </div>
+        </article>
+
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 02</span>
+              <span class="text-slate-400 font-medium">Cloud Basics</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Linux, VPC Networking &amp; EC2</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Build custom VPC networks, configure security groups, and launch Ubuntu EC2 servers.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 03</span>
+              <span class="text-slate-400 font-medium">Cloud Basics</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">RDS MySQL &amp; Node.js API</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Deploy managed Amazon RDS MySQL databases and connect them to a Node.js REST API.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 04</span>
+              <span class="text-slate-400 font-medium">Cloud Basics</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Amazon S3 &amp; Static Hosting</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Store user files securely with S3 presigned URLs and host your React frontend.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 05</span>
+              <span class="text-slate-400 font-medium">Scale &amp; Docker</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Load Balancers &amp; Auto Scaling</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Distribute traffic across zones using Application Load Balancers and scaling groups.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 06</span>
+              <span class="text-slate-400 font-medium">Scale &amp; Docker</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">CloudWatch Monitoring &amp; SNS Alerts</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Track server metrics, run load checks, and trigger automated email alerts via SNS.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 07</span>
+              <span class="text-slate-400 font-medium">Scale &amp; Docker</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Docker Containerization</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Package React and Node.js services into lightweight, portable Docker containers.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 08</span>
+              <span class="text-slate-400 font-medium">Kubernetes</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Docker Compose &amp; Registries</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Run full-stack multi-container apps locally and publish images to Docker Hub.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 09</span>
+              <span class="text-slate-400 font-medium">Kubernetes</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Kubernetes Pods &amp; Deployments</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Deploy scalable workloads with ReplicaSets, rolling updates, and zero-downtime rollbacks.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 10</span>
+              <span class="text-slate-400 font-medium">Kubernetes</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">ConfigMaps, Secrets &amp; Services</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Manage cluster networking, credentials, and health probes for self-healing apps.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 11</span>
+              <span class="text-slate-400 font-medium">Serverless &amp; CI/CD</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Serverless with AWS Lambda</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Build event-driven functions triggered by API Gateway, S3 uploads, and schedules.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 12</span>
+              <span class="text-slate-400 font-medium">Serverless &amp; CI/CD</span>
+            </div>
+            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">CI/CD Pipelines &amp; Capstone</h3>
+            <p class="text-base text-slate-600 leading-relaxed">Automate builds and cloud deployments on Git push using CodePipeline and CodeBuild.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Upcoming Module</div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="w-full px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-7 w-auto object-contain bg-white rounded px-1 py-0.5 border border-sky-200" />
+        <span>Brainovision Solutions India Pvt. Ltd. &bull; AWS Cloud &amp; DevOps</span>
+      </div>
+      <a href="/" class="hover:text-brand-700 font-medium">Back to Main LMS</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const moduleCards = document.querySelectorAll('.module-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const phase = btn.dataset.phase;
+        filterButtons.forEach((b) => {
+          b.className = b === btn
+            ? 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-brand-600 text-white transition-colors'
+            : 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors';
+        });
+        moduleCards.forEach((card) => {
+          card.classList.toggle('hidden', phase !== 'all' && card.dataset.phase !== phase);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 1: Part 16 - Agentic AI vs Generative AI | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 1: Part 16 &bull; Agentic AI vs Generative AI</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-1/part15.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Prev: Part 15
+        </a>
+        <a href="/agentic-ai/day-1/part17.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 17</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 1</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 16</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 16 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[88%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- TITLE CARD -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-100 text-brand-800 uppercase tracking-widest">
+            Module 1 &bull; Part 16
+          </span>
+          <span class="text-sm text-slate-500 font-medium">Core Architectural Paradigm</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Agentic AI vs. Generative AI: From Passive Prompting to Autonomous Execution
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 mt-2 leading-relaxed">
+          While Generative AI revolutionized content synthesis through probabilistic next-token prediction, Agentic AI shifts the paradigm toward goal-directed agency, iterative reasoning loops, tool invocation, and environmental state modification.
+        </p>
+      </div>
+
+      <!-- SECTION 1: THE CORE DISTINCTION -->
+      <div class="space-y-4">
+        <h2 class="text-base font-bold text-slate-900">1. Understanding the Fundamental Paradigm Shift</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold uppercase tracking-wider text-slate-600">Generative AI</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Passive &bull; Reactive</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Information Synthesis Engine</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Accepts a textual prompt, computes statistical token distributions across pre-trained neural weights, and outputs text or media in a single turn. It possesses no agency, cannot mutate external systems, and relies entirely on human direction to operationalize its suggestions.
+            </p>
+            <div class="pt-2 border-t border-slate-200 text-sm text-slate-500 font-medium">
+              Interaction: <code>User Request -> Model Generation -> Done</code>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-brand-50 border border-brand-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold uppercase tracking-wider text-brand-800">Agentic AI</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-brand-200 text-blue-900">Proactive &bull; Autonomous</span>
+            </div>
+            <h3 class="text-sm font-bold text-blue-900">Autonomous Goal Execution Engine</h3>
+            <p class="text-base text-slate-700 leading-relaxed">
+              Accepts an open-ended objective, decomposes it into sequenced sub-tasks, queries external tools, interacts with filesystems, databases, and APIs, inspects feedback from its environment, self-corrects runtime errors, and iterates until the objective is verified.
+            </p>
+            <div class="pt-2 border-t border-brand-200 text-sm text-brand-800 font-medium">
+              Interaction: <code>Objective -> Plan -> Tool -> Observe -> Reflect -> Verify</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: ARCHITECTURAL COMPARISON DIAGRAM -->
+      <div class="space-y-4">
+        <h2 class="text-base font-bold text-slate-900">2. Architectural Execution Flow Comparison</h2>
+        <p class="text-base text-slate-600">
+          The difference between Generative AI and Agentic AI is best understood through their control flow topologies:
+        </p>
+
+        <!-- Diagram Container -->
+        <div class="space-y-6">
+          <!-- Flow 1: Generative AI -->
+          <div class="p-5 rounded-xl bg-slate-900 text-white space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="text-sm font-bold uppercase tracking-wider text-slate-400">Generative AI Flow: Single-Turn Open Loop</span>
+              <span class="text-xs text-amber-400 font-mono">No Environmental Feedback</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center text-sm">
+              <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                <span class="text-xs text-slate-400 block font-mono">01 Input</span>
+                <strong class="text-white block mt-0.5">User Prompt</strong>
+                <span class="text-xs text-slate-400">Context Window</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                <span class="text-xs text-slate-400 block font-mono">02 Inference</span>
+                <strong class="text-amber-300 block mt-0.5">LLM Autoregress</strong>
+                <span class="text-xs text-slate-400">Next-Token Probabilities</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                <span class="text-xs text-slate-400 block font-mono">03 Output</span>
+                <strong class="text-emerald-300 block mt-0.5">Generated Text</strong>
+                <span class="text-xs text-slate-400">Unverified Advice</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800 border border-slate-700">
+                <span class="text-xs text-slate-400 block font-mono">04 Execution</span>
+                <strong class="text-blue-300 block mt-0.5">Human User</strong>
+                <span class="text-xs text-slate-400">Must Manually Apply</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flow 2: Agentic AI -->
+          <div class="p-5 rounded-xl bg-brand-950 text-white space-y-3 border-2 border-brand-700">
+            <div class="flex items-center justify-between border-b border-brand-800 pb-2">
+              <span class="text-sm font-bold uppercase tracking-wider text-brand-300">Agentic AI Flow: Closed-Loop Perception-Action Cycle</span>
+              <span class="text-xs text-emerald-400 font-mono">Autonomous Continuous Feedback</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-sm">
+              <div class="p-3 rounded-lg bg-brand-900 border border-brand-700">
+                <span class="text-xs text-brand-300 block font-mono">Stage 1</span>
+                <strong class="text-white block mt-0.5">Goal Input</strong>
+                <span class="text-xs text-slate-300">High-Level Objective</span>
+              </div>
+              <div class="p-3 rounded-lg bg-brand-900 border border-brand-700">
+                <span class="text-xs text-brand-300 block font-mono">Stage 2</span>
+                <strong class="text-blue-300 block mt-0.5">Plan & Decompose</strong>
+                <span class="text-xs text-slate-300">Task Dependency Graph</span>
+              </div>
+              <div class="p-3 rounded-lg bg-brand-900 border border-brand-700">
+                <span class="text-xs text-brand-300 block font-mono">Stage 3</span>
+                <strong class="text-amber-300 block mt-0.5">Tool Invocation</strong>
+                <span class="text-xs text-slate-300">APIs, Code, DBs, Shell</span>
+              </div>
+              <div class="p-3 rounded-lg bg-brand-900 border border-brand-700">
+                <span class="text-xs text-brand-300 block font-mono">Stage 4</span>
+                <strong class="text-purple-300 block mt-0.5">Observe & Reflect</strong>
+                <span class="text-xs text-slate-300">Error Triage & Self-Fix</span>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-950 border border-emerald-600">
+                <span class="text-xs text-emerald-300 block font-mono">Stage 5</span>
+                <strong class="text-emerald-200 block mt-0.5">Verified Artifact</strong>
+                <span class="text-xs text-emerald-300">Completed Objective</span>
+              </div>
+            </div>
+            <div class="pt-2 text-center text-sm text-brand-200 bg-brand-900/60 p-2 rounded-lg">
+              Dynamic Loop: If Stage 4 detects test failure or API fault, execution routes back to Stage 2 for replanning without human intervention.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: COMPREHENSIVE SIDE-BY-SIDE COMPARISON TABLE -->
+      <div class="space-y-4">
+        <h2 class="text-base font-bold text-slate-900">3. Technical Dimensional Analysis</h2>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-brand-900 text-white">
+                <th class="p-3 border-r border-brand-800 font-semibold w-1/4">Engineering Dimension</th>
+                <th class="p-3 border-r border-brand-800 font-semibold w-3/8 bg-slate-800 text-slate-200">Generative AI (e.g., ChatGPT, Claude Chat)</th>
+                <th class="p-3 font-semibold w-3/8 bg-brand-800 text-sky-50">Agentic AI (e.g., Devin, LangGraph, AutoGen)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">Primary Objective</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Generate coherent text, code snippets, or imagery.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">Achieve an end-to-end task outcome in an external environment.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">Degree of Autonomy</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Zero autonomy; stops immediately after producing output tokens.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">High autonomy; self-directs multi-step execution paths.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">Environmental Mutation</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Passive; cannot write to files, execute terminal commands, or call APIs.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">Active; modifies filesystems, databases, remote servers, and browsers.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">Reasoning Pattern</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Autoregressive statistical token association.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">Iterative ReAct loops (Thought &bull; Action &bull; Observation &bull; Evaluation).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">Error Handling</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Blind to errors; outputs confident hallucinations when inaccurate.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">Self-healing; inspects error stack traces, modifies code, re-runs tests.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">State & Memory</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Confined to sliding context window; forgets upon session close.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">Persistent episodic memory, vector databases, and external state stores.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-900 bg-slate-50 border-r border-slate-200">Human Role</td>
+                <td class="p-3 border-r border-slate-200 text-slate-700">Operator: must prompt, verify, copy-paste, and run code manually.</td>
+                <td class="p-3 text-blue-900 font-medium bg-blue-50/30">Supervisor / Evaluator: defines goals and inspects final deliverables.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 4: THE ADVISOR VS OPERATOR ANALOGY -->
+      <div class="space-y-3">
+        <h2 class="text-base font-bold text-slate-900">4. Conceptual Framework: The Advisor vs. The Operator</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-slate-300 bg-white space-y-2">
+            <span class="text-sm font-bold text-slate-600 uppercase tracking-wider block">Generative AI is an "Advisor"</span>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Imagine an engineering consultant sitting across from you. You say, <em>"Our PostgreSQL server is running out of disk space."</em> The consultant writes a thorough 3-page memo recommending vacuuming dead tuples, re-indexing tables, and deleting old audit tables. However, the consultant cannot touch your database. You must log in, type the queries, and handle any syntax errors yourself.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-brand-300 bg-brand-50 space-y-2">
+            <span class="text-sm font-bold text-brand-800 uppercase tracking-wider block">Agentic AI is an "Operator"</span>
+            <p class="text-base text-slate-700 leading-relaxed">
+              Now imagine an autonomous Site Reliability Engineer agent with credentialed terminal access. You assign the goal: <em>"Resolve disk threshold on PostgreSQL primary."</em> The agent establishes an SSH tunnel, executes <code>df -h</code>, inspects table bloat with <code>pg_stat_user_tables</code>, safely runs incremental vacuuming, logs metrics to Grafana, and emails an audit report upon completion.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: THE CORE ARCHITECTURAL EQUATION -->
+      <div class="p-5 rounded-xl bg-blue-50/80 border border-blue-200 space-y-3 text-base sm:text-lg text-slate-800">
+        <h4 class="font-bold text-blue-900 text-sm">5. The Academic Formulation: LLM as the Core Cortex</h4>
+        <p>
+          In modern computer science, <strong>Generative AI is not replaced by Agentic AI</strong>; rather, Generative AI functions as the cognitive cortex inside the larger agentic body:
+        </p>
+        <div class="p-4 rounded-lg bg-white border border-brand-300 font-mono text-center text-sm text-blue-900 font-bold">
+          Agent = Reasoning Engine (LLM) + Memory (Vector/State) + Tools (APIs/MCP) + Planning Loop (ReAct/Graph)
+        </div>
+        <p class="text-base text-slate-600">
+          Without the LLM's generative reasoning, the agent cannot comprehend unstructured context; without tools and planning loops, the LLM remains trapped in text-generation isolation.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM STEP NAVIGATION (BLUE & WHITE) -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/day-1/part15.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous: Part 15</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-1/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Full Syllabus View
+        </a>
+        <a href="/agentic-ai/day-1/part17.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 17 &bull; Real-World Applications</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 1: Part 16
+  </footer>
+
+</body>
+</html>

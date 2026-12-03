@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 1: Part 2 - Alan Turing: Can Machines Think? (1950) | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 1: Part 2 &bull; Alan Turing</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-1/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Prev: Part 1
+        </a>
+        <a href="/agentic-ai/day-1/part3.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all flex items-center gap-1 shadow-sm">
+          <span>Next: Part 3</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 1</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 2</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 2 of 15</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600 w-[14%]"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-sm font-bold text-brand-700 uppercase tracking-wider block">Theoretical Computation</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+          PART 2 – Alan Turing and the Beginning of Machine Intelligence (1950)
+        </h1>
+      </div>
+
+      <!-- Alan Turing Profile with Image -->
+      <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-6">
+        <div class="w-36 h-44 rounded-xl overflow-hidden bg-slate-200 flex-shrink-0 border border-slate-300 shadow">
+          <img 
+            src="https://images.openai.com/static-rsc-4/FZyu1ZqldtntPpPfMoELR_oqaN3WkRRX8n9uzaZHDuH7nsOM9pc6ZuzPHvG2a9Ll8MI3fRMrus6We2SOMXRmmKvdE1RHYkeLFM5CGe_nvPXzimxmwsQ196-MWk2cPv2SsEkcQ20Ayu3wi-K-EZz9Hx9RoTOP0tB9EtRpLLa5a7Y?purpose=inline" 
+            alt="Alan Turing"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          >
+        </div>
+        <div class="space-y-2 text-base sm:text-lg text-slate-700">
+          <h2 class="text-base font-bold text-slate-900">Alan Turing (1912–1954)</h2>
+          <p class="text-slate-500 font-medium text-base">Mathematician, logician, cryptanalyst, and founder of computer science.</p>
+          <p class="leading-relaxed">
+            Turing established the formal theoretical foundations of universal computation in 1936 and framed the operational test for machine intelligence in 1950.
+          </p>
+          <div class="text-sm text-slate-400">
+            Source: <a href="https://images.openai.com/static-rsc-4/FZyu1ZqldtntPpPfMoELR_oqaN3WkRRX8n9uzaZHDuH7nsOM9pc6ZuzPHvG2a9Ll8MI3fRMrus6We2SOMXRmmKvdE1RHYkeLFM5CGe_nvPXzimxmwsQ196-MWk2cPv2SsEkcQ20Ayu3wi-K-EZz9Hx9RoTOP0tB9EtRpLLa5a7Y?purpose=inline" target="_blank" rel="noreferrer" class="underline text-brand-600">Computer History Museum</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.1 The Foundations of Computation – 1936 -->
+      <div class="space-y-4 pt-4 border-t border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">2.1 The Foundations of Computation (1936)</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          In 1936, Turing published <em>On Computable Numbers, with an Application to the Entscheidungsproblem</em>, introducing the theoretical mathematical model known today as the <strong>Universal Turing Machine</strong>.
+        </p>
+
+        <!-- Turing Machine Visual Card -->
+        <div class="p-5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <img 
+              src="https://images.openai.com/static-rsc-4/GjhvpZLzmpVMv3htNiOuulfLsn9b8VJB5FUHnwjklqkX9wS69EUxRHnhGtwbKsu4GniOl1Wy8CvDSvTE17wbDce_dkifEhptSjrSXpXi5g-B2OJ5VT-sB1AiHk-bdw0PT-0zO8XKn4SS5zYypZhQN0oMVI4DOlskHk3Fjy_TlNI?purpose=inline" 
+              alt="Turing Machine Architecture Diagram"
+              class="w-full sm:w-64 rounded-lg border border-slate-300 shadow bg-white"
+              loading="lazy"
+            >
+            <div class="text-base sm:text-lg text-slate-700 space-y-1.5">
+              <strong class="text-slate-900 block">The Universal Turing Machine Model:</strong>
+              <ul class="list-disc pl-4 space-y-1 text-sm">
+                <li>An infinitely extendable memory tape divided into discrete cells.</li>
+                <li>A read/write head that inspects symbols and alters cell contents.</li>
+                <li>A state register storing current system status.</li>
+                <li>A deterministic instruction table dictating operations based on state and observed symbols.</li>
+              </ul>
+              <p class="text-base text-slate-500 pt-1">
+                Significance: Proven that any algorithmic process can be performed by simple mechanical state transitions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 World War II & Bletchley Park -->
+      <div class="space-y-3 pt-4 border-t border-slate-100 text-base sm:text-lg text-slate-700 leading-relaxed">
+        <h3 class="text-base font-bold text-slate-900">2.2 World War II & Computational Machinery (1939–1945)</h3>
+        <div class="flex flex-col sm:flex-row gap-5 items-center">
+          <img 
+            src="https://images.openai.com/static-rsc-4/NU_JVWOAZIdSu0G7aLtZqtv4MNS1uRoi3tWA0Gx3J-RRAB6ARKovichkHSbf5fPJCTCiD69hintvChiud57wwOlCnM84qf8Vh9SeuVImdYRMCK1QTqjckxhDzJCVs8YSsvFYq9YREnYwE73NgQ7z5WtruQzXRMw8oKchzTAs3wc?purpose=inline" 
+            alt="Alan Turing and the Bombe machine" 
+            class="w-48 h-32 object-cover rounded-lg border border-slate-300 flex-shrink-0"
+            loading="lazy"
+          >
+          <div>
+            <p>
+              At Bletchley Park, Turing designed electro-mechanical machines known as the <strong>Bombe</strong> to decipher German Enigma cipher traffic. This provided practical proof that automated mechanical computation could solve problems considered impossible for human speed.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 The Famous 1950 Paper & Imitation Game -->
+      <div class="space-y-4 pt-4 border-t border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">2.3 "Can Machines Think?" & The Imitation Game (1950)</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          In October 1950, Turing published his landmark paper in the philosophy journal <em>Mind</em>: <a href="https://academic.oup.com/mind/article/LIX/236/433/986238" target="_blank" rel="noreferrer" class="text-brand-600 font-semibold underline">Computing Machinery and Intelligence</a>.
+        </p>
+
+        <!-- DIAGRAM: The Turing Test Setup -->
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <img 
+              src="https://images.openai.com/static-rsc-4/x-FK6sf_P5dzse3pF-Yz1bLvAvR89sr62zx1q4dAsLO9UaZVM6BLn-ljsR_VYsr4Wu4tWUhGYBrKVYuL9uQUf4Ysmzv948p9CzCsh39VaUs_FLLis4wiRTigkFbjBjzGZWeg_PAuAm3ryH5mSoYUXQ7z_z36-bBjzZFmqZyPwxc?purpose=inline" 
+              alt="Turing Test Concept" 
+              class="w-full sm:w-56 rounded-lg border border-slate-300 bg-white"
+              loading="lazy"
+            >
+            <div class="text-base sm:text-lg text-slate-700 space-y-2">
+              <strong class="text-slate-900 block">The Imitation Game Framework:</strong>
+              <p>
+                Rather than debating subjective definitions of "thought" or "consciousness," Turing shifted the benchmark to observable conversational behavior:
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-sm">
+                <div class="p-2 bg-white rounded border border-slate-200">
+                  <span class="font-bold block text-slate-900">Entity A</span>
+                  <span class="text-slate-500 text-sm">Human</span>
+                </div>
+                <div class="p-2 bg-white rounded border border-slate-200">
+                  <span class="font-bold block text-slate-900">Entity B</span>
+                  <span class="text-slate-500 text-sm">Machine</span>
+                </div>
+                <div class="p-2 bg-brand-900 text-white rounded">
+                  <span class="font-bold block">Interrogator C</span>
+                  <span class="text-slate-300 text-sm">Judge</span>
+                </div>
+              </div>
+              <p class="text-base text-slate-500">
+                If the interrogator cannot reliably tell the machine from the human through text interaction, the machine exhibits operational intelligence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.5 Five Core Concepts in Turing's 1950 Paper -->
+      <div class="space-y-3 pt-4 border-t border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">2.5 Five Foundational Pillars in Turing's 1950 Paper</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-brand-900 text-white uppercase text-xs tracking-wider">
+              <tr>
+                <th class="py-2.5 px-4">Concept</th>
+                <th class="py-2.5 px-4">Core Definition & Meaning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-900">Imitation Game</td>
+                <td class="py-2.5 px-4">Operational behavioral protocol to measure machine intelligence.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-slate-900">Digital Computers</td>
+                <td class="py-2.5 px-4">Discrete state machines capable of executing universal instructions.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-900">Learning Machines</td>
+                <td class="py-2.5 px-4">Systems designed to alter their internal parameters through experience.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-slate-900">Child Machine</td>
+                <td class="py-2.5 px-4">A simple foundational system trained through environmental feedback.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-900">Machine Intelligence</td>
+                <td class="py-2.5 px-4">Statistical emulation of human cognitive problem solving.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2.6 The Child Machine (Origin of Machine Learning) -->
+      <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2 text-base sm:text-lg text-slate-800">
+        <h4 class="font-bold text-blue-900 text-sm">2.6 Turing's Most Important Vision: The Child Machine</h4>
+        <p>
+          Turing warned against programming every decision rule manually. Instead, he proposed building an adaptable "Child Machine":
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+          <li><strong>Initial State:</strong> Limited baseline structure (hereditary code).</li>
+          <li><strong>Environmental Exposure:</strong> Ingests sensory examples and feedback.</li>
+          <li><strong>Reinforcement:</strong> Rewards correct actions; penalizes errors.</li>
+        </ul>
+        <p class="font-semibold text-brand-800 pt-1">
+          Takeaway: Turing transformed the problem from "What is human thought?" to "Can we build machines that improve autonomously through experience?"
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="/agentic-ai/day-1/part1.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Prev: Part 1 &bull; Samuel Butler (1863)</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-1/part3.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 3 &bull; Dartmouth 1956 & Birth of AI</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 1: Part 2
+  </footer>
+
+</body>
+</html>

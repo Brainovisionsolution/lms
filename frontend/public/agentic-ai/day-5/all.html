@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 5 Complete Study Guide (All 6 Parts) - LangChain Framework | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, p, li, td, th, a, span, button, input, select { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-blue-700 font-bold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-sky-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 hidden sm:inline">Module 5 Master View &bull; LangChain Framework (All 6 Parts)</span>
+      </div>
+      <a href="/agentic-ai/day-6/part1.html" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-semibold shadow-sm">Proceed to Module 6: Memory &amp; Context</a>
+    </div>
+  </header>
+  <div class="w-full px-4 sm:px-8 lg:px-12 py-8 flex flex-col lg:flex-row gap-8">
+    <aside class="w-full lg:w-72 flex-shrink-0">
+      <div class="lg:sticky lg:top-24 bg-white rounded-2xl border border-sky-200 p-4 shadow-sm space-y-3">
+        <div class="text-sm font-bold text-blue-900 px-2 pb-2 border-b border-sky-100">Module 5: LangChain Framework</div>
+        <nav class="space-y-1"><a href="#part-1" class="block py-1.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-sky-50 transition-colors border-l-2 border-transparent hover:border-blue-600 truncate">Part 1: What Is LangChain &amp; 11 Blocks</a>
+        <a href="#part-2" class="block py-1.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-sky-50 transition-colors border-l-2 border-transparent hover:border-blue-600 truncate">Part 2: Setup, PDF Loaders &amp; Chroma</a>
+        <a href="#part-3" class="block py-1.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-sky-50 transition-colors border-l-2 border-transparent hover:border-blue-600 truncate">Part 3: LCEL Chains &amp; Complete App</a>
+        <a href="#part-4" class="block py-1.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-sky-50 transition-colors border-l-2 border-transparent hover:border-blue-600 truncate">Part 4: Full-Stack RAG &amp; LangGraph</a>
+        <a href="#part-5" class="block py-1.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-sky-50 transition-colors border-l-2 border-transparent hover:border-blue-600 truncate">Part 5: 10 Real Projects &amp; FAQs</a>
+        <a href="#part-6" class="block py-1.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-sky-50 transition-colors border-l-2 border-transparent hover:border-blue-600 truncate">Part 6: Offline Python RAG Chain Lab</a></nav>
+      </div>
+    </aside>
+    <main class="flex-1 min-w-0 space-y-12">
+        <!-- SECTION 1 -->
+        <section id="part-1" class="scroll-mt-24 space-y-8 pt-6 border-t-2 border-sky-100 first:border-0 first:pt-0">
+          <div class="flex items-center justify-between pb-2">
+            <span class="text-sm font-bold text-blue-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full">Part 1 of 6</span>
+            <a href="#part-2" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"><span>Jump to Next Part (2)</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+          </div>
+<div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 5 &bull; Part 1 of 6 &bull; LangChain Foundations
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Understanding LangChain From Zero: Modular Building Blocks for AI Applications
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        In Module 4 you learned the RAG architecture. Now meet <strong>LangChain</strong>—the open-source Python framework that connects PDF loaders, text splitters, embeddings, vector databases, prompt templates, LLMs, and tools into clean working applications.
+      </p>
+    </div>
+
+    <!-- 10. UNDERSTANDING LANGCHAIN -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Part 1.1 &bull; Why Frameworks Exist</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">10. House-Building Analogy &amp; Crucial Distinctions</h2>
+      </div>
+
+      <p class="text-base text-slate-700 leading-relaxed">
+        Building a house requires bricks, cement, doors, wiring, and plumbing working together cleanly. Similarly, an AI app needs PDF loading, splitting, embeddings, vector search, prompts, and LLM APIs. Writing glue code from scratch for every vendor gets messy fast—<strong>LangChain gives you standardized modular building blocks</strong>!
+      </p>
+
+      <figure class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2">
+        <img src="/agentic-ai/day-5/images/langchain-blocks.jpg" alt="LangChain Building Blocks Diagram" class="w-full rounded-lg border border-sky-200 shadow-sm object-cover max-h-[430px]">
+        <figcaption class="text-sm text-blue-900 font-semibold text-center">LangChain Modular Pipeline: Loaders &rarr; Splitters &rarr; Embeddings &rarr; Vector DB &rarr; Prompts &rarr; LLM</figcaption>
+      </figure>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border border-sky-200 bg-white">
+          <thead class="bg-sky-100 text-blue-900">
+            <tr><th class="p-2.5 text-left">Technology</th><th class="p-2.5 text-left">What It Actually Does</th></tr>
+          </thead>
+          <tbody class="divide-y divide-sky-100">
+            <tr><td class="p-2.5 font-bold">Python</td><td class="p-2.5">Programming language running your application logic</td></tr>
+            <tr><td class="p-2.5 font-bold text-blue-800">LangChain</td><td class="p-2.5">Framework connecting loaders, vector stores, prompts, models &amp; tools</td></tr>
+            <tr><td class="p-2.5 font-bold">OpenAI / Gemini / OpenRouter</td><td class="p-2.5">Supply the Language Models (LLMs)</td></tr>
+            <tr><td class="p-2.5 font-bold">Chroma / FAISS</td><td class="p-2.5">Store embeddings and run similarity search</td></tr>
+            <tr><td class="p-2.5 font-bold">RAG</td><td class="p-2.5">The retrieval-augmented architecture (LangChain helps you build it!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. INTERACTIVE 11 LANGCHAIN BUILDING BLOCKS -->
+    <section class="bg-sky-50/80 rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-4">
+      <div class="border-b border-sky-200 pb-3">
+        <span class="text-sm font-bold text-blue-700 uppercase tracking-wider">Part 1.2 &bull; Interactive Component Inspector</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">11. Click Any of the Core LangChain Building Blocks</h2>
+      </div>
+      <div class="flex flex-wrap gap-2" id="lcBlockBtns">
+        <button type="button" onclick="pickLcBlock('loaders')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white">1. Loaders</button>
+        <button type="button" onclick="pickLcBlock('splitters')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">2. Splitters</button>
+        <button type="button" onclick="pickLcBlock('embed')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">3. Embeddings</button>
+        <button type="button" onclick="pickLcBlock('vdb')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">4. Vector Stores</button>
+        <button type="button" onclick="pickLcBlock('ret')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">5. Retrievers</button>
+        <button type="button" onclick="pickLcBlock('prompt')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">6. Prompt Templates</button>
+        <button type="button" onclick="pickLcBlock('llm')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">7. Models &amp; Parsers</button>
+        <button type="button" onclick="pickLcBlock('agents')" class="lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">8. Chains, Agents &amp; Memory</button>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-sky-200 space-y-2">
+        <h3 id="lcTitle" class="text-base font-bold text-blue-950"></h3>
+        <p id="lcDesc" class="text-base text-slate-700"></p>
+        <pre id="lcCode" class="bg-slate-900 text-sky-100 p-3.5 rounded-lg font-mono text-sm overflow-x-auto"></pre>
+      </div>
+    </section>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="part-2" class="scroll-mt-24 space-y-8 pt-6 border-t-2 border-sky-100 first:border-0 first:pt-0">
+          <div class="flex items-center justify-between pb-2">
+            <span class="text-sm font-bold text-blue-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full">Part 2 of 6</span>
+            <a href="#part-3" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"><span>Jump to Next Part (3)</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+          </div>
+<div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 5 &bull; Part 2 of 6 &bull; Practical RAG Project (Part A: Setup &amp; Indexing)
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Building the College PDF AI Assistant: Setup, Environment, PDF Indexing &amp; Retriever
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Follow Steps 1 through 9 step by step to set up your Python workspace, install LangChain packages cleanly inside a virtual environment, protect your API key in <code>.env</code>, load and split a PDF, and store its vectors inside Chroma.
+      </p>
+    </div>
+
+    <!-- STEPS 1-4: PROJECT SETUP -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Steps 1&ndash;4 &bull; Project Setup</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Folder Tree, Virtual Environment, Dependencies &amp; <code>.env</code></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <pre class="bg-slate-900 text-sky-100 p-4 rounded-xl font-mono text-sm">college-rag-assistant/
+  documents/college_rules.pdf
+  app.py
+  .env               # OPENAI_API_KEY=...
+  requirements.txt
+  college_db/        # Created by Chroma</pre>
+        <pre class="bg-slate-900 text-emerald-300 p-4 rounded-xl font-mono text-sm"># Create &amp; activate venv (Windows):
+python -m venv venv
+venv\Scripts\activate
+
+# Install packages:
+pip install -r requirements.txt</pre>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border border-sky-200 bg-white">
+          <thead class="bg-sky-100 text-blue-900"><tr><th class="p-2 text-left">Package (`requirements.txt`)</th><th class="p-2 text-left">Purpose</th></tr></thead>
+          <tbody class="divide-y divide-sky-100">
+            <tr><td class="p-2 font-mono font-bold">langchain &amp; langchain-openai</td><td class="p-2">Core framework + OpenAI chat &amp; embedding integrations</td></tr>
+            <tr><td class="p-2 font-mono font-bold">langchain-community &amp; pypdf</td><td class="p-2">PDF extraction (`PyPDFLoader`) and community loaders</td></tr>
+            <tr><td class="p-2 font-mono font-bold">langchain-text-splitters</td><td class="p-2">Smart overlapping document chunking</td></tr>
+            <tr><td class="p-2 font-mono font-bold">langchain-chroma &amp; python-dotenv</td><td class="p-2">Local Chroma vector store + loading API keys from <code>.env</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sm text-blue-950">
+        <strong>Security &amp; Cost Tip:</strong> Never push <code>.env</code> to GitHub! Also remember API usage is billed separately from ChatGPT Plus subscriptions—check your provider dashboard limits first.
+      </div>
+    </section>
+
+    <!-- STEPS 5-9: INGESTION & CHROMA SVG + CODE -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Steps 5&ndash;9 &bull; Indexing &amp; Retriever Code</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Load PDF &rarr; Split Chunks &rarr; Embed &rarr; Store in Chroma &rarr; Create Retriever</h2>
+      </div>
+
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 780 105" class="w-full min-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="11" font-weight="700">
+            <rect x="8" y="18" width="138" height="68" rx="10" fill="#0284c7"/><text x="77" y="48" fill="#fff">PyPDFLoader</text><text x="77" y="66" fill="#e0f2fe" font-weight="400" font-size="10">Document + page#</text>
+            <rect x="164" y="18" width="142" height="68" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/><text x="235" y="48" fill="#0369a1">TextSplitter</text><text x="235" y="66" fill="#334155" font-weight="400" font-size="10">1000 / 150 overlap</text>
+            <rect x="324" y="18" width="138" height="68" rx="10" fill="#e0f2fe" stroke="#2563eb"/><text x="393" y="48" fill="#1e40af">Embeddings</text><text x="393" y="66" fill="#334155" font-weight="400" font-size="10">Vectors generated</text>
+            <rect x="480" y="18" width="138" height="68" rx="10" fill="#2563eb"/><text x="549" y="48" fill="#fff">Chroma DB</text><text x="549" y="66" fill="#dbeafe" font-weight="400" font-size="10">Saved to ./college_db</text>
+            <rect x="636" y="18" width="136" height="68" rx="10" fill="#1d4ed8"/><text x="704" y="48" fill="#fff">as_retriever</text><text x="704" y="66" fill="#dbeafe" font-weight="400" font-size="10">Top k=4 chunks</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+        <div class="bg-blue-700 px-4 py-2 text-sm text-white font-mono">app_indexing.py (Steps 5&ndash;9)</div>
+<pre class="bg-slate-900 text-slate-100 p-4 text-sm font-mono overflow-x-auto leading-relaxed">from dotenv import load_dotenv
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings
+from langchain_chroma import Chroma
+
+load_dotenv()
+
+# Step 5: Load PDF into Document objects (each has page_content + metadata)
+documents = PyPDFLoader("documents/college_rules.pdf").load()
+
+# Step 6: Split into overlapping chunks
+splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)
+chunks = splitter.split_documents(documents)
+
+# Steps 7 &amp; 8: Generate Embeddings &amp; Persist inside Chroma
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+vector_store = Chroma.from_documents(documents=chunks, embedding=embeddings, persist_directory="./college_db")
+
+# Step 9: Create Retriever (Top 4 most relevant chunks)
+retriever = vector_store.as_retriever(search_kwargs={"k": 4})
+results = retriever.invoke("What is the attendance requirement?")
+for r in results:
+    print(r.metadata, r.page_content[:120])</pre>
+      </div>
+    </section>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="part-3" class="scroll-mt-24 space-y-8 pt-6 border-t-2 border-sky-100 first:border-0 first:pt-0">
+          <div class="flex items-center justify-between pb-2">
+            <span class="text-sm font-bold text-blue-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full">Part 3 of 6</span>
+            <a href="#part-4" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"><span>Jump to Next Part (4)</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+          </div>
+<div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 5 &bull; Part 3 of 6 &bull; LCEL &amp; Complete App (Steps 10&ndash;13)
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Connecting Retrievers, Prompts &amp; LLMs with LCEL (<code>|</code>) + Complete 9-Step App
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        See how LangChain Expression Language (<code>|</code>) snaps your Retriever, Context Formatter, Prompt Template, LLM (<code>temperature=0</code>), and Output Parser into one clean question-answering pipeline.
+      </p>
+    </div>
+
+    <!-- LCEL VISUAL SVG + STEPPER -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Steps 10&ndash;13 &bull; LCEL Data Flow</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">How the Pipe Operator (<code>|</code>) Moves Data Step by Step</h2>
+      </div>
+
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 780 110" class="w-full min-w-[580px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="11" font-weight="700">
+            <rect x="8" y="18" width="142" height="72" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/><text x="79" y="48" fill="#0369a1">Question Str</text><text x="79" y="66" fill="#475569" font-weight="400" font-size="10">invoke(question)</text>
+            <rect x="166" y="18" width="148" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="240" y="48" fill="#0369a1">retriever | format</text><text x="240" y="66" fill="#334155" font-weight="400" font-size="10">&amp; PassThrough</text>
+            <rect x="330" y="18" width="136" height="72" rx="10" fill="#bae6fd" stroke="#2563eb"/><text x="398" y="48" fill="#1e3a8a">| prompt</text><text x="398" y="66" fill="#334155" font-weight="400" font-size="10">{context, question}</text>
+            <rect x="482" y="18" width="136" height="72" rx="10" fill="#2563eb"/><text x="550" y="48" fill="#ffffff">| llm (T=0)</text><text x="550" y="66" fill="#dbeafe" font-weight="400" font-size="10">Grounded reply</text>
+            <rect x="634" y="18" width="138" height="72" rx="10" fill="#1d4ed8"/><text x="703" y="48" fill="#ffffff">| StrOutputParser</text><text x="703" y="66" fill="#dbeafe" font-weight="400" font-size="10">Clean plain text</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Complete Single-Flow Code -->
+      <div class="rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+        <div class="bg-blue-700 px-4 py-2 text-sm text-white font-mono">college_rag_complete.py (All 9 Steps Together)</div>
+<pre class="bg-slate-900 text-slate-100 p-4 text-sm font-mono overflow-x-auto leading-relaxed">from dotenv import load_dotenv
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_chroma import Chroma
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnablePassthrough
+
+load_dotenv()
+
+# 1. Load -&gt; 2. Split -&gt; 3. Embed -&gt; 4. Store -&gt; 5. Retrieve
+documents = PyPDFLoader("documents/college_rules.pdf").load()
+chunks = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150).split_documents(documents)
+vector_store = Chroma.from_documents(chunks, OpenAIEmbeddings(model="text-embedding-3-small"), persist_directory="./college_db")
+retriever = vector_store.as_retriever(search_kwargs={"k": 4})
+
+# 6. LLM (temperature=0 for factual consistency) &amp; 7. Grounded Prompt
+llm = ChatOpenAI(model="gpt-4.1-mini", temperature=0)
+prompt = ChatPromptTemplate.from_template("""You are a college assistant. Answer ONLY using context.
+If missing, say: "I could not find this information in the college documents."
+Context: {context}
+Question: {question}""")
+
+def format_docs(docs):
+    return "\n\n".join(doc.page_content for doc in docs)
+
+# 8. LCEL Chain &amp; 9. Chat Loop
+rag_chain = ({"context": retriever | format_docs, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser())
+print(rag_chain.invoke("What is the attendance requirement?"))</pre>
+      </div>
+      <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm text-blue-950">
+        <strong>Production Tip:</strong> In real apps, run indexing (Steps 1&ndash;4) once separately, reuse the saved <code>./college_db</code> during chat queries, and handle empty PDFs or API exceptions safely!
+      </div>
+    </section>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="part-4" class="scroll-mt-24 space-y-8 pt-6 border-t-2 border-sky-100 first:border-0 first:pt-0">
+          <div class="flex items-center justify-between pb-2">
+            <span class="text-sm font-bold text-blue-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full">Part 4 of 6</span>
+            <a href="#part-5" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"><span>Jump to Next Part (5)</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+          </div>
+<div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 5 &bull; Part 4 of 6 &bull; Production Stack &amp; LangGraph
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        How RAG + LangChain Power Full-Stack Apps &amp; What LangGraph Adds
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        See how a React frontend, FastAPI backend, LangChain pipelines, Chroma vector database, and LangGraph stateful workflows unite inside real enterprise and university applications.
+      </p>
+    </div>
+
+    <!-- FULL-STACK UNIVERSITY ASSISTANT STACK -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Part 4.1 &bull; Full-Stack Stack Map</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">12. University AI Assistant Architecture (500 PDFs)</h2>
+      </div>
+
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 800 115" class="w-full min-w-[600px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="11" font-weight="700">
+            <rect x="8" y="18" width="142" height="78" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/><text x="79" y="48" fill="#0369a1">React UI</text><text x="79" y="68" fill="#334155" font-weight="400" font-size="10">Student chat + cites</text>
+            <rect x="168" y="18" width="146" height="78" rx="10" fill="#e0f2fe" stroke="#0284c7"/><text x="241" y="48" fill="#0369a1">FastAPI Backend</text><text x="241" y="68" fill="#334155" font-weight="400" font-size="10">REST API + auth</text>
+            <rect x="332" y="18" width="146" height="78" rx="10" fill="#0284c7"/><text x="405" y="48" fill="#fff">LangChain</text><text x="405" y="68" fill="#e0f2fe" font-weight="400" font-size="10">Orchestrates steps</text>
+            <rect x="496" y="18" width="142" height="78" rx="10" fill="#2563eb"/><text x="567" y="48" fill="#fff">Chroma + Embed</text><text x="567" y="68" fill="#dbeafe" font-weight="400" font-size="10">500 PDF chunks</text>
+            <rect x="656" y="18" width="136" height="78" rx="10" fill="#1d4ed8"/><text x="724" y="48" fill="#fff">LLM Provider</text><text x="724" y="68" fill="#dbeafe" font-weight="400" font-size="10">Generates answer</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-base text-blue-950">
+        <strong>Library Analogy to Remember Everything:</strong> Think of 500 textbooks in a library. <em>Without RAG</em>, you guess from memory. <em>With RAG</em>, you pull the right pages first. <strong>LangChain</strong> is the smart assistant who opens the books, splits pages into sections, stores vectors, fetches matching pages, and hands them to the <strong>LLM</strong> to write the clear reply!
+      </div>
+    </section>
+
+    <!-- LANGGRAPH STATEFUL AGENT WORKFLOWS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Part 4.2 &bull; Beyond Linear Chains</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">LangChain vs. LangGraph (Stateful Graphs, Loops &amp; Routing)</h2>
+      </div>
+
+      <figure class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2">
+        <img src="/agentic-ai/day-5/images/langgraph-agentic.jpg" alt="Stateful Agentic RAG and LangGraph Diagram" class="w-full rounded-lg border border-sky-200 shadow-sm object-cover max-h-[430px]">
+        <figcaption class="text-sm text-blue-900 font-semibold text-center">LangGraph Workflow: Conditional Routing Between Retriever, Reranker &amp; Database Tools</figcaption>
+      </figure>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+          <strong class="text-blue-900 text-base block mb-1">LangChain (Linear Pipes &amp; Connectors)</strong>
+          <p class="text-base text-slate-700">Connects loaders, splitters, retrievers, prompt templates, and LLMs cleanly in linear LCEL sequences.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-600 text-white">
+          <strong class="text-base block mb-1">LangGraph (Graphs, Cycles &amp; Shared State)</strong>
+          <p class="text-base text-sky-50">Routes conditionally between Attendance DB vs. Exam PDFs vs. Placements, retries if retrieval looks weak, pauses for human approval, and coordinates multi-agent state!</p>
+        </div>
+      </div>
+    </section>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="part-5" class="scroll-mt-24 space-y-8 pt-6 border-t-2 border-sky-100 first:border-0 first:pt-0">
+          <div class="flex items-center justify-between pb-2">
+            <span class="text-sm font-bold text-blue-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full">Part 5 of 6</span>
+            <a href="#part-6" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"><span>Jump to Next Part (6)</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+          </div>
+<div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 5 &bull; Part 5 of 6 &bull; Portfolio Projects &amp; Clarity
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        10 Real-World RAG &amp; LangChain Projects You Can Build + 8 Essential Doubts Cleared
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Filter ten industry project ideas by skill level from Beginner to Advanced, and clear up common questions about offline local RAG, Excel/Word ingestion, and connecting FastAPI + React.
+      </p>
+    </div>
+
+    <!-- 10 REAL WORLD PROJECTS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Portfolio Ideas &bull; Filter by Level</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Ten Real-World Projects Built with RAG &amp; LangChain</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterProjects('all')" class="proj-btn px-3 py-1 rounded-lg text-sm font-bold bg-blue-600 text-white">All (10)</button>
+          <button type="button" onclick="filterProjects('Beginner')" class="proj-btn px-3 py-1 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Beginner</button>
+          <button type="button" onclick="filterProjects('Intermediate')" class="proj-btn px-3 py-1 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Intermediate</button>
+          <button type="button" onclick="filterProjects('Advanced')" class="proj-btn px-3 py-1 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200">Advanced</button>
+        </div>
+      </div>
+      <div id="ragProjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm"></div>
+    </section>
+
+    <!-- 8 FREQUENT DOUBTS -->
+    <section class="bg-sky-50/80 rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-4">
+      <div class="border-b border-sky-200 pb-3">
+        <span class="text-sm font-bold text-blue-700 uppercase tracking-wider">Section 30 &bull; Frequently Asked Doubts</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Eight Common Beginner Doubts Answered Clearly</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+        <div class="p-4 rounded-xl bg-white border border-sky-200"><strong>Q1. Is LangChain an AI model?</strong><br>No—LangChain is a framework that connects models from OpenAI, Google, Anthropic, or local Ollama.</div>
+        <div class="p-4 rounded-xl bg-white border border-sky-200"><strong>Q2. Can I build RAG without LangChain?</strong><br>Yes! You can use plain Python, cosine similarity, and an LLM API directly.</div>
+        <div class="p-4 rounded-xl bg-white border border-sky-200"><strong>Q3. Do I always need a vector DB?</strong><br>Tiny demos work with in-memory lists, while Chroma/FAISS/Pinecone scale to thousands of chunks.</div>
+        <div class="p-4 rounded-xl bg-white border border-sky-200"><strong>Q4. Can RAG run 100% offline?</strong><br>Yes! Pair local embedding models + local Chroma + local LLM (like Ollama/Llama).</div>
+        <div class="p-4 rounded-xl bg-white border border-sky-200"><strong>Q5. Does RAG retrain the LLM?</strong><br>No—it injects retrieved facts at query time.</div>
+        <div class="p-4 rounded-xl bg-white border border-sky-200"><strong>Q6. Can RAG read Excel, Word &amp; multi-PDFs?</strong><br>Yes—use document loaders and tag each chunk with file/page metadata.</div>
+        <div class="p-4 rounded-xl bg-white border border-sky-200 md:col-span-2"><strong>Q7&ndash;Q8. Can I connect LangChain RAG to React?</strong><br>Absolutely: run LangChain inside a Python <strong>FastAPI</strong> backend and call its REST endpoint from your <strong>React</strong> chat UI, displaying exact PDF page citations!</div>
+      </div>
+    </section>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="part-6" class="scroll-mt-24 space-y-8 pt-6 border-t-2 border-sky-100 first:border-0 first:pt-0">
+          <div class="flex items-center justify-between pb-2">
+            <span class="text-sm font-bold text-blue-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full">Part 6 of 6</span>
+            <a href="#m5-complete" class="text-sm font-semibold text-sky-700 hover:text-blue-800 flex items-center gap-1"><span>Module 5 Complete</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></a>
+          </div>
+<div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 5 &bull; Part 6 of 6 &bull; Hands-On Lab &amp; 5-Pillar Recap
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Working Pure-Python RAG Chain Lab &amp; The 5 Core Pillars of LangChain + RAG
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        See how a Retriever, Context Formatter, Prompt Template, and Grounded Response work together cleanly inside pure Python—and lock in the five concepts that connect everything across Modules 4 and 5.
+      </p>
+    </div>
+
+    <!-- 5 PILLARS SVG -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Big-Picture Summary &bull; Five Pillars</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Remember These Five Concepts Forever</h2>
+      </div>
+
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 780 110" class="w-full min-w-[580px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-size="11" font-weight="700">
+            <rect x="8" y="18" width="142" height="74" rx="10" fill="#0284c7"/><text x="79" y="48" fill="#fff">1. RAG</text><text x="79" y="68" fill="#e0f2fe" font-weight="400" font-size="10">Retrieval architecture</text>
+            <rect x="164" y="18" width="142" height="74" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="235" y="48" fill="#0369a1">2. Embeddings</text><text x="235" y="68" fill="#334155" font-weight="400" font-size="10">Meaning &rarr; Vectors</text>
+            <rect x="320" y="18" width="142" height="74" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="391" y="48" fill="#1d4ed8">3. Vector DB</text><text x="391" y="68" fill="#334155" font-weight="400" font-size="10">Chroma / Pinecone</text>
+            <rect x="476" y="18" width="142" height="74" rx="10" fill="#2563eb"/><text x="547" y="48" fill="#fff">4. LangChain</text><text x="547" y="68" fill="#dbeafe" font-weight="400" font-size="10">Connects blocks</text>
+            <rect x="632" y="18" width="140" height="74" rx="10" fill="#1d4ed8"/><text x="702" y="48" fill="#fff">5. LLM</text><text x="702" y="68" fill="#dbeafe" font-weight="400" font-size="10">Final answer</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- COMPLETE OFFLINE PYTHON RAG CHAIN LAB -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Hands-On Code &bull; Pure Python Lab</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Simple Python Program: Offline RAG + Chain Simulator</h2>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+        <div class="bg-blue-700 px-4 py-2 text-sm text-white font-mono">offline_rag_chain.py</div>
+<pre class="bg-slate-900 text-slate-100 p-4 text-sm font-mono overflow-x-auto leading-relaxed">knowledge_chunks = [
+    {"source": "rules.pdf p.5", "text": "Minimum attendance required for semester exams is 75 percent."},
+    {"source": "hostel.pdf p.2", "text": "Hostel evening curfew is 9 PM for first-year students."},
+]
+
+def retrieve(query, k=1):
+    q_words = set(query.lower().split())
+    scored = sorted(
+        knowledge_chunks,
+        key=lambda c: len(q_words &amp; set(c["text"].lower().split())),
+        reverse=True
+    )
+    return scored[:k]
+
+def run_rag_chain(question):
+    docs = retrieve(question, k=1)
+    context = "\n".join(f"[{d['source']}] {d['text']}" for d in docs)
+    prompt = f"Use ONLY Context:\n{context}\nQuestion: {question}"
+    return prompt, f"Cited Answer: {docs[0]['text']} (Source: {docs[0]['source']})"
+
+built_prompt, answer = run_rag_chain("What is the minimum attendance for exams?")
+print(built_prompt)
+print("->", answer)</pre>
+      </div>
+
+      <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm space-y-1.5">
+        <div class="font-bold text-blue-900">Verified Output:</div>
+<pre class="font-mono text-slate-800 bg-white p-3 rounded border border-sky-100 text-xs overflow-x-auto">Use ONLY Context:
+[rules.pdf p.5] Minimum attendance required for semester exams is 75 percent.
+Question: What is the minimum attendance for exams?
+-> Cited Answer: Minimum attendance required for semester exams is 75 percent. (Source: rules.pdf p.5)</pre>
+      </div>
+    </section>
+        </section>
+      <div id="m5-complete" class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-8 text-center shadow-md space-y-4">
+        <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-full uppercase tracking-wider">Module 5 Complete</span>
+        <h3 class="text-2xl font-extrabold">You completed all 6 parts of Module 5: LangChain Framework!</h3>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <a href="/agentic-ai/day-6/part1.html" class="px-6 py-2.5 rounded-lg bg-white text-blue-700 font-bold text-sm shadow">Proceed to Module 6: Memory &amp; Context</a>
+          <a href="/agentic-ai/index.html" class="px-5 py-2.5 rounded-lg bg-white/15 border border-white/30 text-white font-bold text-sm">AI Generalist Home</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="bg-white border-t border-sky-200 py-6 text-sm text-slate-500 text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
+    <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-7 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+    <span>Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 5 Master Reference</span>
+  </footer>
+  <script>
+    const lcBlocks = {
+      loaders: { title: "1. Document Loaders", desc: "Read PDFs, Word docs, TXT, webpages, or DB rows into LangChain Document objects with page metadata.", code: 'from langchain_community.document_loaders import PyPDFLoader\ndocuments = PyPDFLoader("documents/college_rules.pdf").load()' },
+      splitters: { title: "2. Text Splitters", desc: "Break long extracted text cleanly into overlapping chunks without chopping meanings.", code: 'from langchain_text_splitters import RecursiveCharacterTextSplitter\nsplitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)\nchunks = splitter.split_documents(documents)' },
+      embed: { title: "3. Embedding Models", desc: "Turn text chunks into high-dimensional numerical vectors representing meaning.", code: 'from langchain_openai import OpenAIEmbeddings\nembeddings = OpenAIEmbeddings(model="text-embedding-3-small")' },
+      vdb: { title: "4. Vector Stores (Chroma)", desc: "Save chunk embeddings and metadata on disk so your app can search them quickly.", code: 'from langchain_chroma import Chroma\nvector_store = Chroma.from_documents(documents=chunks, embedding=embeddings, persist_directory="./college_db")' },
+      ret: { title: "5. Retrievers", desc: "Search interface returning the Top-K matching chunks for any question.", code: 'retriever = vector_store.as_retriever(search_kwargs={"k": 4})' },
+      prompt: { title: "6. Prompt Templates", desc: "Reusable system + context + question blueprint preventing unsupported guessing.", code: 'from langchain_core.prompts import ChatPromptTemplate\nprompt = ChatPromptTemplate.from_template("Use ONLY context:\n{context}\nQuestion: {question}")' },
+      llm: { title: "7. Language Models & Output Parsers", desc: "Run the LLM at low temperature and parse its reply cleanly as text or JSON.", code: 'from langchain_openai import ChatOpenAI\nfrom langchain_core.output_parsers import StrOutputParser\nllm = ChatOpenAI(model="gpt-4.1-mini", temperature=0)' },
+      agents: { title: "8. Chains (LCEL), Agents & Conversation History", desc: "Connect Retriever | Prompt | LLM | Parser into one pipe, add tool-calling agents, or maintain message history.", code: 'rag_chain = ({"context": retriever | format_docs, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser())' }
+    };
+    function pickLcBlock(k) {
+      document.getElementById('lcTitle').textContent = lcBlocks[k].title;
+      document.getElementById('lcDesc').textContent = lcBlocks[k].desc;
+      document.getElementById('lcCode').textContent = lcBlocks[k].code;
+      document.querySelectorAll('.lc-btn').forEach(b => {
+        const on = b.getAttribute('onclick').includes("'" + k + "'");
+        b.className = on ? 'lc-btn px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white' : 'lc-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200';
+      });
+    }
+    pickLcBlock('loaders');
+  </script><script>
+    const ragProjects = [
+      ["1. College AI Assistant", "Beginner", "Answer regulations, academic calendars & handbook Q&A."],
+      ["2. Research Paper Copilot", "Beginner", "Ask methodology, results & conclusions over PDFs."],
+      ["3. HR Policy Chatbot", "Beginner", "Query leave balances, benefits & company rules."],
+      ["4. Customer Support AI", "Beginner", "Retrieve troubleshooting steps from product manuals."],
+      ["5. Legal Document Assistant", "Intermediate", "Search contracts & highlight key risk clauses."],
+      ["6. Medical Research Bot", "Intermediate", "Cited literature answers with clinical safeguards."],
+      ["7. Financial Report Analyzer", "Intermediate", "Extract metrics cleanly from annual reports."],
+      ["8. Coding Docs Assistant", "Intermediate", "Answer team questions across internal SDK docs."],
+      ["9. Agentic Knowledge Bot", "Advanced", "Retrieve info + invoke live SQL/API tools."],
+      ["10. Enterprise KMS", "Advanced", "Multi-department search with RBAC permissions."]
+    ];
+    function filterProjects(lvl) {
+      document.querySelectorAll('.proj-btn').forEach(b => {
+        const on = b.getAttribute('onclick').includes("'" + lvl + "'");
+        b.className = on ? 'proj-btn px-3 py-1 rounded-lg text-sm font-bold bg-blue-600 text-white' : 'proj-btn px-3 py-1 rounded-lg text-sm font-semibold bg-sky-50 text-blue-800 border border-sky-200';
+      });
+      const list = ragProjects.filter(p => lvl === 'all' || p[1] === lvl);
+      document.getElementById('ragProjectsGrid').innerHTML = list.map(([title, badge, desc]) => `
+        <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 flex flex-col justify-between gap-2">
+          <div>
+            <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-white border border-sky-200 text-blue-700 mb-1">${badge}</span>
+            <h3 class="font-bold text-blue-950">${title}</h3>
+          </div>
+          <p class="text-slate-700 text-sm">${desc}</p>
+        </div>
+      `).join('');
+    }
+    filterProjects('all');
+  </script>
+</body>
+</html>

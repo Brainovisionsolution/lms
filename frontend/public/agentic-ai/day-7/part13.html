@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 7: Part 13 - Production Improvements & Enterprise Governance | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 7: Part 13 &bull; Production Improvements & Enterprise Governance</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-6/part18.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 6 Review
+        </a>
+        
+        <a href="/agentic-ai/day-7/part14.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 14</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 7</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 13</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 13 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 72%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 06 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 07
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Core Knowledge Track</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 07: Retrieval-Augmented Generation (RAG)
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Give AI agents access to external knowledge so they can answer questions using relevant information from documents, databases, manuals, research papers and other knowledge sources.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 13</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Production Improvements &amp; Enterprise Governance
+        </h2>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        The classroom Streamlit prototype demonstrates fundamental vector search. However, deploying an enterprise RAG application for a live university or corporation requires six critical production enhancements:
+      </p>
+
+      <div class="space-y-4 text-sm">
+        <!-- 13.1 DOCUMENT VERSIONING -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">13.1 Document Versioning &amp; Archival State</h4>
+          <p class="text-slate-600">Colleges publish updated regulations each year. The vector store must isolate active policies from archived records to prevent cross-policy contamination:</p>
+          <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                <tr><th class="p-2 font-semibold">Document Name</th><th class="p-2 font-semibold">Version</th><th class="p-2 font-semibold">Status</th><th class="p-2 font-semibold">Retrieval Rule</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="p-2 font-mono">Academic Regulations</td><td class="p-2">2024 (R24)</td><td class="p-2 text-slate-500">Archived</td><td class="p-2 text-slate-500">Excluded from active queries</td></tr>
+                <tr><td class="p-2 font-mono">Academic Regulations</td><td class="p-2">2026 (R26)</td><td class="p-2 font-bold text-emerald-700">Active</td><td class="p-2 text-emerald-800 font-semibold">Primary search target</td></tr>
+                <tr><td class="p-2 font-mono">Placement Policy</td><td class="p-2">2026-v1</td><td class="p-2 font-bold text-emerald-700">Active</td><td class="p-2 text-emerald-800 font-semibold">Primary search target</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 13.2 RBAC -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">13.2 Role-Based Access Control (RBAC) at Vector Level</h4>
+          <p class="text-slate-600">
+            Hiding documents in the UI is insufficient. Permission filters must be applied directly at the vector query stage:
+          </p>
+          <ul class="space-y-1 text-slate-600 list-disc list-inside">
+            <li><strong>Students:</strong> Access only to <code class="font-mono text-slate-800">public_regulations</code> and <code class="font-mono text-slate-800">student_handbooks</code>.</li>
+            <li><strong>Faculty:</strong> Access to department syllabi, question bank guidelines, and grade policies.</li>
+            <li><strong>Deans &amp; HODs:</strong> Access to confidential administrative circulars and internal audits.</li>
+          </ul>
+        </div>
+
+        <!-- 13.3 CONVERSATIONAL RAG -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">13.3 Conversational RAG &amp; Query Rewriting</h4>
+          <p class="text-slate-600">
+            Follow-up questions like <em>"What if I have medical exemption?"</em> fail if sent directly to vector search. A conversation rewriter uses past dialogue history to formulate a standalone search query: <code class="font-mono text-brand-800">"medical exemption policy for attendance requirement"</code>.
+          </p>
+        </div>
+
+        <!-- 13.4 ADVANCED EXTRACTION & SECURITY -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">13.4 Complex Table Extraction &amp; OCR</h4>
+          <p class="text-slate-600">
+            Exam fee tables and grading scales cannot be parsed as plain text without losing row-column associations. Ingestion pipelines should use layout-aware extractors (such as Unstructured or Marker) and OCR engines (Tesseract) for scanned circulars.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-7/part12.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 7 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-7/part14.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 14</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 7: Part 13
+  </footer>
+
+</body>
+</html>

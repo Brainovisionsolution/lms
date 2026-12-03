@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 7 - Memory Storage and Retrieval | Brainovision LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-brand-700 font-extrabold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-500 hidden sm:inline">Module 6: Part 7 &bull; Memory Storage and Retrieval</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-5/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
+          Module 5 Review
+        </a>
+        
+        <a href="/agentic-ai/day-6/part8.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-all shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 8</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a>
+        <span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a>
+        <span>/</span>
+        <span class="text-slate-500">Module 6</span>
+        <span>/</span>
+        <span class="text-brand-800 font-bold">Part 7</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 7 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 38%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+
+    <!-- MODULE 05 HEADER -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-brand-700 text-sky-50 uppercase tracking-widest border border-brand-500/50">
+          Module 06
+        </span>
+        <span class="text-sm text-brand-200 font-medium">Phase 3: Memory, Knowledge &amp; RAG &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Module 06: Memory and Context Engineering
+      </h1>
+      <p class="text-base sm:text-lg text-slate-200 mt-3 leading-relaxed">
+        <strong>Module Objective:</strong> Make AI agents retain, organise, retrieve and use relevant information across conversations and tasks.
+      </p>
+    </div>
+
+    <!-- CHAPTER CONTENT -->
+    
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-sm font-bold text-brand-600 uppercase tracking-wider block mb-1">Chapter 7</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Memory Storage and Retrieval
+        </h2>
+      </div>
+
+      <!-- 7.1 WHAT IS MEMORY STORAGE -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">7.1 Memory Storage Systems</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Memory storage is the mechanism of persisting extracted agent state into specialized data infrastructure so it can be queried dynamically. Different categories of agent information demand distinct storage backends:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-brand-50 text-blue-900 border-b border-slate-200">
+              <tr>
+                <th class="p-3 font-bold">Information Category</th>
+                <th class="p-3 font-bold">Suitable Storage Medium</th>
+                <th class="p-3 font-bold">Primary Query Pattern</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="p-3 font-semibold text-slate-900">User Profile &amp; Preferences</td><td class="p-3 font-mono text-brand-800">MySQL / PostgreSQL</td><td class="p-3">Primary Key / Exact Column Match</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Conversation Message Logs</td><td class="p-3 font-mono text-brand-800">MySQL / Document Store</td><td class="p-3">Foreign Key (`conversation_id`) + Timestamp Ordering</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Historical Task Events</td><td class="p-3 font-mono text-brand-800">MySQL / Time-Series DB</td><td class="p-3">Event Key &amp; Date Range Filtering</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Active Task State (Working Memory)</td><td class="p-3 font-mono text-brand-800">Redis / In-Memory RAM</td><td class="p-3">Low-latency Key-Value Read/Write</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Unstructured Document Corpora</td><td class="p-3 font-mono text-brand-800">Filesystem / S3 Object Storage</td><td class="p-3">File Path / Blob URI Streaming</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Semantic Context &amp; Similarity</td><td class="p-3 font-mono text-brand-800">Vector Database (Chroma / Pinecone)</td><td class="p-3">Cosine Similarity on Dense Embeddings</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-900">Entity Relationships &amp; Triples</td><td class="p-3 font-mono text-brand-800">Graph Database (Neo4j / MySQL)</td><td class="p-3">Graph Traversal (Subject-Predicate-Object)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Image: Medium Beyond Chat History -->
+        <div class="my-6 rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img 
+            src="https://images.openai.com/static-rsc-4/Xv5fsJYqPjLxYSDWubGeIyGayLgtC9qBBU8uuS06SJoADv0pvluvhzSQUvT6auQM6nddb6_Pov4Cy_Zv1lxFo78VKsSEBihQxl_O5DGP6EUQGaOG2ZezDKKirZfjX0VKkavdP_3p-uEgzcaz5mwyDDA8z7mGmLr_l_-ha0hrLMQ?purpose=inline" 
+            alt="Beyond Chat History: Modern Strategies for Long-Term Memory in LLMs" 
+            class="w-full h-auto object-cover"
+          >
+          <div class="p-3 bg-slate-50 border-t border-slate-200 text-sm text-slate-500 flex items-center justify-between">
+            <span>Figure 7.1: Multi-Tier Storage and Retrieval Architecture Beyond Chat History (Medium)</span>
+            <a href="https://medium.com/%40fayzanpopatiya/beyond-chat-history-modern-strategies-for-long-term-memory-in-llms-0cdc9f7634f7?utm_source=chatgpt.com" target="_blank" rel="noopener" class="text-brand-600 hover:underline font-semibold">Source: medium.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7.2 & 7.3 RETRIEVAL STRATEGIES -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">7.2 Memory Retrieval Principles &amp; Strategies</h3>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Memory retrieval means locating pertinent stored items and injecting them into the agent's prompt without polluting the context budget. <strong>Memory retrieval must be relevant to the immediate task, never a blanket dump of all stored records.</strong>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-blue-900 text-sm">1. Exact Retrieval (Deterministic Match)</h4>
+            <p class="text-slate-600">Retrieves specific indexed attributes such as user ID, API credentials, or specific configuration keys.</p>
+            <div class="p-2.5 bg-slate-900 text-slate-100 font-mono text-sm rounded-lg">
+              SELECT * FROM memories WHERE user_id = 101 AND memory_key = 'career_goal';
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-blue-900 text-sm">2. Keyword Retrieval (Fuzzy Pattern Match)</h4>
+            <p class="text-slate-600">Locates records mentioning specific vocabulary, technology names, or domain concepts.</p>
+            <div class="p-2.5 bg-slate-900 text-slate-100 font-mono text-sm rounded-lg">
+              SELECT * FROM memories WHERE user_id = 101 AND memory_text LIKE '%Python%';
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-blue-900 text-sm">3. Temporal History Retrieval</h4>
+            <p class="text-slate-600">Retrieves the most recent message turns for the active conversation ID.</p>
+            <div class="p-2.5 bg-slate-900 text-slate-100 font-mono text-sm rounded-lg">
+              SELECT role, content FROM messages WHERE conversation_id = 10 ORDER BY id DESC LIMIT 10;
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-blue-900 text-sm">4. Semantic Similarity Retrieval</h4>
+            <p class="text-slate-600">Retrieves records by concept meaning rather than literal keyword matching using dense vector embeddings.</p>
+            <div class="p-2.5 bg-brand-900 text-sky-50 font-mono text-sm rounded-lg">
+              Stored: "User develops automated bots"<br>
+              Query: "AI automation project ideas"<br>
+              Cosine similarity &gt; 0.82 (High match)
+            </div>
+          </div>
+        </div>
+
+        <!-- 7.4 WORKFLOW -->
+        <div class="p-4 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-950 space-y-2 mt-4">
+          <h4 class="font-bold text-blue-900 text-sm">7.4 End-to-End Memory Retrieval Workflow</h4>
+          <ol class="list-decimal list-inside space-y-1 text-brand-800">
+            <li><strong>Receive Request:</strong> Intercept user input in the application layer.</li>
+            <li><strong>Intent Parsing:</strong> Identify what historical background or facts are required.</li>
+            <li><strong>Query Memory Stores:</strong> Execute targeted SQL queries or vector similarity searches.</li>
+            <li><strong>Rank &amp; Filter:</strong> Score results by semantic relevance, recency, and importance.</li>
+            <li><strong>Context Injection:</strong> Pack the top records into the system prompt's memory block.</li>
+            <li><strong>Model Inference:</strong> LLM produces an accurate, context-aware answer grounded in persistent data.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
+      
+      <a href="/agentic-ai/day-6/part6.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Previous Chapter</span>
+      </a>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/day-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">
+          Module 6 Master View
+        </a>
+        
+        <a href="/agentic-ai/day-6/part8.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm">
+          <span>Next: Part 8</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 6: Part 7
+  </footer>
+
+</body>
+</html>

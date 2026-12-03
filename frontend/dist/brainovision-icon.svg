@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0A1128"/>
+  <!-- Brain Nodes / Tech Connections -->
+  <path d="M32 10C22.06 10 14 18.06 14 28C14 34.1 17.06 39.48 21.75 42.66V47C21.75 48.66 23.09 50 24.75 50H39.25C40.91 50 42.25 48.66 42.25 47V42.66C46.94 39.48 50 34.1 50 28C50 18.06 41.94 10 32 10Z" fill="#001F54" stroke="#FFB703" stroke-width="2"/>
+  <circle cx="32" cy="24" r="5" fill="#FFB703"/>
+  <circle cx="23" cy="30" r="3.5" fill="#1282A2"/>
+  <circle cx="41" cy="30" r="3.5" fill="#FB8500"/>
+  <circle cx="32" cy="37" r="3.5" fill="#FFB703"/>
+  <line x1="32" y1="24" x2="23" y2="30" stroke="#FFB703" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="24" x2="41" y2="30" stroke="#FFB703" stroke-width="2" stroke-linecap="round"/>
+  <line x1="23" y1="30" x2="32" y2="37" stroke="#1282A2" stroke-width="2" stroke-linecap="round"/>
+  <line x1="41" y1="30" x2="32" y2="37" stroke="#FB8500" stroke-width="2" stroke-linecap="round"/>
+  <path d="M26 54H38" stroke="#FFB703" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

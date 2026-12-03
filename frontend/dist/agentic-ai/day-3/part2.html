@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 3: Part 2 - Zero/One/Few-Shot, Role, Context, Constraint &amp; Format Prompting | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, p, li, td, th, a, span, button, input, select { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2.5 text-blue-700 font-bold text-sm hover:underline">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>AI Generalist Home</span>
+        </a>
+        <span class="text-sky-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 hidden sm:inline">Module 3: Part 2 &bull; Shots, Persona, Context, Constraints &amp; Formats</span>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/agentic-ai/day-3/part1.html" class="px-3 py-1.5 rounded-lg border border-sky-200 text-slate-700 hover:bg-sky-50 font-semibold">Prev: Part 1</a>
+        <a href="/agentic-ai/day-3/part3.html" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold shadow-sm flex items-center gap-1.5">
+          <span>Next: Part 3</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-sky-50 border-b border-sky-100 py-3 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-blue-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-blue-700">AI Generalist</a><span>/</span>
+        <span>Module 3: Prompt Engineering</span><span>/</span>
+        <span class="text-blue-800 font-bold">Part 2</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-600">
+        <span class="font-semibold text-blue-700">Part 2 of 9</span>
+        <span class="w-24 h-2 bg-sky-100 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-gradient-to-r from-sky-500 to-blue-600" style="width: 22%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-8">
+
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-3">
+      <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-white/20 border border-white/30 text-white uppercase tracking-widest">
+        Module 3 &bull; Part 2 of 9 &bull; Core &amp; Structured Prompting Techniques
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Zero-Shot, One-Shot, Few-Shot &amp; Role, Context, Constraint, Format &amp; Instruction Prompting
+      </h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">
+        Master how example count ("shots") and five structural pillars—Role, Context, Constraints, Output Format, and Positive vs. Negative Instructions—turn unpredictable prose into dependable software outputs.
+      </p>
+    </div>
+
+    <!-- ZERO / ONE / FEW SHOT -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-5">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 4 &bull; Types of Prompt Engineering</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">6. Zero-Shot, 7. One-Shot &amp; 8. Few-Shot Prompting</h2>
+      </div>
+
+      <p class="text-base text-slate-700">
+        In prompt engineering, a <strong>shot</strong> means an example supplied inside the prompt to demonstrate the exact pattern you want:
+      </p>
+
+      <!-- SHOTS FLOW DIAGRAM -->
+      <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 overflow-x-auto">
+        <svg viewBox="0 0 780 135" class="w-full min-w-[580px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle">
+            <rect x="12" y="18" width="235" height="98" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+            <text x="129" y="45" fill="#0369a1" font-size="13" font-weight="700">Zero-Shot (0 Examples)</text>
+            <text x="129" y="68" fill="#475569" font-size="11">Direct Command Only</text>
+            <text x="129" y="88" fill="#0284c7" font-size="10.5">Relies 100% on Pretraining</text>
+
+            <rect x="272" y="18" width="235" height="98" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="389" y="45" fill="#0369a1" font-size="13" font-weight="700">One-Shot (1 Example)</text>
+            <text x="389" y="68" fill="#334155" font-size="11">1 Sample Input &rarr; Output</text>
+            <text x="389" y="88" fill="#1d4ed8" font-size="10.5">Locks Label &amp; Format Style</text>
+
+            <rect x="532" y="18" width="235" height="98" rx="12" fill="#2563eb"/>
+            <text x="649" y="45" fill="#ffffff" font-size="13" font-weight="700">Few-Shot (2&ndash;5 Examples)</text>
+            <text x="649" y="68" fill="#dbeafe" font-size="11">Multiple Guided Patterns</text>
+            <text x="649" y="88" fill="#ffffff" font-size="10.5">Highest Accuracy on Edge Cases</text>
+          </g>
+        </svg>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">Zero-Shot (0 Examples)</div>
+          <div class="bg-white p-2.5 rounded border border-sky-100 font-mono text-xs">"Classify as positive, negative, or neutral: 'The product quality is excellent.'"</div>
+          <p class="text-base text-slate-700">Best for summarization, translation, and straightforward questions.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">One-Shot (1 Example)</div>
+          <div class="bg-white p-2.5 rounded border border-sky-100 font-mono text-xs">"Input: The service was excellent. -> Positive\nInput: Delivery was late. ->"</div>
+          <p class="text-base text-slate-700">Establishes your label capitalization and separator format.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-600 text-white space-y-2">
+          <div class="font-bold text-base">Few-Shot (2+ Examples)</div>
+          <div class="bg-slate-900 text-sky-100 p-2.5 rounded font-mono text-xs">"Amazing product -> Positive\nPoor service -> Negative\nArrived yesterday -> Neutral\nExceeded expectations ->"</div>
+          <p class="text-base text-sky-50">Guides ambiguous boundaries (Positive vs Neutral) cleanly without retraining weights.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Shot Switcher -->
+      <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="showShot('zero')" id="btnZero" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white">Zero-Shot Preview</button>
+          <button type="button" onclick="showShot('one')" id="btnOne" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">One-Shot Preview</button>
+          <button type="button" onclick="showShot('few')" id="btnFew" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200">Few-Shot Preview</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <pre id="shotPrompt" class="bg-slate-900 text-sky-100 p-3 rounded-lg font-mono text-xs overflow-x-auto"></pre>
+          <pre id="shotResult" class="bg-white text-blue-950 p-3 rounded-lg border border-sky-200 font-mono text-xs overflow-x-auto"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ROLE, 10. CONTEXT, 11. CONSTRAINTS, 12. FORMAT, 13. INSTRUCTIONS -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm space-y-6">
+      <div class="border-b border-sky-100 pb-3">
+        <span class="text-sm font-bold text-sky-600 uppercase tracking-wider">Section 5 &bull; Five Essential Shaping Techniques</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">9. Role, 10. Context, 11. Constraints, 12. Output Formats &amp; 13. Precision Commands</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">9. Role-Based (Persona) Prompting</div>
+          <p class="text-base text-slate-700">Ask a school teacher, a cloud architect, or a startup mentor to explain cloud computing—each answers differently! Example: <em>"Act as a Senior Cloud Solutions Architect with 10 years of experience explaining AWS to final-year students."</em> (Note: guides tone &amp; vocabulary, though you must still verify facts.)</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">10. Context-Based Prompting</div>
+          <p class="text-base text-slate-700"><strong>Weak:</strong> <code>"Create a marketing strategy."</code><br><strong>Strong:</strong> Include business background, target age (18&ndash;24 college students), product (Agentic AI workshop), channels (LinkedIn, Instagram, WhatsApp, email), and duration (30 days).</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">11. Constraint-Based Prompting</div>
+          <p class="text-base text-slate-700">Define explicit boundaries: <em>"Under 300 words, Python + FastAPI + MongoDB only, do not use paid APIs, max 5 bullets."</em> Always verify critical constraints in code or post-checks.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div class="font-bold text-blue-900 text-base">13. Positive vs. Negative Instructions</div>
+          <p class="text-base text-slate-700">Give exact build commands instead of <code>"Make a website"</code>. Pair clear positive goals with safety negatives (<em>"Do not invent references, do not use placeholder secrets, do not alter existing API routes"</em>).</p>
+        </div>
+      </div>
+
+      <!-- 12. Format Table & Structured JSON -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-blue-900">12. Format-Based Prompting &amp; Structured Output</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border border-sky-200 bg-white">
+            <thead class="bg-sky-100 text-blue-900">
+              <tr><th class="p-2.5 text-left">Format</th><th class="p-2.5 text-left">Best Use Case</th><th class="p-2.5 text-left">Example Output</th></tr>
+            </thead>
+            <tbody class="divide-y divide-sky-100">
+              <tr><td class="p-2.5 font-bold">Markdown / Tables</td><td class="p-2.5">Comparisons &amp; docs</td><td class="p-2.5">Language vs Use Case vs Difficulty table</td></tr>
+              <tr><td class="p-2.5 font-bold">JSON</td><td class="p-2.5">APIs, DBs &amp; Python code</td><td class="p-2.5 font-mono text-xs">{"student_name":"Rahul","skills":["Python","React"]}</td></tr>
+              <tr><td class="p-2.5 font-bold">CSV / XML / HTML</td><td class="p-2.5">Spreadsheets, tags, web UI</td><td class="p-2.5">Tabular exports &amp; formatted email/web templates</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-slate-600">
+          In production apps, pair JSON prompt instructions with schema validation (like Pydantic or API JSON mode) rather than trusting plain text instructions alone.
+        </p>
+      </div>
+
+      <!-- Python Demo -->
+      <div class="rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+        <div class="bg-blue-700 px-4 py-2 text-sm text-white font-mono">few_shot_messages.py</div>
+<pre class="bg-slate-900 text-slate-100 p-4 text-sm font-mono overflow-x-auto leading-relaxed">import json
+
+messages = [
+    {"role": "system", "content": "Classify support tickets into BILLING, BUG, or FEATURE. Reply with only the label."},
+    {"role": "user", "content": "I was charged twice on my card."},
+    {"role": "assistant", "content": "BILLING"},
+    {"role": "user", "content": "The export button throws a 500 error."},
+    {"role": "assistant", "content": "BUG"},
+    {"role": "user", "content": "Please add dark mode to reports."}
+]
+
+print("Total turns sent in payload:", len(messages))
+print(json.dumps(messages, indent=2))</pre>
+      </div>
+    </section>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-sky-200">
+      <a href="/agentic-ai/day-3/part1.html" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-slate-700 font-semibold text-sm flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Previous: Part 1 (Foundations &amp; 7 Elements)</span>
+      </a>
+      <a href="/agentic-ai/day-3/all.html" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 font-bold text-sm text-center">View All 9 Module 3 Parts</a>
+      <a href="/agentic-ai/day-3/part3.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+        <span>Next: Part 3 (CoT, ReAct, RAG, System &amp; Multimodal)</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-sky-200 py-6 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 3: Part 2
+  </footer>
+
+  <script>
+    const shotData = {
+      zero: { prompt: 'Extract city and date:\n"Ravi flies to Hyderabad on 14 Aug."', result: 'The person is flying to Hyderabad on August 14.\n(Free-form sentence — inconsistent format!)' },
+      one: { prompt: 'Example:\n"Book cab to Pune on 5 May." -> City: Pune | Date: 5 May\n\nExtract:\n"Ravi flies to Hyderabad on 14 Aug."', result: 'City: Hyderabad | Date: 14 Aug' },
+      few: { prompt: 'Examples:\n"Pune on 5 May" -> {"city":"Pune","date":"5 May"}\n"Delhi on 1 Jan" -> {"city":"Delhi","date":"1 Jan"}\n\nExtract:\n"Ravi flies to Hyderabad on 14 Aug."', result: '{"city": "Hyderabad", "date": "14 Aug"}' }
+    };
+    function showShot(m) {
+      ['zero','one','few'].forEach(k => {
+        const b = document.getElementById('btn' + k.charAt(0).toUpperCase() + k.slice(1));
+        b.className = k === m ? 'px-4 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white' : 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-blue-800 border border-sky-200';
+      });
+      document.getElementById('shotPrompt').textContent = shotData[m].prompt;
+      document.getElementById('shotResult').textContent = shotData[m].result;
+    }
+    showShot('zero');
+  </script>
+</body>
+</html>
