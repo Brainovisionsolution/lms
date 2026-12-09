@@ -406,11 +406,10 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
                   <button
                     key={item.id}
                     onClick={() => setTab(item.id)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 whitespace-nowrap transition-all text-left ${
-                      active
+                    className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 whitespace-nowrap transition-all text-left ${active
                         ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md'
                         : 'text-slate-700 hover:bg-sky-50 hover:text-blue-700'
-                    }`}
+                      }`}
                   >
                     <Icon className="w-4 h-4 flex-shrink-0" />
                     <span>{item.label}</span>
@@ -533,9 +532,8 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
                   <button
                     key={st}
                     onClick={() => setReqFilter(st)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize ${
-                      reqFilter === st ? 'bg-blue-600 text-white' : 'bg-sky-50 text-blue-700'
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize ${reqFilter === st ? 'bg-blue-600 text-white' : 'bg-sky-50 text-blue-700'
+                      }`}
                   >
                     {st}
                   </button>
@@ -590,10 +588,9 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-base font-extrabold text-slate-900">{r.fullName}</h3>
                           <span className="px-2 py-0.5 rounded bg-sky-100 text-blue-800 text-xs font-mono font-bold">{r.rollNo}</span>
-                          <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                            r.approvalStatus === 'approved' ? 'bg-blue-600 text-white' :
-                            r.approvalStatus === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-sky-200 text-blue-950'
-                          }`}>
+                          <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${r.approvalStatus === 'approved' ? 'bg-blue-600 text-white' :
+                              r.approvalStatus === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-sky-200 text-blue-950'
+                            }`}>
                             {r.approvalStatus.toUpperCase()}
                           </span>
                         </div>
@@ -731,10 +728,9 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
                         <p className="text-xs text-slate-600">{s.collegeName}</p>
                       </td>
                       <td className="p-4">
-                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                          s.approvalStatus === 'approved' ? 'bg-blue-600 text-white' :
-                          s.approvalStatus === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-sky-200 text-blue-900'
-                        }`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${s.approvalStatus === 'approved' ? 'bg-blue-600 text-white' :
+                            s.approvalStatus === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-sky-200 text-blue-900'
+                          }`}>
                           {s.approvalStatus}
                         </span>
                       </td>

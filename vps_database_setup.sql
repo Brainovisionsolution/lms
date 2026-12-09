@@ -1,0 +1,471 @@
+-- ============================================================================
+-- Brainovision LMS V2.0 — Complete VPS MySQL Database Setup Script
+-- ============================================================================
+-- Usage on Ubuntu / Linux VPS:
+--   mysql -u root -p < vps_database_setup.sql
+--
+-- Optional: Create a dedicated app database user instead of root:
+--   CREATE USER IF NOT EXISTS 'bov_lms'@'localhost' IDENTIFIED BY 'StrongPassword@2026';
+--   GRANT ALL PRIVILEGES ON brainovision_lms.* TO 'bov_lms'@'localhost';
+--   FLUSH PRIVILEGES;
+--
+-- Note: After creating this database, starting the Node.js backend (`npm start`
+-- in backend/) will automatically seed all 10 published courses, 64 modules,
+-- sample internship/batches, and initial community posts if they are empty.
+-- ============================================================================
+
+CREATE DATABASE IF NOT EXISTS `brainovision_lms`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE `brainovision_lms`;
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------------------------------------------------------
+-- 1. CORE LMS TABLES (1–12)
+-- ----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `full_name` VARCHAR(150) NOT NULL,
+  `email` VARCHAR(190) NOT NULL UNIQUE,
+  `roll_no` VARCHAR(80) DEFAULT NULL,
+  `college_name` VARCHAR(255) DEFAULT NULL,
+  `phone` VARCHAR(40) DEFAULT NULL,
+  `degree` VARCHAR(120) DEFAULT NULL,
+  `branch` VARCHAR(120) DEFAULT NULL,
+  `year_of_study` VARCHAR(60) DEFAULT NULL,
+  `city` VARCHAR(100) DEFAULT NULL,
+  `state` VARCHAR(100) DEFAULT NULL,
+  `github_url` VARCHAR(255) DEFAULT NULL,
+  `linkedin_url` VARCHAR(255) DEFAULT NULL,
+  `bio` TEXT DEFAULT NULL,
+  `password_hash` VARCHAR(255) DEFAULT NULL,
+  `role` ENUM('student', 'admin') NOT NULL DEFAULT 'student',
+  `approval_status` ENUM('pending', 'approved', 'rejected', 'suspended') NOT NULL DEFAULT 'pending',
+  `rejection_reason` TEXT DEFAULT NULL,
+  `registration_source` ENUM('self', 'csv_bulk', 'admin_manual') NOT NULL DEFAULT 'self',
+  `requested_programs_json` JSON DEFAULT NULL,
+  `approved_by` VARCHAR(190) DEFAULT NULL,
+  `approved_at` DATETIME DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX `idx_users_status` (`approval_status`),
+  INDEX `idx_users_role` (`role`),
+  INDEX `idx_users_roll` (`roll_no`),
+  INDEX `idx_users_college` (`college_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `admin_otps` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `email` VARCHAR(190) NOT NULL,
+  `otp_hash` VARCHAR(255) NOT NULL,
+  `otp_plain_preview` VARCHAR(16) DEFAULT NULL,
+  `delivery_mode` ENUM('smtp', 'dev_outbox') NOT NULL DEFAULT 'dev_outbox',
+  `delivery_info` VARCHAR(255) DEFAULT NULL,
+  `attempts` INT NOT NULL DEFAULT 0,
+  `is_used` TINYINT(1) NOT NULL DEFAULT 0,
+  `expires_at` DATETIME NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX `idx_admin_otps_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `programs` (
+  `id` VARCHAR(80) PRIMARY KEY,
+  `title` VARCHAR(255) NOT NULL,
+  `short_name` VARCHAR(120) NOT NULL,
+  `tagline` TEXT NOT NULL,
+  `category` VARCHAR(120) NOT NULL,
+  `badge` VARCHAR(60) NOT NULL DEFAULT 'Open',
+  `is_locked` TINYINT(1) NOT NULL DEFAULT 0,
+  `is_archived` TINYINT(1) NOT NULL DEFAULT 0,
+  `is_published` TINYINT(1) NOT NULL DEFAULT 1,
+  `duration` VARCHAR(80) NOT NULL DEFAULT '12 Weeks',
+  `level` VARCHAR(80) NOT NULL DEFAULT 'Beginner to Advanced',
+  `rating` DECIMAL(3,2) NOT NULL DEFAULT 4.90,
+  `reviews_count` INT NOT NULL DEFAULT 0,
+  `students_count` VARCHAR(80) NOT NULL DEFAULT 'Open Cohort',
+  `icon` VARCHAR(60) NOT NULL DEFAULT 'Bot',
+  `image` VARCHAR(500) NOT NULL,
+  `program_url` VARCHAR(255) DEFAULT NULL,
+  `overview` TEXT NOT NULL,
+  `tech_stack_json` JSON NOT NULL,
+  `career_roles_json` JSON NOT NULL,
+  `projects_json` JSON NOT NULL,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `program_modules` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `program_id` VARCHAR(80) NOT NULL,
+  `module_number` VARCHAR(60) NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `objective` TEXT DEFAULT NULL,
+  `practical` TEXT DEFAULT NULL,
+  `lesson_url` VARCHAR(255) DEFAULT NULL,
+  `topics_json` JSON DEFAULT NULL,
+  `status` ENUM('active', 'locked', 'upcoming') NOT NULL DEFAULT 'active',
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`program_id`) REFERENCES `programs`(`id`) ON DELETE CASCADE,
+  INDEX `idx_pm_program` (`program_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `enrollments` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `program_id` VARCHAR(80) NOT NULL,
+  `status` ENUM('requested', 'active', 'revoked', 'completed') NOT NULL DEFAULT 'active',
+  `completed_modules_json` JSON DEFAULT NULL,
+  `progress_pct` INT NOT NULL DEFAULT 0,
+  `granted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uniq_user_program` (`user_id`, `program_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`program_id`) REFERENCES `programs`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `quizzes` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `program_id` VARCHAR(80) NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `duration_minutes` INT NOT NULL DEFAULT 20,
+  `passing_score` INT NOT NULL DEFAULT 60,
+  `max_attempts` INT NOT NULL DEFAULT 3,
+  `is_published` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_by` VARCHAR(190) DEFAULT 'it@brainovision.in',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`program_id`) REFERENCES `programs`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `quiz_questions` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `quiz_id` INT NOT NULL,
+  `question_text` TEXT NOT NULL,
+  `options_json` JSON NOT NULL,
+  `correct_index` INT NOT NULL DEFAULT 0,
+  `explanation` TEXT DEFAULT NULL,
+  `marks` INT NOT NULL DEFAULT 1,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  FOREIGN KEY (`quiz_id`) REFERENCES `quizzes`(`id`) ON DELETE CASCADE,
+  INDEX `idx_qq_quiz` (`quiz_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `quiz_attempts` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `quiz_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `answers_json` JSON NOT NULL,
+  `score_obtained` INT NOT NULL DEFAULT 0,
+  `total_marks` INT NOT NULL DEFAULT 0,
+  `percentage` INT NOT NULL DEFAULT 0,
+  `passed` TINYINT(1) NOT NULL DEFAULT 0,
+  `submitted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`quiz_id`) REFERENCES `quizzes`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `assignments` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `program_id` VARCHAR(80) NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `assignment_type` ENUM('coding', 'project', 'theory') NOT NULL DEFAULT 'coding',
+  `language` VARCHAR(60) DEFAULT 'Python',
+  `difficulty` ENUM('Beginner', 'Intermediate', 'Advanced') NOT NULL DEFAULT 'Intermediate',
+  `description` TEXT NOT NULL,
+  `starter_code` TEXT DEFAULT NULL,
+  `evaluation_criteria` TEXT DEFAULT NULL,
+  `max_marks` INT NOT NULL DEFAULT 100,
+  `due_date` DATE DEFAULT NULL,
+  `is_published` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_by` VARCHAR(190) DEFAULT 'it@brainovision.in',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`program_id`) REFERENCES `programs`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `assignment_submissions` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `assignment_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `submission_code` TEXT DEFAULT NULL,
+  `repo_url` VARCHAR(500) DEFAULT NULL,
+  `notes` TEXT DEFAULT NULL,
+  `status` ENUM('submitted', 'under_review', 'graded', 'resubmit') NOT NULL DEFAULT 'submitted',
+  `marks_awarded` INT DEFAULT NULL,
+  `feedback` TEXT DEFAULT NULL,
+  `submitted_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `graded_at` DATETIME DEFAULT NULL,
+  UNIQUE KEY `uniq_assign_user` (`assignment_id`, `user_id`),
+  FOREIGN KEY (`assignment_id`) REFERENCES `assignments`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `csv_import_batches` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `filename` VARCHAR(255) NOT NULL,
+  `total_rows` INT NOT NULL DEFAULT 0,
+  `inserted_count` INT NOT NULL DEFAULT 0,
+  `updated_count` INT NOT NULL DEFAULT 0,
+  `failed_count` INT NOT NULL DEFAULT 0,
+  `imported_by` VARCHAR(190) NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `app_settings` (
+  `setting_key` VARCHAR(120) PRIMARY KEY,
+  `setting_value` TEXT DEFAULT NULL,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 2. LMS V2.0 INTERNSHIPS, BATCHES, ZOOM, RECORDINGS & LOGS (13–24)
+-- ----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `internships` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `slug` VARCHAR(150) NOT NULL UNIQUE,
+  `domain` VARCHAR(120) NOT NULL,
+  `start_date` DATE DEFAULT NULL,
+  `end_date` DATE DEFAULT NULL,
+  `duration_label` VARCHAR(80) DEFAULT '6 Weeks',
+  `training_mode` ENUM('Online', 'Offline', 'Hybrid') NOT NULL DEFAULT 'Online',
+  `course_id` VARCHAR(80) DEFAULT NULL,
+  `description` TEXT DEFAULT NULL,
+  `status` ENUM('draft', 'active', 'completed', 'archived') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`course_id`) REFERENCES `programs`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `internship_batches` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `internship_id` INT NOT NULL,
+  `batch_code` VARCHAR(80) NOT NULL UNIQUE,
+  `name` VARCHAR(150) NOT NULL,
+  `capacity` INT NOT NULL DEFAULT 120,
+  `timing_label` VARCHAR(120) DEFAULT '09:00 AM - 10:30 AM IST',
+  `college_name` VARCHAR(255) DEFAULT NULL,
+  `department` VARCHAR(120) DEFAULT NULL,
+  `status` ENUM('upcoming', 'active', 'completed', 'archived') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`internship_id`) REFERENCES `internships`(`id`) ON DELETE CASCADE,
+  INDEX `idx_ib_internship` (`internship_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `batch_students` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `batch_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `status` ENUM('active', 'transferred', 'removed') NOT NULL DEFAULT 'active',
+  `joined_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uniq_batch_user` (`batch_id`, `user_id`),
+  FOREIGN KEY (`batch_id`) REFERENCES `internship_batches`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `batch_courses` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `batch_id` INT NOT NULL,
+  `program_id` VARCHAR(80) NOT NULL,
+  `assigned_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uniq_batch_prog` (`batch_id`, `program_id`),
+  FOREIGN KEY (`batch_id`) REFERENCES `internship_batches`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`program_id`) REFERENCES `programs`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `live_classes` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `internship_id` INT NOT NULL,
+  `batch_id` INT NOT NULL,
+  `session_title` VARCHAR(255) NOT NULL,
+  `session_date` DATE NOT NULL,
+  `start_time_ist` VARCHAR(32) NOT NULL DEFAULT '09:00',
+  `duration_minutes` INT NOT NULL DEFAULT 90,
+  `zoom_meeting_id` VARCHAR(120) DEFAULT NULL,
+  `zoom_start_url` TEXT DEFAULT NULL,
+  `zoom_join_url` TEXT DEFAULT NULL,
+  `meeting_mode` ENUM('zoom_api', 'example') NOT NULL DEFAULT 'example',
+  `auto_record` TINYINT(1) NOT NULL DEFAULT 1,
+  `reminder_minutes` INT NOT NULL DEFAULT 30,
+  `status` ENUM('scheduled', 'live', 'completed', 'cancelled') NOT NULL DEFAULT 'scheduled',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`internship_id`) REFERENCES `internships`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`batch_id`) REFERENCES `internship_batches`(`id`) ON DELETE CASCADE,
+  INDEX `idx_lc_batch` (`batch_id`),
+  INDEX `idx_lc_date` (`session_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `class_recordings` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `live_class_id` INT DEFAULT NULL,
+  `internship_id` INT NOT NULL,
+  `batch_id` INT NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `recording_url` TEXT NOT NULL,
+  `storage_provider` ENUM('zoom_cloud', 'manual_url', 's3') NOT NULL DEFAULT 'zoom_cloud',
+  `duration_label` VARCHAR(40) DEFAULT '1 hr 30 min',
+  `recorded_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `is_published` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`live_class_id`) REFERENCES `live_classes`(`id`) ON DELETE SET NULL,
+  FOREIGN KEY (`internship_id`) REFERENCES `internships`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`batch_id`) REFERENCES `internship_batches`(`id`) ON DELETE CASCADE,
+  INDEX `idx_cr_batch` (`batch_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `recording_progress` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `recording_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `watched_seconds` INT NOT NULL DEFAULT 0,
+  `completed` TINYINT(1) NOT NULL DEFAULT 0,
+  `last_watched_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY `uniq_rec_user` (`recording_id`, `user_id`),
+  FOREIGN KEY (`recording_id`) REFERENCES `class_recordings`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `class_attendance` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `live_class_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `joined_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `duration_minutes` INT NOT NULL DEFAULT 0,
+  `status` ENUM('present', 'absent', 'excused') NOT NULL DEFAULT 'present',
+  UNIQUE KEY `uniq_att_lc_user` (`live_class_id`, `user_id`),
+  FOREIGN KEY (`live_class_id`) REFERENCES `live_classes`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `email_logs` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `recipient_email` VARCHAR(190) NOT NULL,
+  `recipient_name` VARCHAR(150) DEFAULT NULL,
+  `subject` VARCHAR(255) NOT NULL,
+  `body_html` MEDIUMTEXT DEFAULT NULL,
+  `category` VARCHAR(60) NOT NULL DEFAULT 'general',
+  `related_id` VARCHAR(80) DEFAULT NULL,
+  `status` ENUM('queued', 'sent', 'failed') NOT NULL DEFAULT 'queued',
+  `attempts` INT NOT NULL DEFAULT 0,
+  `error_message` TEXT DEFAULT NULL,
+  `sent_at` DATETIME DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX `idx_el_status` (`status`),
+  INDEX `idx_el_category` (`category`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `notifications` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  `type` VARCHAR(60) NOT NULL DEFAULT 'system',
+  `action_url` VARCHAR(255) DEFAULT NULL,
+  `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  INDEX `idx_notif_user` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `webhook_events` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `event_id` VARCHAR(160) NOT NULL UNIQUE,
+  `event_type` VARCHAR(120) NOT NULL,
+  `payload_json` JSON DEFAULT NULL,
+  `status` ENUM('received', 'processed', 'ignored', 'failed') NOT NULL DEFAULT 'received',
+  `processed_at` DATETIME DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `audit_logs` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `actor_email` VARCHAR(190) NOT NULL,
+  `action` VARCHAR(120) NOT NULL,
+  `entity_type` VARCHAR(80) NOT NULL,
+  `entity_id` VARCHAR(80) DEFAULT NULL,
+  `details_json` JSON DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX `idx_audit_entity` (`entity_type`, `entity_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 3. STUDENT COMMUNITY TABLES (25–27)
+-- ----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `community_posts` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT DEFAULT NULL,
+  `author_name` VARCHAR(150) NOT NULL,
+  `author_role` ENUM('student', 'admin') NOT NULL DEFAULT 'student',
+  `course_id` VARCHAR(80) DEFAULT 'general',
+  `title` VARCHAR(255) NOT NULL,
+  `content` TEXT NOT NULL,
+  `tag` VARCHAR(60) NOT NULL DEFAULT 'Discussion',
+  `likes_count` INT NOT NULL DEFAULT 0,
+  `is_pinned` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL,
+  INDEX `idx_comm_course` (`course_id`),
+  INDEX `idx_comm_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `community_replies` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `post_id` INT NOT NULL,
+  `user_id` INT DEFAULT NULL,
+  `author_name` VARCHAR(150) NOT NULL,
+  `author_role` ENUM('student', 'admin') NOT NULL DEFAULT 'student',
+  `content` TEXT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`post_id`) REFERENCES `community_posts`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL,
+  INDEX `idx_cr_post` (`post_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `community_likes` (
+  `post_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`post_id`, `user_id`),
+  FOREIGN KEY (`post_id`) REFERENCES `community_posts`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 4. DEFAULT ADMIN ACCOUNT & INITIAL COMMUNITY POSTS
+-- ----------------------------------------------------------------------------
+
+INSERT IGNORE INTO `users` (
+  `full_name`, `email`, `roll_no`, `college_name`, `role`, `approval_status`, `registration_source`, `approved_by`, `approved_at`
+) VALUES (
+  'Brainovision IT Admin',
+  'it@brainovision.in',
+  'BOV-ADMIN-01',
+  'Brainovision Solutions India Pvt. Ltd.',
+  'admin',
+  'approved',
+  'admin_manual',
+  'it@brainovision.in',
+  NOW()
+);
+
+INSERT INTO `community_posts` (`user_id`, `author_name`, `author_role`, `course_id`, `title`, `content`, `tag`, `is_pinned`)
+SELECT NULL, 'Brainovision Mentors', 'admin', 'general', 'Welcome to the Brainovision Student Community!',
+       'Use this space to ask technical doubts, share project repos, discuss live classes, and connect with mentors and batchmates. Always stay respectful and share minimal reproducible code snippets when asking for debugging help.',
+       'Announcement', 1
+WHERE NOT EXISTS (SELECT 1 FROM `community_posts`);
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- Verify created tables:
+SHOW TABLES;
