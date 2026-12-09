@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 02: MongoDB Foundations, Data &amp; CRUD - Complete Textbook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, h4, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/mern-stack/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm"><img src="/brainovision-logo.png" alt="Brainovision" class="h-8 rounded border border-sky-200 px-1" /><span>MERN Stack Home</span></a>
+      <a href="/mern-stack/module-2/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">Part 1 View &rarr;</a>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 2: Database Engineering (MongoDB Textbook Parts 1–3) &bull; Weeks 3–4</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 02: MongoDB Foundations, Data &amp; CRUD (13 Units)</h1>
+      <div class="flex flex-wrap gap-1.5"><a href="#unit-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">1. Introduction to Databases</a><a href="#unit-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">2. MongoDB Architecture Overview</a><a href="#unit-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">3. Installing &amp; Setting Up MongoDB</a><a href="#unit-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">4. Introduction to MongoDB Tools</a><a href="#unit-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">5. MongoDB Data Types</a><a href="#unit-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">6. Understanding Document Structure</a><a href="#unit-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">7. Working with Documents in Compass</a><a href="#unit-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">8. Project – Create Your First MongoDB Database</a><a href="#unit-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">9. Create Operations</a><a href="#unit-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">10. Read Operations</a><a href="#unit-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">11. Update Operations</a><a href="#unit-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">12. Delete Operations</a><a href="#unit-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">13. Project – Student Records Management</a></div>
+    </div>
+    
+      <article id="unit-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 13</span>
+          <a href="/mern-stack/module-2/part1.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">1. Introduction to Databases</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1.1 What is a Database?</h3>
+<p class="text-base text-slate-700 leading-relaxed">A database is an organized system used to store, manage, and retrieve information efficiently.
+It helps applications save data in a structured way so that it can be searched, updated, and used whenever required.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+A school attendance register stores student names and attendance details.
+This register is a physical database.
+In computing, the same information is stored digitally inside a database.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1.2 SQL vs NoSQL</h3>
+<p class="text-base text-slate-700 leading-relaxed">Databases are mainly divided into two categories:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">SQL (Structured Query Language) Databases</h4>
+<p class="text-base text-slate-700 leading-relaxed">Store data in tables made of rows and columns</p>
+<p class="text-base text-slate-700 leading-relaxed">Require a fixed structure (schema)</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Examples: MySQL, PostgreSQL, Oracle</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">NoSQL (Not Only SQL) Databases</h4>
+<p class="text-base text-slate-700 leading-relaxed">Store data in flexible formats such as documents</p>
+<p class="text-base text-slate-700 leading-relaxed">Do not require a fixed structure</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy to scale and modify</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Examples: MongoDB, Firebase, Cassandra</strong></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">SQL Table Example (fixed columns):</p>
+<div class="overflow-x-auto border border-slate-200 rounded-xl my-3"><table class="w-full text-sm text-left border-collapse"><thead><tr class="bg-brand-900 text-white"><th class="p-2.5 border-r border-brand-800 font-semibold">Name</th><th class="p-2.5 border-r border-brand-800 font-semibold">Age</th><th class="p-2.5 border-r border-brand-800 font-semibold">Class</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr><td class="p-2.5 border-r border-slate-200">Riya</td><td class="p-2.5 border-r border-slate-200">12</td><td class="p-2.5 border-r border-slate-200">6</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed">NoSQL Document Example (flexible):</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Riya&quot;,
+&quot;age&quot;: 12,
+&quot;hobbies&quot;: [&quot;Drawing&quot;, &quot;Skating&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The NoSQL document allows additional information without changing any structure.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1.3 Why MongoDB?</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB is a NoSQL document database that is widely used in modern applications because:</p>
+<p class="text-base text-slate-700 leading-relaxed">It stores data in flexible JSON-like documents</p>
+<p class="text-base text-slate-700 leading-relaxed">It does not require a strict schema</p>
+<p class="text-base text-slate-700 leading-relaxed">It handles large amounts of data easily</p>
+<p class="text-base text-slate-700 leading-relaxed">It is fast, scalable, and suitable for real-time applications</p>
+<p class="text-base text-slate-700 leading-relaxed">It is used in social media platforms, e-commerce systems, OTT apps, and gaming applications</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+A user profile in an app may contain:
+Name, Email, Phone Number, Interests, Photos, Friends List
+MongoDB allows all of this to be stored in one document without a fixed structure.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1.4 Document Databases</h3>
+<p class="text-base text-slate-700 leading-relaxed">A document database stores information in documents instead of tables.
+Each document is similar to a JSON object containing key–value pairs.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example document:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Arjun&quot;,
+&quot;age&quot;: 14,
+&quot;games&quot;: [&quot;Cricket&quot;, &quot;Football&quot;],
+&quot;friends&quot;: [&quot;Ravi&quot;, &quot;Manoj&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Document databases allow every document to have a different structure.
+This flexibility makes MongoDB ideal for dynamic applications.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+In a contact list, some people may have a profile picture while others may not.
+A document database allows this variation easily.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1.5 JSON vs BSON</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">JSON (JavaScript Object Notation)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Human-readable text format</p>
+<p class="text-base text-slate-700 leading-relaxed">Used when sending data over the web</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple and easy to understand</p>
+<p class="text-base text-slate-700 leading-relaxed">JSON Example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Sita&quot;,
+&quot;city&quot;: &quot;Hyderabad&quot;
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">BSON (Binary JSON)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Binary representation of JSON</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster to process</p>
+<p class="text-base text-slate-700 leading-relaxed">Supports additional data types such as Date, Binary Data, Timestamp</p>
+<p class="text-base text-slate-700 leading-relaxed">Used internally by MongoDB</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+JSON is like a handwritten note that you can read easily.
+BSON is like a printed version that a computer can process faster.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1.6 Real-World Use Cases of MongoDB</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB is used across multiple industries due to its flexibility and performance.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Applications:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Social Media: Users, posts, comments, messages</p>
+<p class="text-base text-slate-700 leading-relaxed">E-commerce: Products, orders, customers, reviews</p>
+<p class="text-base text-slate-700 leading-relaxed">OTT Platforms: Movies, categories, watch history</p>
+<p class="text-base text-slate-700 leading-relaxed">Gaming: Players, matches, leaderboards</p>
+<p class="text-base text-slate-700 leading-relaxed">Education Systems: Students, attendance, course data</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+When you open an online store, thousands of products load instantly.
+MongoDB handles this product data quickly and efficiently.</strong></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">Define a database in your own words.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the main difference between SQL and NoSQL databases?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is MongoDB considered flexible?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a document in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">State one key difference between JSON and BSON.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">A database is used to:
+a) Store and manage information
+b) Design web pages
+c) Play games</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB stores data in:
+a) Tables
+b) Documents
+c) Spreadsheets</p>
+<p class="text-base text-slate-700 leading-relaxed">JSON is:
+a) A programming language
+b) A text-based data format
+c) A type of hardware</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a document representing a simple student profile in MongoDB format:</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;&quot;,
+&quot;age&quot;: ,
+&quot;skills&quot;: [&quot;&quot;, &quot;&quot;]
+}</pre></div>
+      </article>
+      <article id="unit-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 13</span>
+          <a href="/mern-stack/module-2/part2.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">2. MongoDB Architecture Overview</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB follows a document-based architecture that is designed for flexibility and scalability.
+Understanding the basic building blocks of MongoDB is essential before performing operations or building applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2.1 Databases</h3>
+<p class="text-base text-slate-700 leading-relaxed">A database in MongoDB is a container that holds a group of collections.
+It is the top-level structure in which all data is stored.</p>
+<p class="text-base text-slate-700 leading-relaxed">A single MongoDB server can have multiple databases, each used for different applications or purposes.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+You may have separate databases such as:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">schoolDB</p>
+<p class="text-base text-slate-700 leading-relaxed">ecommerceDB</p>
+<p class="text-base text-slate-700 leading-relaxed">libraryDB</p>
+<p class="text-base text-slate-700 leading-relaxed">Each database contains its own collections and documents.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2.2 Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">A collection is a group of documents.
+It is similar to a &quot;table&quot; in SQL, but without a fixed structure.</p>
+<p class="text-base text-slate-700 leading-relaxed">Collections do not enforce a strict schema, allowing documents inside them to have different fields.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+Collections inside schoolDB may include:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">students</p>
+<p class="text-base text-slate-700 leading-relaxed">teachers</p>
+<p class="text-base text-slate-700 leading-relaxed">classes</p>
+<p class="text-base text-slate-700 leading-relaxed">Each of these collections contains many documents.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2.3 Documents</h3>
+<p class="text-base text-slate-700 leading-relaxed">A document is the basic unit of data in MongoDB.
+It is stored in a JSON-like structure known as BSON internally.</p>
+<p class="text-base text-slate-700 leading-relaxed">A document is made of key–value pairs.</p>
+<p class="text-base text-slate-700 leading-relaxed">Document Example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Rohan&quot;,
+&quot;age&quot;: 15,
+&quot;subjects&quot;: [&quot;Math&quot;, &quot;Science&quot;],
+&quot;active&quot;: true
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Each document can have different fields and structure, which makes MongoDB highly flexible.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2.4 Flexible Schema</h3>
+<p class="text-base text-slate-700 leading-relaxed">In traditional SQL databases, every row must follow the same structure.
+MongoDB, however, allows each document to have a different set of fields. This is called a flexible schema.</p>
+<p class="text-base text-slate-700 leading-relaxed">This flexibility allows applications to evolve without redesigning the entire database.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+Two student documents in the same collection can look different:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;name&quot;: &quot;Arjun&quot;, &quot;age&quot;: 14 }
+{
+&quot;name&quot;: &quot;Divya&quot;,
+&quot;age&quot;: 13,
+&quot;hobbies&quot;: [&quot;Art&quot;, &quot;Music&quot;],
+&quot;grade&quot;: &quot;A&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Both documents are valid and stored in the same students collection.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2.5 How MongoDB Stores Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB stores all documents in a binary format called BSON (Binary JSON).
+This format allows faster reading, writing, and searching compared to plain text JSON.</p>
+<p class="text-base text-slate-700 leading-relaxed">Key points about MongoDB storage:</p>
+<p class="text-base text-slate-700 leading-relaxed">Data is stored inside documents</p>
+<p class="text-base text-slate-700 leading-relaxed">Documents are grouped into collections</p>
+<p class="text-base text-slate-700 leading-relaxed">Collections reside inside a database</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB uses BSON internally for better performance</p>
+<p class="text-base text-slate-700 leading-relaxed">Indexes are used to speed up searches</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Simple Example:
+When you save a student document in MongoDB, it appears as JSON to the user, but MongoDB converts it to BSON internally for efficient storage.</strong></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is a database in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Define a collection and how it differs from a table in SQL.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a document in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain what is meant by a “flexible schema”.</p>
+<p class="text-base text-slate-700 leading-relaxed">Why does MongoDB use BSON internally?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">A collection in MongoDB contains:
+a) Tables
+b) Documents
+c) Servers</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB’s data is stored internally in:
+a) JSON
+b) BSON
+c) XML</p>
+<p class="text-base text-slate-700 leading-relaxed">A flexible schema means:
+a) All documents must have identical fields
+b) Documents can have different structures
+c) Only numbers can be stored</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Create two different documents that can exist in the same students collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Document 1:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Kiran&quot;,
+&quot;age&quot;: 14
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Document 2:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Asha&quot;,
+&quot;age&quot;: 15,
+&quot;sports&quot;: [&quot;Badminton&quot;, &quot;Running&quot;],
+&quot;active&quot;: true</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">} Write your own two example documents following the pattern above.</p>
+      </article>
+      <article id="unit-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 13</span>
+          <a href="/mern-stack/module-2/part3.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">3. Installing &amp; Setting Up MongoDB</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This unit explains the complete installation process for MongoDB on a local system, including the Community Server, MongoDB Compass, and MongoDB Shell (mongosh). It also describes how to start the MongoDB server and verify the installation.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3.1 Installing MongoDB Community Server</h3>
+<p class="text-base text-slate-700 leading-relaxed">The MongoDB Community Server is the official, free, open-source version of MongoDB used for learning and development.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation Steps:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Visit the official MongoDB website.</p>
+<p class="text-base text-slate-700 leading-relaxed">Download the MongoDB Community Server for your operating system.</p>
+<p class="text-base text-slate-700 leading-relaxed">During the download page, MongoDB provides an option to download MongoDB Compass as part of the same package.</p>
+<p class="text-base text-slate-700 leading-relaxed">Select the option to include Compass.</p>
+<p class="text-base text-slate-700 leading-relaxed">Complete the installation using the recommended settings.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">After Installation, You Will Have:</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Database Server</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Tools</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Compass (graphical interface)</p>
+<p class="text-base text-slate-700 leading-relaxed">At this stage, MongoDB Shell (mongosh) is not included. It must be installed separately.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3.2 Installing MongoDB Shell (mongosh)</h3>
+<p class="text-base text-slate-700 leading-relaxed">The MongoDB Shell (mongosh) is the modern command-line interface used to interact with MongoDB databases.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">To Install mongosh:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Visit the official MongoDB website.</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigate to the “MongoDB Shell (mongosh)” section.</p>
+<p class="text-base text-slate-700 leading-relaxed">Download the installer for your operating system.</p>
+<p class="text-base text-slate-700 leading-relaxed">Complete the installation.</p>
+<p class="text-base text-slate-700 leading-relaxed">After installation, you can open a terminal or command prompt and use the mongosh command once the MongoDB server (mongod) is running.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3.3 MongoDB Folder Structure</h3>
+<p class="text-base text-slate-700 leading-relaxed">After installing MongoDB Community Server, several important folders and tools become available.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. bin Folder</h4>
+<p class="text-base text-slate-700 leading-relaxed">Located inside the MongoDB installation directory.
+This folder contains executable files such as:</p>
+<p class="text-base text-slate-700 leading-relaxed">mongod – MongoDB Server</p>
+<p class="text-base text-slate-700 leading-relaxed">mongoimport, mongoexport</p>
+<p class="text-base text-slate-700 leading-relaxed">mongodump, mongorestore</p>
+<p class="text-base text-slate-700 leading-relaxed">These tools help run the database, import/export data, and perform backups.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. data Folder</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB stores its actual database files here.
+Default locations:</p>
+<p class="text-base text-slate-700 leading-relaxed">Windows: C:\data\db</p>
+<p class="text-base text-slate-700 leading-relaxed">macOS/Linux: /data/db</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. log Folder</h4>
+<p class="text-base text-slate-700 leading-relaxed">Contains log files related to MongoDB operations and server activity.</p>
+<p class="text-base text-slate-700 leading-relaxed">These folders ensure stable database storage and performance.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3.4 Starting MongoDB Services (Server and Shell)</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB works in two main steps:</p>
+<p class="text-base text-slate-700 leading-relaxed">Start the MongoDB Server</p>
+<p class="text-base text-slate-700 leading-relaxed">Open the MongoDB Shell</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Start the MongoDB Server</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open the terminal or command prompt and run:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongod</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This command starts the MongoDB server and initializes the database engine.
+Keep this terminal window running as long as you need the database.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Open the MongoDB Shell</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open a new terminal window and run:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongosh</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If the server (mongod) is active, the shell will connect and display the MongoDB prompt.
+This means MongoDB is successfully running on your system.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Summary of Commands:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongod   --&gt; Starts the database server
+mongosh  --&gt; Opens the shell to interact with the database</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Short Answer Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What components are included when installing MongoDB Community Server?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is mongosh installed separately from the Community Server?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the MongoDB bin folder?</p>
+<p class="text-base text-slate-700 leading-relaxed">Where does MongoDB store its actual data files by default?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why must the mongod process be running before using mongosh?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Multiple Choice Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Compass is included with:
+a) MongoDB Shell
+b) MongoDB Community Server
+c) The operating system</p>
+<p class="text-base text-slate-700 leading-relaxed">The MongoDB server is started using the command:
+a) mongoStart
+b) mongod
+c) mongo-server</p>
+<p class="text-base text-slate-700 leading-relaxed">The MongoDB Shell is started using:
+a) mongosh
+b) mongoUI
+c) dbshell</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">C. Practical Task</h4>
+<p class="text-base text-slate-700 leading-relaxed">Write the two commands required to start the MongoDB server and then open the shell.</p>
+<p class="text-base text-slate-700 leading-relaxed">Locate your bin folder and list any two MongoDB tools found inside it.</p>
+      </article>
+      <article id="unit-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 13</span>
+          <a href="/mern-stack/module-2/part4.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">4. Introduction to MongoDB Tools</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB provides two primary tools for interacting with the database:</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Compass – a graphical interface</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Shell (mongosh) – a command-line interface</p>
+<p class="text-base text-slate-700 leading-relaxed">This unit explains how to use these tools, how to connect to the local MongoDB server, and how to create databases and collections.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4.1 MongoDB Compass Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Compass is the official visual interface (GUI) for MongoDB.
+It allows users to work with MongoDB without writing any command-line instructions.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Visual exploration of databases and collections</p>
+<p class="text-base text-slate-700 leading-relaxed">Create, update, and delete documents</p>
+<p class="text-base text-slate-700 leading-relaxed">Run queries using a visual query builder</p>
+<p class="text-base text-slate-700 leading-relaxed">Manage indexes</p>
+<p class="text-base text-slate-700 leading-relaxed">Analyze database performance</p>
+<p class="text-base text-slate-700 leading-relaxed">Compass is especially useful for beginners because it shows data in a human-readable and structured format.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+When Compass is opened and connected, the left panel displays all available databases such as:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">admin</p>
+<p class="text-base text-slate-700 leading-relaxed">local</p>
+<p class="text-base text-slate-700 leading-relaxed">test</p>
+<p class="text-base text-slate-700 leading-relaxed">Any user-created databases</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4.2 MongoDB Shell (mongosh)</h3>
+<p class="text-base text-slate-700 leading-relaxed">The MongoDB Shell (mongosh) is a command-line tool used to interact with MongoDB databases using commands.
+It is lightweight and powerful, suitable for development, learning, and administrative operations.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Usage:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Create databases</p>
+<p class="text-base text-slate-700 leading-relaxed">Create collections</p>
+<p class="text-base text-slate-700 leading-relaxed">Insert, update, delete documents</p>
+<p class="text-base text-slate-700 leading-relaxed">Run advanced queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Work with aggregation pipelines</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+Opening the shell:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongosh</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This displays the MongoDB prompt where commands can be executed directly.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4.3 Connecting to the Local Server</h3>
+<p class="text-base text-slate-700 leading-relaxed">Before using Compass or mongosh, the MongoDB server must be running.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Start the MongoDB Server</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open a terminal and run:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongod</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This starts the database engine.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Connect Using MongoDB Shell</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open a new terminal and run:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongosh</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If the server is running, the connection will succeed and the shell will display the active database prompt.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 3: Connect Using MongoDB Compass</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open Compass and enter the default connection string:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongodb://localhost:27017</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Click Connect.
+Compass will display the list of databases on the server.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4.4 Creating Databases &amp; Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB creates databases and collections automatically when data is inserted.
+However, they can also be created manually through mongosh or Compass.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Creating a Database in mongosh</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">use schoolDB</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If schoolDB does not exist, MongoDB prepares it for creation.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Creating a Collection in mongosh</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.createCollection(&quot;students&quot;)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Creating a Document (which also creates the collection automatically)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({ name: &quot;Rahul&quot;, age: 14 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Creating Databases &amp; Collections in Compass</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open MongoDB Compass</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Create Database</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter:</p>
+<p class="text-base text-slate-700 leading-relaxed">Database Name: schoolDB</p>
+<p class="text-base text-slate-700 leading-relaxed">Collection Name: students</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Create Database</p>
+<p class="text-base text-slate-700 leading-relaxed">The database and collection will appear in the left navigation panel.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is MongoDB Compass and why is it useful?</p>
+<p class="text-base text-slate-700 leading-relaxed">Define the MongoDB Shell (mongosh).</p>
+<p class="text-base text-slate-700 leading-relaxed">What command is used to start the MongoDB server?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the default connection string used in MongoDB Compass?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you create a collection using mongosh?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Compass is a:
+a) Programming language
+b) Graphical user interface
+c) Backup tool</p>
+<p class="text-base text-slate-700 leading-relaxed">The command used to open the MongoDB Shell is:
+a) mongo-shell
+b) mongosh
+c) mongo-start</p>
+<p class="text-base text-slate-700 leading-relaxed">To create a database in mongosh, you use:
+a) create database
+b) new database
+c) use databaseName</p>
+      </article>
+      <article id="unit-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 13</span>
+          <a href="/mern-stack/module-2/part5.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">5. MongoDB Data Types</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB stores information in documents using a variety of data types.
+Understanding these data types is essential for designing databases correctly and ensuring accurate data storage and retrieval.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5.1 String, Number, Boolean, Null</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">String</h4>
+<p class="text-base text-slate-700 leading-relaxed">Represents text data.
+Commonly used for names, addresses, city names, email IDs, etc.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;name&quot;: &quot;Arjun&quot; }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Number</h4>
+<p class="text-base text-slate-700 leading-relaxed">Represents numerical values.
+MongoDB supports integers and floating-point values.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;age&quot;: 15 }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Boolean</h4>
+<p class="text-base text-slate-700 leading-relaxed">Represents either true or false.
+Used for conditions such as active/inactive status.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;active&quot;: true }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Null</h4>
+<p class="text-base text-slate-700 leading-relaxed">Represents an empty or unknown value.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;middleName&quot;: null }</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5.2 Arrays</h3>
+<p class="text-base text-slate-700 leading-relaxed">An array stores multiple values inside a single field.
+Arrays are useful for lists such as hobbies, subjects, skills, or categories.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;subjects&quot;: [&quot;Math&quot;, &quot;Science&quot;, &quot;English&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Arrays can contain:</p>
+<p class="text-base text-slate-700 leading-relaxed">Strings</p>
+<p class="text-base text-slate-700 leading-relaxed">Numbers</p>
+<p class="text-base text-slate-700 leading-relaxed">Objects</p>
+<p class="text-base text-slate-700 leading-relaxed">Even other arrays</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5.3 Embedded Documents</h3>
+<p class="text-base text-slate-700 leading-relaxed">An embedded document is a document inside another document.
+This allows storing related information together.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Riya&quot;,
+&quot;address&quot;: {
+&quot;city&quot;: &quot;Hyderabad&quot;,
+&quot;pincode&quot;: 500001
+}
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Embedded documents improve readability and allow grouping connected data.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5.4 Date</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB stores date and time in a specific Date format.
+Dates are important for recording events such as created time, updated time, or birthdays.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;createdAt&quot;: ISODate(&quot;2025-01-10T10:30:00Z&quot;)
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB can perform date queries such as greater than, less than, or range searches.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5.5 ObjectId</h3>
+<p class="text-base text-slate-700 leading-relaxed">Every MongoDB document is automatically assigned a unique _id, which is typically an ObjectId.</p>
+<p class="text-base text-slate-700 leading-relaxed">ObjectId Features:</p>
+<p class="text-base text-slate-700 leading-relaxed">12-byte unique identifier</p>
+<p class="text-base text-slate-700 leading-relaxed">Ensures no two documents have the same ID</p>
+<p class="text-base text-slate-700 leading-relaxed">Contains timestamp information</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;_id&quot;: ObjectId(&quot;65a0bcd912f4c2a12345ef90&quot;)
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Developers rarely create this manually; MongoDB generates it automatically.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5.6 Special Types (Regex, Binary, Timestamp)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Regular Expression (Regex)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used for pattern matching in queries.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;name&quot;: { &quot;$regex&quot;: &quot;^A&quot; } }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Searches for names starting with &quot;A&quot;.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Binary Data</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used to store non-text files like images, PDFs, encrypted values, or media content.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;file&quot;: &lt;Binary Data&gt; }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Timestamp</h4>
+<p class="text-base text-slate-700 leading-relaxed">Stores a specific point in time, often used internally by MongoDB.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;updatedAt&quot;: Timestamp()
+}</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the ObjectId in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Define an embedded document with one example.</p>
+<p class="text-base text-slate-700 leading-relaxed">When would you use a Boolean data type?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is an array, and where can it be used?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain the difference between Date and Timestamp.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">Which data type is used to store multiple values in a single field?
+a) Boolean
+b) Array
+c) Null</p>
+<p class="text-base text-slate-700 leading-relaxed">Every MongoDB document contains a unique:
+a) Username
+b) Password
+c) _id field</p>
+<p class="text-base text-slate-700 leading-relaxed">Regular expressions are used for:
+a) Pattern matching
+b) Storing images
+c) Creating databases</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a complete MongoDB document that contains:</p>
+<p class="text-base text-slate-700 leading-relaxed">A string field</p>
+<p class="text-base text-slate-700 leading-relaxed">A number field</p>
+<p class="text-base text-slate-700 leading-relaxed">An array</p>
+<p class="text-base text-slate-700 leading-relaxed">An embedded document</p>
+<p class="text-base text-slate-700 leading-relaxed">A boolean value</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example structure:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;title&quot;: &quot;&quot;,
+&quot;rating&quot;: ,
+&quot;genres&quot;: [&quot;&quot;, &quot;&quot;],
+&quot;details&quot;: { &quot;year&quot;: , &quot;language&quot;: &quot;&quot; },
+&quot;available&quot;:
+}</pre></div>
+      </article>
+      <article id="unit-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 13</span>
+          <a href="/mern-stack/module-2/part6.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">6. Understanding Document Structure</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB stores information in documents. Each document is made up of fields, values, nested structures, and arrays. This unit explains how MongoDB documents are organized and how data can be structured efficiently.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.1 Key–Value Pairs</h3>
+<p class="text-base text-slate-700 leading-relaxed">A MongoDB document is built using key–value pairs.
+The key represents the field name, and the value represents the data stored in that field.</p>
+<p class="text-base text-slate-700 leading-relaxed">Format:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&quot;key&quot;: value</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Multiple key–value pairs form a complete document.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Rohan&quot;,
+&quot;age&quot;: 16,
+&quot;city&quot;: &quot;Hyderabad&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">In this example:</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;name&quot; is the key and &quot;Rohan&quot; is the value</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;age&quot; is the key and 16 is the value</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;city&quot; is the key and &quot;Hyderabad&quot; is the value</p>
+<p class="text-base text-slate-700 leading-relaxed">Key–value pairs are the basic building blocks of all MongoDB documents.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.2 Nested Objects</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows storing another document inside a document.
+This is known as a nested object or embedded document.</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested objects help group related information together.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Aisha&quot;,
+&quot;contact&quot;: {
+&quot;email&quot;: &quot;aisha@example.com&quot;,
+&quot;phone&quot;: &quot;9876543210&quot;
+}
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Here:</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;contact&quot; is a key</p>
+<p class="text-base text-slate-700 leading-relaxed">The value is another document containing email and phone</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested objects help store structured data without needing separate tables as in SQL databases.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.3 Nested Arrays</h3>
+<p class="text-base text-slate-700 leading-relaxed">A nested array is an array that contains:</p>
+<p class="text-base text-slate-700 leading-relaxed">values</p>
+<p class="text-base text-slate-700 leading-relaxed">objects</p>
+<p class="text-base text-slate-700 leading-relaxed">or other arrays</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB supports all types of nested arrays, allowing flexible data representation.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Array of values</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;skills&quot;: [&quot;JavaScript&quot;, &quot;Python&quot;, &quot;MongoDB&quot;]
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Array of objects</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;students&quot;: [
+{ &quot;name&quot;: &quot;Arjun&quot;, &quot;marks&quot;: 88 },
+{ &quot;name&quot;: &quot;Riya&quot;, &quot;marks&quot;: 92 }
+]
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Array inside an object inside another array</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows any level of nesting if needed.</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested arrays are especially useful for lists of items, comments, reviews, tags, and more.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.4 Document Size Limits</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB sets a maximum size for each document to maintain performance and reliability.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Document Size Limit:</h4>
+<p class="text-base text-slate-700 leading-relaxed">16 MB per document</p>
+<p class="text-base text-slate-700 leading-relaxed">This limit ensures:</p>
+<p class="text-base text-slate-700 leading-relaxed">Efficient data retrieval</p>
+<p class="text-base text-slate-700 leading-relaxed">Stable performance</p>
+<p class="text-base text-slate-700 leading-relaxed">Proper indexing</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled memory usage</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What This Means:</h4>
+<p class="text-base text-slate-700 leading-relaxed">A single MongoDB document cannot exceed 16 megabytes.
+If data grows beyond this limit, it should be stored as:</p>
+<p class="text-base text-slate-700 leading-relaxed">Multiple documents</p>
+<p class="text-base text-slate-700 leading-relaxed">Referenced documents</p>
+<p class="text-base text-slate-700 leading-relaxed">GridFS (for very large files)</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example Scenario:
+A user profile document should not store thousands of photos inside a single document.
+Instead, store photos separately and reference them as needed.</strong></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is a key–value pair in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Define a nested object and give an example.</p>
+<p class="text-base text-slate-700 leading-relaxed">What types of data can nested arrays contain?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the maximum document size in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why does MongoDB enforce a document size limit?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">Key–value pairs are used to build:
+a) Databases
+b) Documents
+c) Servers</p>
+<p class="text-base text-slate-700 leading-relaxed">A nested object is:
+a) A document inside an array
+b) A document inside another document
+c) A value inside a number</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB’s maximum document size is:
+a) 5 MB
+b) 10 MB
+c) 16 MB</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Create a MongoDB document that includes all of the following:</p>
+<p class="text-base text-slate-700 leading-relaxed">At least two key–value pairs</p>
+<p class="text-base text-slate-700 leading-relaxed">One nested object</p>
+<p class="text-base text-slate-700 leading-relaxed">One nested array</p>
+<p class="text-base text-slate-700 leading-relaxed">Template:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;title&quot;: &quot;&quot;,
+&quot;details&quot;: {
+&quot;author&quot;: &quot;&quot;,
+&quot;year&quot;:
+},
+&quot;tags&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Write your own version based on this structure.</p>
+      </article>
+      <article id="unit-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 13</span>
+          <a href="/mern-stack/module-2/part7.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">7. Working with Documents in Compass</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB Compass provides a graphical interface that allows users to create, view, edit, clone, and export/import documents without writing commands. This unit explains how to perform these actions effectively.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7.1 Insert Document</h3>
+<p class="text-base text-slate-700 leading-relaxed">Compass allows users to insert new documents into a collection using a visual editor.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps to Insert a Document:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open MongoDB Compass.</p>
+<p class="text-base text-slate-700 leading-relaxed">Connect to your local MongoDB instance.</p>
+<p class="text-base text-slate-700 leading-relaxed">Select the database and then the collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Insert Document.”</p>
+<p class="text-base text-slate-700 leading-relaxed">A JSON editor window appears.</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter the document in JSON format.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Insert.”</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example Document:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Kavya&quot;,
+&quot;age&quot;: 15,
+&quot;grade&quot;: &quot;10th&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Compass automatically validates the JSON and adds the document to the selected collection.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7.2 Edit Document</h3>
+<p class="text-base text-slate-700 leading-relaxed">Compass provides an easy way to modify existing documents directly.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps to Edit a Document:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open the collection that contains the document.</p>
+<p class="text-base text-slate-700 leading-relaxed">Locate the document you want to edit.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click on the “Edit” option (pencil icon).</p>
+<p class="text-base text-slate-700 leading-relaxed">Modify the fields in the JSON editor.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Update.”</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example Change:
+Before:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;active&quot;: true }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">After editing:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;active&quot;: false }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Editing is useful for correcting data, adding fields, or updating user information.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7.3 Clone Document</h3>
+<p class="text-base text-slate-700 leading-relaxed">The clone feature creates an exact duplicate of an existing document.
+This is helpful when inserting multiple similar documents without rewriting all fields.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps to Clone a Document:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Select the collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Find the document you want to duplicate.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click the “Clone” option.</p>
+<p class="text-base text-slate-700 leading-relaxed">Modify the JSON if needed.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Insert.”</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+Original:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Arun&quot;,
+&quot;score&quot;: 88
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Cloned (before editing):</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Arun&quot;,
+&quot;score&quot;: 88
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The cloned version can then be modified to create a new entry.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7.4 Export/Import Documents</h3>
+<p class="text-base text-slate-700 leading-relaxed">Compass allows exporting a collection’s documents into a file and importing data back into MongoDB.
+This is useful for backups, migrations, testing, and sharing data.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Exporting Documents:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open the collection in Compass.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Export Collection.”</p>
+<p class="text-base text-slate-700 leading-relaxed">Choose JSON or CSV format.</p>
+<p class="text-base text-slate-700 leading-relaxed">Save the file.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Importing Documents:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open the database and collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Import Data.”</p>
+<p class="text-base text-slate-700 leading-relaxed">Select a JSON or CSV file.</p>
+<p class="text-base text-slate-700 leading-relaxed">Upload and confirm.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example Use Case:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">A student database can be exported from one computer and imported into another for analysis or backup.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the “Insert Document” feature in Compass?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you edit a document inside a collection using Compass?</p>
+<p class="text-base text-slate-700 leading-relaxed">What does the “Clone Document” option do?</p>
+<p class="text-base text-slate-700 leading-relaxed">In which formats can Compass export and import documents?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is exporting documents useful?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">When inserting a document in Compass, the data must be written in:
+a) XML
+b) JSON
+c) HTML</p>
+<p class="text-base text-slate-700 leading-relaxed">The clone feature is used to:
+a) Delete a document
+b) Duplicate a document
+c) Compress a document</p>
+<p class="text-base text-slate-700 leading-relaxed">Importing documents allows you to:
+a) Create new databases from files
+b) Change MongoDB’s version
+c) Install Compass</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Insert a new document into a collection of your choice using MongoDB Compass.</p>
+<p class="text-base text-slate-700 leading-relaxed">Edit one field in the document you just created.</p>
+<p class="text-base text-slate-700 leading-relaxed">Clone your document and modify at least one field.</p>
+<p class="text-base text-slate-700 leading-relaxed">Export the collection as a JSON file.</p>
+      </article>
+      <article id="unit-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 13</span>
+          <a href="/mern-stack/module-2/part8.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">8. Project – Create Your First MongoDB Database</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This unit provides a guided, practical exercise to help learners set up their first MongoDB database, create collections, insert initial documents, and explore data using both MongoDB Compass and the MongoDB Shell (mongosh).
+By completing this project, learners gain hands-on experience with the essential operations of MongoDB.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">8.1 Create Database and Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows users to create databases and collections through both Compass and mongosh.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Creating a Database Using MongoDB Compass</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open MongoDB Compass.</p>
+<p class="text-base text-slate-700 leading-relaxed">Connect to your local server (mongodb://localhost:27017).</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Create Database.”</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter:</p>
+<p class="text-base text-slate-700 leading-relaxed">Database name: schoolDB</p>
+<p class="text-base text-slate-700 leading-relaxed">Collection name: students</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Create.</p>
+<p class="text-base text-slate-700 leading-relaxed">The new database and collection will appear in the left navigation panel.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Creating a Database Using MongoDB Shell (mongosh)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open a new terminal window.</p>
+<p class="text-base text-slate-700 leading-relaxed">Start the shell:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongosh</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Create or switch to a database:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">use schoolDB</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Create a collection:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.createCollection(&quot;students&quot;)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB will now be ready to accept documents in the students collection.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">8.2 Insert Initial Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">Once the database and collection are created, the next step is to insert sample documents.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Inserting Data Using MongoDB Compass</h4>
+<p class="text-base text-slate-700 leading-relaxed">Select the students collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Insert Document.</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter the following JSON:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Rahul&quot;,
+&quot;age&quot;: 14,
+&quot;grade&quot;: &quot;9th&quot;,
+&quot;subjects&quot;: [&quot;Math&quot;, &quot;Science&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Click Insert.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Inserting Data Using MongoDB Shell (mongosh)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use the insertOne() method:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Rahul&quot;,
+&quot;age&quot;: 14,
+&quot;grade&quot;: &quot;9th&quot;,
+&quot;subjects&quot;: [&quot;Math&quot;, &quot;Science&quot;]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">To insert multiple documents at once:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertMany([
+{ &quot;name&quot;: &quot;Sara&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;10th&quot; },
+{ &quot;name&quot;: &quot;Arjun&quot;, &quot;age&quot;: 14, &quot;grade&quot;: &quot;9th&quot; }
+])</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">8.3 Explore Data Using Compass and Shell</h3>
+<p class="text-base text-slate-700 leading-relaxed">After inserting documents, learners should explore and view the stored data.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Exploring Data in MongoDB Compass</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open the students collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">All documents appear in a readable JSON format.</p>
+<p class="text-base text-slate-700 leading-relaxed">Use the search bar to filter documents:</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example filter: { &quot;grade&quot;: &quot;9th&quot; }</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Click on any document to edit, clone, or delete it.</p>
+<p class="text-base text-slate-700 leading-relaxed">Compass visually displays all fields, types, and nested structures.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Exploring Data in MongoDB Shell</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use the find() method to display all documents:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">To view documents in a formatted way:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().pretty()</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Examples of simple queries:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Find students with age 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: 14 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Find students studying the subject &quot;Math&quot;:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;subjects&quot;: &quot;Math&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The shell provides complete control for querying and understanding data behavior.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What command is used to switch to a database in mongosh?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you create a database and collection using Compass?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write the shell command to insert a single document into a collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Which method displays all documents in a formatted layout in mongosh?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is it helpful to explore data using both Compass and Shell?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The command used to create a collection in mongosh is:
+a) newCollection()
+b) create()
+c) db.createCollection()</p>
+<p class="text-base text-slate-700 leading-relaxed">To insert multiple documents using mongosh, you use:
+a) insertAll()
+b) insertMany()
+c) insertGroup()</p>
+<p class="text-base text-slate-700 leading-relaxed">The formatted output method in mongosh is:
+a) .align()
+b) .pretty()
+c) .format()</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Create a database named libraryDB using mongosh.</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a collection named books.</p>
+<p class="text-base text-slate-700 leading-relaxed">Insert at least three documents with the fields:</p>
+<p class="text-base text-slate-700 leading-relaxed">title</p>
+<p class="text-base text-slate-700 leading-relaxed">author</p>
+<p class="text-base text-slate-700 leading-relaxed">year</p>
+<p class="text-base text-slate-700 leading-relaxed">available</p>
+<p class="text-base text-slate-700 leading-relaxed">Open the books collection in Compass and confirm the documents appear correctly.</p>
+      </article>
+      <article id="unit-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 13</span>
+          <a href="/mern-stack/module-2/part9.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">9. Create Operations</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Create operations allow users to add new documents into collections. MongoDB provides flexible methods for inserting single documents, multiple documents, nested objects, and arrays. Understanding these operations is essential for building and managing a MongoDB database.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.1 insertOne()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The insertOne() method is used to add a single document into a collection.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collectionName.insertOne(document)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Riya&quot;,
+&quot;age&quot;: 15,
+&quot;grade&quot;: &quot;10th&quot;
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">When executed, MongoDB adds this document to the students collection and automatically generates an _id field if not provided.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.2 insertMany()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The insertMany() method allows inserting multiple documents at the same time.
+This is useful when loading initial data or importing large datasets.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collectionName.insertMany([document1, document2, ...])</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertMany([
+{ &quot;name&quot;: &quot;Arjun&quot;, &quot;age&quot;: 14, &quot;grade&quot;: &quot;9th&quot; },
+{ &quot;name&quot;: &quot;Sara&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;10th&quot; },
+{ &quot;name&quot;: &quot;Karan&quot;, &quot;age&quot;: 16, &quot;grade&quot;: &quot;11th&quot; }
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB inserts all provided documents and assigns each one a unique _id.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.3 Insert Nested Objects</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows inserting nested documents (documents inside documents).
+This is useful when storing structured or related information.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Divya&quot;,
+&quot;age&quot;: 15,
+&quot;address&quot;: {
+&quot;city&quot;: &quot;Hyderabad&quot;,
+&quot;pincode&quot;: 500072
+}
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Here, the address field contains another document.
+This helps group related data together without creating a separate collection.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.4 Insert Arrays</h3>
+<p class="text-base text-slate-700 leading-relaxed">Arrays are useful for storing lists such as subjects, hobbies, skills, or tags.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Array of values</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Rohan&quot;,
+&quot;age&quot;: 14,
+&quot;subjects&quot;: [&quot;Math&quot;, &quot;Science&quot;, &quot;English&quot;]
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Array of objects</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Sneha&quot;,
+&quot;age&quot;: 15,
+&quot;exams&quot;: [
+{ &quot;subject&quot;: &quot;Math&quot;, &quot;marks&quot;: 88 },
+{ &quot;subject&quot;: &quot;Science&quot;, &quot;marks&quot;: 92 }
+]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Arrays allow storing multiple related values inside a single field.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the main purpose of the insertOne() method?</p>
+<p class="text-base text-slate-700 leading-relaxed">How does MongoDB handle the _id field during insert operations?</p>
+<p class="text-base text-slate-700 leading-relaxed">When should you use insertMany()?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a nested object? Provide an example.</p>
+<p class="text-base text-slate-700 leading-relaxed">Give one example of when an array might be used in a document.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The method used to insert multiple documents is:
+a) insertGroup()
+b) insertMany()
+c) addDocuments()</p>
+<p class="text-base text-slate-700 leading-relaxed">Arrays in MongoDB can store:
+a) Only strings
+b) Only numbers
+c) Any data type, including objects</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested objects help store:
+a) Unrelated information
+b) Related structured information
+c) Empty values</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Insert the following document into a collection named courses:</p>
+<p class="text-base text-slate-700 leading-relaxed">A document with:</p>
+<p class="text-base text-slate-700 leading-relaxed">A string field</p>
+<p class="text-base text-slate-700 leading-relaxed">A nested object</p>
+<p class="text-base text-slate-700 leading-relaxed">An array</p>
+<p class="text-base text-slate-700 leading-relaxed">Template:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;courseName&quot;: &quot;&quot;,
+&quot;trainer&quot;: {
+&quot;name&quot;: &quot;&quot;,
+&quot;experience&quot;:
+},
+&quot;topics&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Write and execute your version of this document using insertOne().</p>
+      </article>
+      <article id="unit-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 13</span>
+          <a href="/mern-stack/module-2/part10.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">10. Read Operations</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Read operations allow users to retrieve data stored in MongoDB collections. MongoDB provides flexible methods to find documents, apply filters, combine conditions with logical operators, and control which fields are returned.
+This unit covers all essential read operations used in real-world applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.1 find() and findOne()</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">find()</h4>
+<p class="text-base text-slate-700 leading-relaxed">The find() method retrieves all documents that match a given query.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collectionName.find(query)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve all documents from the students collection:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve students aged 15:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: 15 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">findOne()</h4>
+<p class="text-base text-slate-700 leading-relaxed">The findOne() method retrieves only the first matching document.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.findOne({ &quot;grade&quot;: &quot;10th&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns a single document even if multiple documents match.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.2 Filtering Documents</h3>
+<p class="text-base text-slate-700 leading-relaxed">Filters allow retrieving only those documents that meet specific conditions.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Students from Hyderabad</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;city&quot;: &quot;Hyderabad&quot; })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Students taking “Math” subject</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;subjects&quot;: &quot;Math&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Filtering is the most common type of read operation and forms the basis of all query operations.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.3 Comparison Operators</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB provides comparison operators for advanced filtering.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Operators:</h4>
+<p class="text-base text-slate-700 leading-relaxed">$eq – Equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$ne – Not equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$gt – Greater than</p>
+<p class="text-base text-slate-700 leading-relaxed">$lt – Less than</p>
+<p class="text-base text-slate-700 leading-relaxed">$gte – Greater than or equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$lte – Less than or equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$in – Matches any value in an array</p>
+<p class="text-base text-slate-700 leading-relaxed">$nin – Not in an array</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Examples:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Students aged greater than 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: { &quot;$gt&quot;: 14 } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Students not in grade 9:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;grade&quot;: { &quot;$ne&quot;: &quot;9th&quot; } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Students aged 14 or 15:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: { &quot;$in&quot;: [14, 15] } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Students not aged 13 or 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: { &quot;$nin&quot;: [13, 14] } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Comparison operators make filtering more precise and powerful.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.4 Logical Operators</h3>
+<p class="text-base text-slate-700 leading-relaxed">Logical operators combine multiple conditions in a single query.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Logical Operators:</h4>
+<p class="text-base text-slate-700 leading-relaxed">$and</p>
+<p class="text-base text-slate-700 leading-relaxed">$or</p>
+<p class="text-base text-slate-700 leading-relaxed">$not</p>
+<p class="text-base text-slate-700 leading-relaxed">$nor</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Examples:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Using $and</p>
+<p class="text-base text-slate-700 leading-relaxed">Students aged 15 and studying in grade 10:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;$and&quot;: [
+{ &quot;age&quot;: 15 },
+{ &quot;grade&quot;: &quot;10th&quot; }
+]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Using $or</p>
+<p class="text-base text-slate-700 leading-relaxed">Students aged 14 or 15:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;$or&quot;: [
+{ &quot;age&quot;: 14 },
+{ &quot;age&quot;: 15 }
+]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Using $not</p>
+<p class="text-base text-slate-700 leading-relaxed">Students whose age is not 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;age&quot;: { &quot;$not&quot;: { &quot;$eq&quot;: 14 } }
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Logical operators allow combining multiple query rules to create complex filtering conditions.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.5 Projections</h3>
+<p class="text-base text-slate-700 leading-relaxed">A projection specifies which fields should be included or excluded in the output.
+This is useful for improving readability and reducing unnecessary data transfer.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.find(query, projection)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Include selected fields</h4>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve only name and grade:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;name&quot;: 1, &quot;grade&quot;: 1 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Exclude specific fields</h4>
+<p class="text-base text-slate-700 leading-relaxed">Exclude the _id field:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;_id&quot;: 0 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Combined projection</h4>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve only name (include) and exclude _id:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;name&quot;: 1, &quot;_id&quot;: 0 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Projections allow producing clean, focused output suitable for reports and UI displays.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the difference between find() and findOne()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all documents where age is greater than 16.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the $in operator?</p>
+<p class="text-base text-slate-700 leading-relaxed">When would you use the $or operator?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain what a projection is.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The operator used to match any value in a list is:
+a) $ne
+b) $in
+c) $not</p>
+<p class="text-base text-slate-700 leading-relaxed">The method that returns only one matching document is:
+a) find()
+b) findOne()
+c) findAll()</p>
+<p class="text-base text-slate-700 leading-relaxed">Projections are used to:
+a) Insert documents
+b) Specify output fields
+c) Delete documents</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all students studying “Science” as a subject.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find students aged between 14 and 16 (inclusive).</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a projection that displays only the name and age fields while hiding _id.</p>
+      </article>
+      <article id="unit-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 13</span>
+          <a href="/mern-stack/module-2/part11.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">11. Update Operations</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Update operations in MongoDB allow modification of existing documents.
+MongoDB provides several methods and operators to update fields, rename fields, remove fields, and update arrays.
+This unit covers all major update operations used in real-world database systems.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">11.1 updateOne() and updateMany()</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">updateOne()</h4>
+<p class="text-base text-slate-700 leading-relaxed">Updates only the first document that matches the filter.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.updateOne(filter, update)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Update the grade of one student:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Riya&quot; },
+{ &quot;$set&quot;: { &quot;grade&quot;: &quot;11th&quot; } }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">updateMany()</h4>
+<p class="text-base text-slate-700 leading-relaxed">Updates all documents that match the filter.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.updateMany(filter, update)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Update the grade for all students aged 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateMany(
+{ &quot;age&quot;: 14 },
+{ &quot;$set&quot;: { &quot;grade&quot;: &quot;9th&quot; } }
+)</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">11.2 $set, $unset, $rename</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">$set</h4>
+<p class="text-base text-slate-700 leading-relaxed">Adds a new field or updates an existing field.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Arjun&quot; },
+{ &quot;$set&quot;: { &quot;city&quot;: &quot;Hyderabad&quot; } }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">$unset</h4>
+<p class="text-base text-slate-700 leading-relaxed">Removes a field from a document.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Arjun&quot; },
+{ &quot;$unset&quot;: { &quot;city&quot;: &quot;&quot; } }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">$rename</h4>
+<p class="text-base text-slate-700 leading-relaxed">Renames a field without removing its value.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Arjun&quot; },
+{ &quot;$rename&quot;: { &quot;grade&quot;: &quot;classLevel&quot; } }
+)</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">11.3 Array Update Operators</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB provides dedicated operators to modify array fields inside documents.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">a. $push</h3>
+<p class="text-base text-slate-700 leading-relaxed">Adds a new element to an array.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Rohan&quot; },
+{ &quot;$push&quot;: { &quot;subjects&quot;: &quot;History&quot; } }
+)</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">b. $pull</h3>
+<p class="text-base text-slate-700 leading-relaxed">Removes a specific element from an array.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Rohan&quot; },
+{ &quot;$pull&quot;: { &quot;subjects&quot;: &quot;Math&quot; } }
+)</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">c. $addToSet</h3>
+<p class="text-base text-slate-700 leading-relaxed">Adds a value to an array only if it does not already exist.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Rohan&quot; },
+{ &quot;$addToSet&quot;: { &quot;subjects&quot;: &quot;Science&quot; } }
+)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This ensures no duplicates are added.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">11.4 replaceOne()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The replaceOne() method replaces the entire document with a new one, except the _id field which remains unchanged.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.replaceOne(filter, newDocument)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Replace an entire document:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.replaceOne(
+{ &quot;name&quot;: &quot;Sara&quot; },
+{
+&quot;name&quot;: &quot;Sara&quot;,
+&quot;age&quot;: 16,
+&quot;grade&quot;: &quot;11th&quot;,
+&quot;active&quot;: true
+}
+)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Use this operation when the structure of the document needs a complete refresh.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the difference between updateOne() and updateMany()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain the purpose of the $unset operator.</p>
+<p class="text-base text-slate-700 leading-relaxed">When would you use $addToSet instead of $push?</p>
+<p class="text-base text-slate-700 leading-relaxed">What does replaceOne() do?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write an example of using $rename.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The operator used to remove a field is:
+a) $set
+b) $unset
+c) $rename</p>
+<p class="text-base text-slate-700 leading-relaxed">The method that updates every matching document is:
+a) updateOne()
+b) updateMany()
+c) replaceOne()</p>
+<p class="text-base text-slate-700 leading-relaxed">$addToSet ensures that:
+a) Values are removed
+b) Values are duplicated
+c) Values are added only if they do not already exist</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Add a new field attendance with the value 95 to one student document.</p>
+<p class="text-base text-slate-700 leading-relaxed">Remove the field active from any student document.</p>
+<p class="text-base text-slate-700 leading-relaxed">Add “English” to a student&#x27;s subjects array using $push.</p>
+<p class="text-base text-slate-700 leading-relaxed">Replace an entire student document using replaceOne() with updated fields.</p>
+      </article>
+      <article id="unit-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 13</span>
+          <a href="/mern-stack/module-2/part12.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">12. Delete Operations</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Delete operations are used to remove documents or entire data structures from a MongoDB database.
+MongoDB provides methods to delete a single document, delete multiple documents, drop collections, and remove entire databases.
+Proper understanding of these operations is essential for managing and maintaining a clean and efficient data system.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">12.1 deleteOne()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The deleteOne() method deletes only the first document that matches the filter criteria.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.deleteOne(filter)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Delete one student named &quot;Rohan&quot;:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.deleteOne({ &quot;name&quot;: &quot;Rohan&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If multiple documents match the filter, only the first matched document will be removed.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">12.2 deleteMany()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The deleteMany() method deletes all documents that match the filter criteria.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.deleteMany(filter)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Delete all students in grade &quot;9th&quot;:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.deleteMany({ &quot;grade&quot;: &quot;9th&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This is useful for bulk cleanup operations or removing test data.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">12.3 Dropping Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">A collection can be removed entirely using the drop() method.
+This action removes the collection and all documents inside it.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.drop()</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Drop the entire students collection:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.drop()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">After this operation, the collection no longer exists in the database.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">12.4 Dropping Databases</h3>
+<p class="text-base text-slate-700 leading-relaxed">The dropDatabase() method removes the entire database along with all its collections and documents.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.dropDatabase()</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Switch to the database you want to drop:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">use schoolDB</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Then drop it:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.dropDatabase()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This operation is permanent and should be used with caution.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What does deleteOne() do?</p>
+<p class="text-base text-slate-700 leading-relaxed">When should you use deleteMany() instead of deleteOne()?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the drop() method?</p>
+<p class="text-base text-slate-700 leading-relaxed">What happens when db.dropDatabase() is executed?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why should dropping a database be done carefully?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The method used to delete all matching documents is:
+a) deleteOne()
+b) deleteMany()
+c) drop()</p>
+<p class="text-base text-slate-700 leading-relaxed">Dropping a collection removes:
+a) Only one document
+b) Only indexes
+c) The entire collection and its documents</p>
+<p class="text-base text-slate-700 leading-relaxed">To remove an entire database, the command is:
+a) deleteDatabase()
+b) dropDatabase()
+c) resetDatabase()</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Delete one document from a collection of your choice using deleteOne().</p>
+<p class="text-base text-slate-700 leading-relaxed">Delete all documents where active is false using deleteMany().</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a sample collection named tempData and then drop it.</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a temporary database named sampleDB and then remove it using dropDatabase().</p>
+      </article>
+      <article id="unit-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 13</span>
+          <a href="/mern-stack/module-2/part13.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">13. Project – Student Records Management</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This project provides practical experience in creating a real-world student management system using MongoDB.
+Learners will create a students collection, insert sample data, query students based on marks and department, update student details, and delete inactive students.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">13.1 Create and Manage the Students Collection</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Creating the Collection</h4>
+<p class="text-base text-slate-700 leading-relaxed">Using mongosh:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">use collegeDB
+db.createCollection(&quot;students&quot;)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Inserting Sample Student Data</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertMany([
+{ &quot;name&quot;: &quot;Rahul&quot;, &quot;age&quot;: 20, &quot;department&quot;: &quot;CSE&quot;, &quot;marks&quot;: 85, &quot;active&quot;: true },
+{ &quot;name&quot;: &quot;Anita&quot;, &quot;age&quot;: 19, &quot;department&quot;: &quot;ECE&quot;, &quot;marks&quot;: 92, &quot;active&quot;: true },
+{ &quot;name&quot;: &quot;Kiran&quot;, &quot;age&quot;: 21, &quot;department&quot;: &quot;MECH&quot;, &quot;marks&quot;: 74, &quot;active&quot;: true },
+{ &quot;name&quot;: &quot;Divya&quot;, &quot;age&quot;: 20, &quot;department&quot;: &quot;CSE&quot;, &quot;marks&quot;: 61, &quot;active&quot;: false },
+{ &quot;name&quot;: &quot;Suresh&quot;, &quot;age&quot;: 22, &quot;department&quot;: &quot;CIVIL&quot;, &quot;marks&quot;: 88, &quot;active&quot;: true }
+])</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">C. Managing the Collection</h4>
+<p class="text-base text-slate-700 leading-relaxed">View all students:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().pretty()</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">13.2 Query Students by Marks and Department</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Students Scoring Above a Certain Mark</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find students with marks greater than 80:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;marks&quot;: { &quot;$gt&quot;: 80 } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Students Belonging to a Specific Department</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find all students in the CSE department:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;department&quot;: &quot;CSE&quot; })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">C. Students Scoring Between a Range</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find students with marks between 70 and 90:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;marks&quot;: { &quot;$gte&quot;: 70, &quot;$lte&quot;: 90 }
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">D. Students Who Are Active in a Department</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find active students from ECE:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;department&quot;: &quot;ECE&quot;,
+&quot;active&quot;: true
+})</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">13.3 Update Student Details</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Update Marks for One Student</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Rahul&quot; },
+{ &quot;$set&quot;: { &quot;marks&quot;: 90 } }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Update Department for Multiple Students</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateMany(
+{ &quot;department&quot;: &quot;MECH&quot; },
+{ &quot;$set&quot;: { &quot;department&quot;: &quot;Mechanical Engineering&quot; } }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">C. Add a New Field (for example, attendance)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateMany(
+{},
+{ &quot;$set&quot;: { &quot;attendance&quot;: 85 } }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">D. Add a New Subject to a Student’s Array</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.updateOne(
+{ &quot;name&quot;: &quot;Anita&quot; },
+{ &quot;$push&quot;: { &quot;extraSubjects&quot;: &quot;AI&quot; } }
+)</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">13.4 Delete Inactive Students</h3>
+<p class="text-base text-slate-700 leading-relaxed">Inactive students are identified by the field &quot;active&quot;: false.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Delete All Inactive Students</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.deleteMany({ &quot;active&quot;: false })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Delete One Specific Inactive Student</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.deleteOne({ &quot;name&quot;: &quot;Divya&quot;, &quot;active&quot;: false })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">C. Verify Remaining Students</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The inactive records will no longer appear in the collection.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 5 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write the command to create the students collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you find all students from the CSE department?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of using $set in update queries?</p>
+<p class="text-base text-slate-700 leading-relaxed">Provide a query to find students with marks greater than 85.</p>
+<p class="text-base text-slate-700 leading-relaxed">What command removes all inactive students?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">To update multiple documents, you must use:
+a) updateOne()
+b) updateMany()
+c) replaceOne()</p>
+<p class="text-base text-slate-700 leading-relaxed">To delete all inactive students, you use:
+a) deleteOne()
+b) drop()
+c) deleteMany()</p>
+<p class="text-base text-slate-700 leading-relaxed">The operator used to add a value into an array is:
+a) $pull
+b) $push
+c) $unset</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Insert three new student records into your students collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all students with marks below 70.</p>
+<p class="text-base text-slate-700 leading-relaxed">Update one student’s department to a new value.</p>
+<p class="text-base text-slate-700 leading-relaxed">Delete one inactive student from the collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Display all remaining students after the deletion.</p>
+      </article>
+  </main>
+  
+</body>
+</html>

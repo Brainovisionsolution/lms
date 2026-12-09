@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 16: Agent Development Frameworks - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-16/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-17/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 17 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 6: Advanced Agents, Frameworks and Interoperability &amp;bull; Weeks 16–18</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 16: Agent Development Frameworks (28 Topics)</h1>
+      <p class="text-sm text-slate-700">Implement scalable and maintainable agent workflows using established frameworks.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. LangChain architecture</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Chat model integrations</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Prompt templates</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Messages and structured outputs</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Runnables and composition</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Document loaders</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Retrievers</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Tools and toolkits</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Agent creation in LangChain</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Middleware and callbacks</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Streaming and asynchronous execution</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Graph-based agent architecture</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Nodes and edges</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. State schemas</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. State reducers</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Conditional routing</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Cyclic workflows</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Checkpointing</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Persistent state</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Interrupts and resumable execution</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Human-in-the-loop in LangGraph</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Subgraphs</a><a href="#topic-23" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">23. Error recovery and durable execution</a><a href="#topic-24" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">24. CrewAI framework</a><a href="#topic-25" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">25. AutoGen framework</a><a href="#topic-26" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">26. OpenAI Agents SDK</a><a href="#topic-27" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">27. Google Agent Development Kit (ADK)</a><a href="#topic-28" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">28. Framework selection and comparison</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 28</span>
+            <a href="/agentic-ai/module-16/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. LangChain architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">LangChain architecture standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;LangChain architecture&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 28</span>
+            <a href="/agentic-ai/module-16/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Chat model integrations</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Chat model integrations standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Chat model integrations&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 28</span>
+            <a href="/agentic-ai/module-16/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Prompt templates</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Prompt templates governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Prompt templates&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 28</span>
+            <a href="/agentic-ai/module-16/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Messages and structured outputs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Messages and structured outputs standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Messages and structured outputs&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 28</span>
+            <a href="/agentic-ai/module-16/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Runnables and composition</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Runnables and composition standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Runnables and composition&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 28</span>
+            <a href="/agentic-ai/module-16/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Document loaders</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Document loaders upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Document loaders&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Document loaders -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 28</span>
+            <a href="/agentic-ai/module-16/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Retrievers</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Retrievers standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Retrievers&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 28</span>
+            <a href="/agentic-ai/module-16/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Tools and toolkits</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Tools and toolkits standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Tools and toolkits&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 28</span>
+            <a href="/agentic-ai/module-16/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Agent creation in LangChain</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Agent creation in LangChain bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Agent creation in LangChain&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Agent creation in LangChain -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 28</span>
+            <a href="/agentic-ai/module-16/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Middleware and callbacks</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Middleware and callbacks standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Middleware and callbacks&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 28</span>
+            <a href="/agentic-ai/module-16/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Streaming and asynchronous execution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Streaming and asynchronous execution governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Streaming and asynchronous execution&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 28</span>
+            <a href="/agentic-ai/module-16/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Graph-based agent architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Graph-based agent architecture bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Graph-based agent architecture&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph-based agent architecture -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 28</span>
+            <a href="/agentic-ai/module-16/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Nodes and edges</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Nodes and edges standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Nodes and edges&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 28</span>
+            <a href="/agentic-ai/module-16/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. State schemas</h2>
+          <p class="text-base text-slate-700 leading-relaxed">State schemas standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;State schemas&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 28</span>
+            <a href="/agentic-ai/module-16/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. State reducers</h2>
+          <p class="text-base text-slate-700 leading-relaxed">State reducers standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;State reducers&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 28</span>
+            <a href="/agentic-ai/module-16/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Conditional routing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Conditional routing standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Conditional routing&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 28</span>
+            <a href="/agentic-ai/module-16/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Cyclic workflows</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Cyclic workflows standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Cyclic workflows&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 28</span>
+            <a href="/agentic-ai/module-16/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Checkpointing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Checkpointing standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Checkpointing&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 28</span>
+            <a href="/agentic-ai/module-16/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Persistent state</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Persistent state standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Persistent state&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 28</span>
+            <a href="/agentic-ai/module-16/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Interrupts and resumable execution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Interrupts and resumable execution standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Interrupts and resumable execution&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 28</span>
+            <a href="/agentic-ai/module-16/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Human-in-the-loop in LangGraph</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Human-in-the-loop in LangGraph bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Human-in-the-loop in LangGraph&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Human-in-the-loop in LangGraph -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 28</span>
+            <a href="/agentic-ai/module-16/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Subgraphs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Subgraphs standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Subgraphs&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-23" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 23 of 28</span>
+            <a href="/agentic-ai/module-16/part23.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">23. Error recovery and durable execution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Error recovery and durable execution bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Error recovery and durable execution&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Error recovery and durable execution -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-24" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 24 of 28</span>
+            <a href="/agentic-ai/module-16/part24.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">24. CrewAI framework</h2>
+          <p class="text-base text-slate-700 leading-relaxed">CrewAI framework standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;CrewAI framework&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-25" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 25 of 28</span>
+            <a href="/agentic-ai/module-16/part25.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">25. AutoGen framework</h2>
+          <p class="text-base text-slate-700 leading-relaxed">AutoGen framework standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;AutoGen framework&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-26" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 26 of 28</span>
+            <a href="/agentic-ai/module-16/part26.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">26. OpenAI Agents SDK</h2>
+          <p class="text-base text-slate-700 leading-relaxed">OpenAI Agents SDK bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;OpenAI Agents SDK&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> OpenAI Agents SDK -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-27" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 27 of 28</span>
+            <a href="/agentic-ai/module-16/part27.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">27. Google Agent Development Kit (ADK)</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Google Agent Development Kit (ADK) bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Google Agent Development Kit (ADK)&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Google Agent Development Kit (ADK) -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-28" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 28 of 28</span>
+            <a href="/agentic-ai/module-16/part28.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">28. Framework selection and comparison</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Framework selection and comparison standardizes agent orchestration with composable runnables, explicit typed state graphs, checkpoint recovery, and human interrupts so complex multi-step workflows stay maintainable.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stateful Orchestration:</strong> Nodes run Python/LLM logic; edges route conditionally; checkpoints persist state across pauses.</li><li><strong>Framework Discipline:</strong> Master one core graph engine cleanly (LangGraph) before mixing secondary abstractions.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly supports resumable approval workflows and multi-step production pipelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">state = {&quot;topic&quot;: &#x27;Framework selection and comparison&#x27;, &quot;messages&quot;: 2, &quot;approved&quot;: True}
+next_node = &quot;execute_tool&quot; if state[&quot;approved&quot;] else &quot;ask_human&quot;
+print(&quot;Graph Route Decision -&gt;&quot;, next_node, &quot;| State keys:&quot;, list(state.keys()))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Graph Route Decision -&gt; execute_tool | State keys: [&#x27;topic&#x27;, &#x27;messages&#x27;, &#x27;approved&#x27;]</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-15/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-17/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 17 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -9,6 +9,10 @@ import authRoutes from './routes/auth.js';
 import programRoutes from './routes/programs.js';
 import adminRoutes from './routes/admin.js';
 import studentRoutes from './routes/student.js';
+import v2AdminRoutes from './routes/v2Admin.js';
+import v2StudentRoutes from './routes/v2Student.js';
+import webhookRoutes from './routes/webhooks.js';
+import communityRoutes from './routes/community.js';
 
 dotenv.config();
 
@@ -24,7 +28,14 @@ app.use(
     credentials: true
   })
 );
-app.use(express.json({ limit: '6mb' }));
+app.use(
+  express.json({
+    limit: '6mb',
+    verify: (req, _res, buf) => {
+      req.rawBody = buf.toString('utf8');
+    }
+  })
+);
 app.use(express.urlencoded({ extended: true, limit: '6mb' }));
 
 app.get('/api/health', (_req, res) => {
@@ -34,7 +45,11 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/programs', programRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin', v2AdminRoutes);
 app.use('/api/student', studentRoutes);
+app.use('/api/student', v2StudentRoutes);
+app.use('/api/webhooks', webhookRoutes);
+app.use('/api/community', communityRoutes);
 
 // Serve built frontend/dist in production if present
 const frontendDist = path.resolve(__dirname, '../../frontend/dist');

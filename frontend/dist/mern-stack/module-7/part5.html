@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 5 - Performance Optimization | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 5 &bull; Performance Optimization</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part4.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 4</a>
+        <a href="/mern-stack/module-7/part6.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 6 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 5</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 5 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 56%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 5 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Performance Optimization</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">React provides several tools to optimize performance, reduce unnecessary re-renders, and improve speed. This unit introduces four major optimization techniques used in real-world applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. React.memo</h3>
+<p class="text-base text-slate-700 leading-relaxed">React.memo is used to prevent a component from re-rendering if its props have not changed.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">When to use:</h4>
+<p class="text-base text-slate-700 leading-relaxed">The component receives props</p>
+<p class="text-base text-slate-700 leading-relaxed">The component re-renders too often</p>
+<p class="text-base text-slate-700 leading-relaxed">The component is expensive to re-render</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Basic example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import React from &quot;react&quot;;
+const Profile = React.memo(function Profile({ name }) {
+return &lt;p&gt;Name: {name}&lt;/p&gt;;
+});
+export default Profile;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React.memo checks if props changed.</p>
+<p class="text-base text-slate-700 leading-relaxed">If same, it skips re-render</p>
+<p class="text-base text-slate-700 leading-relaxed">If changed, re-renders normally</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. useCallback</h3>
+<p class="text-base text-slate-700 leading-relaxed">useCallback memoizes a function so it is not recreated on every render.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Why need this?</h4>
+<p class="text-base text-slate-700 leading-relaxed">When passing functions to child components, React creates new function references each render.
+This can cause unnecessary re-renders.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const memoizedFunction = useCallback(() =&gt; {
+// function logic
+}, [dependencies]);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Simple example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const handleClick = useCallback(() =&gt; {
+console.log(&quot;Clicked&quot;);
+}, []);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This ensures the function reference stays the same until dependencies change.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. useMemo</h3>
+<p class="text-base text-slate-700 leading-relaxed">useMemo memoizes expensive computations.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">When to use:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Heavy calculations</p>
+<p class="text-base text-slate-700 leading-relaxed">Filtering large arrays</p>
+<p class="text-base text-slate-700 leading-relaxed">Expensive loops</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const result = useMemo(() =&gt; {
+return expensiveCalculation(value);
+}, [value]);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React only recalculates when dependencies change.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Lazy Loading &amp; Suspense</h3>
+<p class="text-base text-slate-700 leading-relaxed">Lazy loading helps load components only when needed, reducing initial load time.</p>
+<p class="text-base text-slate-700 leading-relaxed">React uses:</p>
+<p class="text-base text-slate-700 leading-relaxed">React.lazy() to load components lazily</p>
+<p class="text-base text-slate-700 leading-relaxed">Suspense to show fallback while loading</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Suspense, lazy } from &quot;react&quot;;
+const Dashboard = lazy(() =&gt; import(&quot;./Dashboard&quot;));
+function App() {
+return (
+&lt;Suspense fallback={&lt;p&gt;Loading...&lt;/p&gt;}&gt;
+&lt;Dashboard /&gt;
+&lt;/Suspense&gt;
+);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This delays loading of the Dashboard component until it is actually needed.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Combined Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example demonstrates:</p>
+<p class="text-base text-slate-700 leading-relaxed">React.memo</p>
+<p class="text-base text-slate-700 leading-relaxed">useCallback</p>
+<p class="text-base text-slate-700 leading-relaxed">useMemo</p>
+<p class="text-base text-slate-700 leading-relaxed">Lazy Loading + Suspense</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     ├── Button.jsx
+│     └── UserList.jsx
+└── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Button.jsx (uses React.memo)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import React from &quot;react&quot;;
+const Button = React.memo(function Button({ onClick, children }) {
+return &lt;button onClick={onClick}&gt;{children}&lt;/button&gt;;
+});
+export default Button;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserList.jsx (useMemo for filtering)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useMemo } from &quot;react&quot;;
+function UserList({ users, search }) {
+const filteredUsers = useMemo(() =&gt; {
+return users.filter((u) =&gt;
+u.toLowerCase().includes(search.toLowerCase())
+);
+}, [users, search]);
+return (
+&lt;ul&gt;
+{filteredUsers.map((name) =&gt; (
+&lt;li key={name}&gt;{name}&lt;/li&gt;
+))}
+&lt;/ul&gt;
+);
+}
+export default UserList;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App.jsx (useCallback + lazy loading + Suspense)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState, useCallback, lazy, Suspense } from &quot;react&quot;;
+import Button from &quot;./components/Button&quot;;
+const UserList = lazy(() =&gt; import(&quot;./components/UserList&quot;));
+function App() {
+const [count, setCount] = useState(0);
+const [search, setSearch] = useState(&quot;&quot;);
+const users = [&quot;Arjun&quot;, &quot;Meera&quot;, &quot;Karan&quot;, &quot;Sai&quot;];
+const increase = useCallback(() =&gt; {
+setCount((prev) =&gt; prev + 1);
+}, []);
+return (
+&lt;div&gt;
+&lt;h1&gt;Performance Optimization Example&lt;/h1&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;Button onClick={increase}&gt;Increase&lt;/Button&gt;
+&lt;br /&gt;&lt;br /&gt;
+&lt;input
+type=&quot;text&quot;
+placeholder=&quot;Search users&quot;
+value={search}
+onChange={(e) =&gt; setSearch(e.target.value)}
+/&gt;
+&lt;Suspense fallback={&lt;p&gt;Loading users...&lt;/p&gt;}&gt;
+&lt;UserList users={users} search={search} /&gt;
+&lt;/Suspense&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How React.memo prevents unnecessary re-renders</p>
+<p class="text-base text-slate-700 leading-relaxed">How useCallback stops recreating functions each render</p>
+<p class="text-base text-slate-700 leading-relaxed">How useMemo avoids expensive recalculations</p>
+<p class="text-base text-slate-700 leading-relaxed">How lazy loading reduces initial bundle size</p>
+<p class="text-base text-slate-700 leading-relaxed">How to combine all optimizations in a real component</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part4.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 4</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part6.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 6 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 5
+  </footer>
+  
+</body>
+</html>

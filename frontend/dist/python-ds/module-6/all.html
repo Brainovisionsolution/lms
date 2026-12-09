@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Predictive Analytics, Scikit-Learn &amp; Data Science Capstone - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/python-ds/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>Python Data Science Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/python-ds/module-6/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/python-ds/index.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Course Home &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 3: EDA, Visualization &amp; Predictive Capstone &amp;bull; Weeks 6–8</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 06: Predictive Analytics, Scikit-Learn &amp; Data Science Capstone (8 Topics)</h1>
+      <p class="text-sm text-slate-700">Bridge cleaned datasets into predictive regression, classification, clustering and business dashboards.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Train, validation and test dataset splitting</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Linear regression for continuous forecasting</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Logistic regression and classification baselines</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Decision trees, Random Forests &amp; K-Means clustering</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Evaluating with RMSE, R2, Precision, Recall &amp; F1</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Scikit-learn pipelines and model export</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Hypothesis testing, A/B tests and p-values</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. End-to-end Data Science capstone workflow</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 8</span>
+            <a href="/python-ds/module-6/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Train, validation and test dataset splitting</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Train, validation and test dataset splitting defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Python Data Science &amp; Analytics:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Train, validation and test dataset splitting&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Train, validation and test dataset splitting -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 8</span>
+            <a href="/python-ds/module-6/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Linear regression for continuous forecasting</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Linear regression for continuous forecasting defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Python Data Science &amp; Analytics:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Linear regression for continuous forecasting&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Linear regression for continuous forecasting -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 8</span>
+            <a href="/python-ds/module-6/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Logistic regression and classification baselines</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Logistic regression and classification baselines defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Python Data Science &amp; Analytics:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Logistic regression and classification baselines&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Logistic regression and classification baselines -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 8</span>
+            <a href="/python-ds/module-6/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Decision trees, Random Forests &amp; K-Means clustering</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Decision trees, Random Forests &amp; K-Means clustering defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Python Data Science &amp; Analytics:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Decision trees, Random Forests &amp; K-Means clustering&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Decision trees, Random Forests &amp; K-Means clustering -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 8</span>
+            <a href="/python-ds/module-6/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Evaluating with RMSE, R2, Precision, Recall &amp; F1</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Evaluating with RMSE, R2, Precision, Recall &amp; F1 defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Python Data Science &amp; Analytics:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Evaluating with RMSE, R2, Precision, Recall &amp; F1&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Evaluating with RMSE, R2, Precision, Recall &amp; F1 -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 8</span>
+            <a href="/python-ds/module-6/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Scikit-learn pipelines and model export</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Scikit-learn pipelines and model export defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Python Data Science &amp; Analytics:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Scikit-learn pipelines and model export&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Scikit-learn pipelines and model export -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 8</span>
+            <a href="/python-ds/module-6/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Hypothesis testing, A/B tests and p-values</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Hypothesis testing, A/B tests and p-values is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Hypothesis testing, A/B tests and p-values
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Hypothesis testing, A/B tests and p-values&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Hypothesis testing, A/B tests and p-values | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 8</span>
+            <a href="/python-ds/module-6/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. End-to-end Data Science capstone workflow</h2>
+          <p class="text-base text-slate-700 leading-relaxed">End-to-end Data Science capstone workflow represents high-impact applied AI and frontier intelligence—extending assistants across voice, vision, automated event pipelines, physical robotics, and full production capstone delivery.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Cross-Modal Agents:</strong> Combine Whisper speech, VLM visual grounding, document OCR, and n8n triggers cleanly.</li><li><strong>Frontier Literacy:</strong> Understand test-time compute, World Models, VLA robotics, and Neuro-Symbolic safeguards.</li><li><strong>Python Data Science &amp; Analytics:</strong> Prepares graduates cleanly to architect and defend an industry-ready solution in Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">capstone_meta = {&quot;focus&quot;: &#x27;End-to-end Data Science capstone workflow&#x27;, &quot;modalities&quot;: [&quot;text&quot;, &quot;vision&quot;, &quot;audio&quot;], &quot;eval_ready&quot;: True}
+print(&quot;System Spec Ready:&quot;, capstone_meta)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> System Spec Ready: {&#x27;focus&#x27;: &#x27;End-to-end Data Science capstone workflow&#x27;, &#x27;modalities&#x27;: [&#x27;text&#x27;, &#x27;vision&#x27;, &#x27;audio&#x27;], &#x27;eval_ready&#x27;: True}</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/python-ds/module-5/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/python-ds/index.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Course Home &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

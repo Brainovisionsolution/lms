@@ -261,45 +261,38 @@ router.post('/admin/send-otp', async (req, res) => {
     const db = getPool();
     const otpCode = String(crypto.randomInt(100000, 999999));
     const otpHash = await bcrypt.hash(otpCode, 10);
-    const expiresMinutes = 10;
+    const expiresMinutes = 2;
 
     // Invalidate previous active OTPs for this admin
     await db.query('UPDATE admin_otps SET is_used = 1 WHERE email = ? AND is_used = 0', [allowedAdmin]);
 
-    const delivery = await sendAdminOtpEmail({
-      toEmail: allowedAdmin,
-      otpCode,
-      expiresMinutes
-    });
+    let delivery;
+    try {
+      delivery = await sendAdminOtpEmail({
+        toEmail: allowedAdmin,
+        otpCode,
+        expiresMinutes
+      });
+    } catch (mailErr) {
+      console.error('[Admin SMTP Dispatch Failed]', mailErr.message);
+      return res.status(502).json({
+        error: `Failed to email OTP to ${allowedAdmin}: ${mailErr.message}`
+      });
+    }
 
     await db.query(
       `INSERT INTO admin_otps (email, otp_hash, otp_plain_preview, delivery_mode, delivery_info, expires_at)
-       VALUES (?, ?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL ? MINUTE))`,
-      [
-        allowedAdmin,
-        otpHash,
-        delivery.deliveryMode === 'dev_outbox' ? otpCode : null,
-        delivery.deliveryMode,
-        delivery.deliveryInfo,
-        expiresMinutes
-      ]
+       VALUES (?, ?, NULL, 'smtp', ?, DATE_ADD(NOW(), INTERVAL ? MINUTE))`,
+      [allowedAdmin, otpHash, delivery.deliveryInfo, expiresMinutes]
     );
 
-    const payload = {
-      message:
-        delivery.deliveryMode === 'smtp'
-          ? `A 6-digit security OTP has been emailed to ${allowedAdmin}.`
-          : `6-digit Admin OTP generated for ${allowedAdmin} (SMTP fallback mode).`,
-      deliveryMode: delivery.deliveryMode,
+    res.json({
+      message: `A 6-digit OTP has been sent to ${allowedAdmin}. Check your inbox and verify within 2 minutes.`,
+      deliveryMode: 'smtp',
       deliveryInfo: delivery.deliveryInfo,
-      expiresInMinutes: expiresMinutes
-    };
-
-    if (delivery.deliveryMode === 'dev_outbox') {
-      payload.devOtpPreview = otpCode;
-    }
-
-    res.json(payload);
+      expiresInMinutes: expiresMinutes,
+      expiresInSeconds: expiresMinutes * 60
+    });
   } catch (err) {
     console.error('[Admin Send OTP Error]', err);
     res.status(500).json({ error: 'Failed to dispatch Admin OTP.' });
@@ -323,13 +316,13 @@ router.post('/admin/verify-otp', async (req, res) => {
     const db = getPool();
     const [otpRows] = await db.query(
       `SELECT * FROM admin_otps
-       WHERE email = ? AND is_used = 0 AND expires_at >= NOW()
+       WHERE email = ? AND is_used = 0 AND expires_at > NOW()
        ORDER BY id DESC LIMIT 1`,
       [allowedAdmin]
     );
 
     if (otpRows.length === 0) {
-      return res.status(400).json({ error: 'OTP expired or not requested. Please request a new OTP.' });
+      return res.status(400).json({ error: 'OTP has expired (valid for 2 minutes only) or was not requested. Please resend a fresh OTP.' });
     }
 
     const record = otpRows[0];

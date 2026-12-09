@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 1 - React Router | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 1 &bull; React Router</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-6/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Module 06</a>
+        <a href="/mern-stack/module-7/part2.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 2 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 1</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 1 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 11%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 1 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">React Router</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is Routing?</h3>
+<p class="text-base text-slate-700 leading-relaxed">Routing is the process of navigating between different pages or views in a web application.</p>
+<p class="text-base text-slate-700 leading-relaxed">In traditional websites:</p>
+<p class="text-base text-slate-700 leading-relaxed">Each navigation loads a completely new HTML page.</p>
+<p class="text-base text-slate-700 leading-relaxed">In React (a Single Page Application):</p>
+<p class="text-base text-slate-700 leading-relaxed">Only specific components change</p>
+<p class="text-base text-slate-700 leading-relaxed">The page does not reload</p>
+<p class="text-base text-slate-700 leading-relaxed">Routing is handled inside the browser using JavaScript</p>
+<p class="text-base text-slate-700 leading-relaxed">React Router allows:</p>
+<p class="text-base text-slate-700 leading-relaxed">Switching between pages</p>
+<p class="text-base text-slate-700 leading-relaxed">Passing URL params</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating nested pages</p>
+<p class="text-base text-slate-700 leading-relaxed">Protecting routes</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Installing React Router</h3>
+<p class="text-base text-slate-700 leading-relaxed">React Router is not included by default. You must install it.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation (React Router v6)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-router-dom</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">After installation, routing features become available inside your project.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. BrowserRouter, Routes, Route</h3>
+<p class="text-base text-slate-700 leading-relaxed">React Router uses specific components for routing.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">BrowserRouter</h4>
+<p class="text-base text-slate-700 leading-relaxed">Wraps the entire application</p>
+<p class="text-base text-slate-700 leading-relaxed">Enables routing features</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Routes</h4>
+<p class="text-base text-slate-700 leading-relaxed">A container that holds all routing rules</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Route</h4>
+<p class="text-base text-slate-700 leading-relaxed">Defines the path and the component to show</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Basic Routing Example</h4>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import About from &quot;./pages/About&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;}/&gt;
+&lt;Route path=&quot;/about&quot; element={&lt;About /&gt;}/&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This creates two routes:</p>
+<p class="text-base text-slate-700 leading-relaxed">/ → Home page</p>
+<p class="text-base text-slate-700 leading-relaxed">/about → About page</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Link vs NavLink</h3>
+<p class="text-base text-slate-700 leading-relaxed">To move between pages, React Router uses Link or NavLink.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Link</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used for normal navigation.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Link to=&quot;/about&quot;&gt;Go to About&lt;/Link&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">NavLink</h4>
+<p class="text-base text-slate-700 leading-relaxed">Similar to Link, but adds an active class automatically for styling.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;NavLink to=&quot;/about&quot;&gt;About&lt;/NavLink&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">It helps highlight the current active page.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Dynamic Routes (/users/:id)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Dynamic routes allow parameters inside the URL.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">/users/10
+/users/25
+/users/100</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Route definition:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Route path=&quot;/users/:id&quot; element={&lt;UserDetails /&gt;}/&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Inside the component, access the parameter using useParams:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+function UserDetails() {
+const { id } = useParams();
+return &lt;h2&gt;User ID: {id}&lt;/h2&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This allows one component to handle many URLs.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Nested Routes</h3>
+<p class="text-base text-slate-700 leading-relaxed">Nested routes allow routes inside another route.
+Useful for dashboards, profile pages, admin layouts, etc.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Route path=&quot;/dashboard&quot; element={&lt;Dashboard /&gt;}&gt;
+&lt;Route path=&quot;profile&quot; element={&lt;Profile /&gt;} /&gt;
+&lt;Route path=&quot;settings&quot; element={&lt;Settings /&gt;} /&gt;
+&lt;/Route&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">URL paths become:</p>
+<p class="text-base text-slate-700 leading-relaxed">/dashboard/profile</p>
+<p class="text-base text-slate-700 leading-relaxed">/dashboard/settings</p>
+<p class="text-base text-slate-700 leading-relaxed">Inside the parent component (Dashboard), you must include &lt;Outlet /&gt;:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Outlet } from &quot;react-router-dom&quot;;
+function Dashboard() {
+return (
+&lt;div&gt;
+&lt;h1&gt;Dashboard&lt;/h1&gt;
+&lt;Outlet /&gt;
+&lt;/div&gt;
+);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Outlet displays the child page under the main layout.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example: Complete Routing Setup</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example includes:</p>
+<p class="text-base text-slate-700 leading-relaxed">BrowserRouter</p>
+<p class="text-base text-slate-700 leading-relaxed">Routes</p>
+<p class="text-base text-slate-700 leading-relaxed">Link &amp; NavLink</p>
+<p class="text-base text-slate-700 leading-relaxed">Dynamic routes</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested routes</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── pages/
+│     ├── Home.jsx
+│     ├── About.jsx
+│     ├── Users.jsx
+│     └── UserDetails.jsx
+├── layout/
+│     └── Dashboard.jsx
+└── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Home.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Home() {
+return &lt;h1&gt;Home Page&lt;/h1&gt;;
+}
+export default Home;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">About.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function About() {
+return &lt;h1&gt;About Page&lt;/h1&gt;;
+}
+export default About;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Users.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Link } from &quot;react-router-dom&quot;;
+function Users() {
+const userIds = [1, 2, 3];
+return (
+&lt;div&gt;
+&lt;h1&gt;Users&lt;/h1&gt;
+{userIds.map(id =&gt; (
+&lt;Link key={id} to={`/users/${id}`}&gt;
+User {id}
+&lt;/Link&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Users;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserDetails.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+function UserDetails() {
+const { id } = useParams();
+return &lt;h2&gt;User ID: {id}&lt;/h2&gt;;
+}
+export default UserDetails;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Dashboard.jsx (Nested Routes)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Outlet, NavLink } from &quot;react-router-dom&quot;;
+function Dashboard() {
+return (
+&lt;div&gt;
+&lt;h1&gt;Dashboard&lt;/h1&gt;
+&lt;NavLink to=&quot;profile&quot;&gt;Profile&lt;/NavLink&gt;
+&lt;NavLink to=&quot;settings&quot;&gt;Settings&lt;/NavLink&gt;
+&lt;Outlet /&gt;
+&lt;/div&gt;
+);
+}
+export default Dashboard;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import About from &quot;./pages/About&quot;;
+import Users from &quot;./pages/Users&quot;;
+import UserDetails from &quot;./pages/UserDetails&quot;;
+import Dashboard from &quot;./layout/Dashboard&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/about&quot;&gt;About&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/users&quot;&gt;Users&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/dashboard&quot;&gt;Dashboard&lt;/NavLink&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;}/&gt;
+&lt;Route path=&quot;/about&quot; element={&lt;About /&gt;}/&gt;
+&lt;Route path=&quot;/users&quot; element={&lt;Users /&gt;}/&gt;
+&lt;Route path=&quot;/users/:id&quot; element={&lt;UserDetails /&gt;}/&gt;
+&lt;Route path=&quot;/dashboard&quot; element={&lt;Dashboard /&gt;}&gt;
+&lt;Route path=&quot;profile&quot; element={&lt;h2&gt;Profile Page&lt;/h2&gt;} /&gt;
+&lt;Route path=&quot;settings&quot; element={&lt;h2&gt;Settings Page&lt;/h2&gt;} /&gt;
+&lt;/Route&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">How routing works in React</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating pages using Route</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigating using Link and NavLink</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling dynamic URLs</p>
+<p class="text-base text-slate-700 leading-relaxed">Using nested routes for layout-based pages</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-6/part1.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Module 06</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part2.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 2 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 1
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 03: MongoDB Querying, Indexing, Aggregation &amp; Atlas Cloud - Complete Textbook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, h4, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/mern-stack/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm"><img src="/brainovision-logo.png" alt="Brainovision" class="h-8 rounded border border-sky-200 px-1" /><span>MERN Stack Home</span></a>
+      <a href="/mern-stack/module-3/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">Part 1 View &rarr;</a>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 2: Database Mastery (MongoDB Textbook Parts 4–9) &bull; Weeks 5–6</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 03: MongoDB Querying, Indexing, Aggregation &amp; Atlas Cloud (26 Units)</h1>
+      <div class="flex flex-wrap gap-1.5"><a href="#unit-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">1. Advanced Query Operators</a><a href="#unit-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">2. Array Query Operators</a><a href="#unit-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">3. Sorting &amp; Pagination</a><a href="#unit-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">4. Working with Projections</a><a href="#unit-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">5. Understanding Indexes</a><a href="#unit-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">6. Types of Indexes</a><a href="#unit-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">7. Performance Tools</a><a href="#unit-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">8. Indexing Best Practices</a><a href="#unit-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">9. Introduction to Aggregation</a><a href="#unit-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">10. Core Aggregation Stages</a><a href="#unit-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">11. Intermediate Aggregation Stages</a><a href="#unit-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">12. Project – Analytics Dashboard</a><a href="#unit-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">13. Schema Design Basics</a><a href="#unit-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">14. Relationship Types</a><a href="#unit-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">15. Real System Modeling</a><a href="#unit-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">16. Project – E-Commerce Data Model</a><a href="#unit-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">17. Setting Up MongoDB Atlas</a><a href="#unit-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">18. Managing Data in Atlas</a><a href="#unit-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">19. Security &amp; Access</a><a href="#unit-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">20. Monitoring &amp; Backups</a><a href="#unit-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">21. Project – Deploy Your Database on Atlas</a><a href="#unit-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">22. Movie &amp; OTT Database Project</a><a href="#unit-23" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">23. Gaming Leaderboard &amp; Player Stats Project</a><a href="#unit-24" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">24. Anime &amp; Cartoon Universe Data Modeling Project</a><a href="#unit-25" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">25. Social Media Mini-Database Project</a><a href="#unit-26" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">26. Sports Stats &amp; Match Analytics Project</a></div>
+    </div>
+    
+      <article id="unit-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 26</span>
+          <a href="/mern-stack/module-3/part1.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">1. Advanced Query Operators</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB provides several advanced query operators that enable powerful filtering and data retrieval.
+In this unit, we cover three important operators—$regex, $exists, and $type—commonly used to perform pattern matching, check field existence, and validate data types.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">14.1 The $regex Operator</h3>
+<p class="text-base text-slate-700 leading-relaxed">The $regex operator is used for pattern matching within string fields.
+It allows searching for text that follows a specific pattern instead of matching entire values.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Use Cases</h4>
+<p class="text-base text-slate-700 leading-relaxed">Searching names starting with a letter</p>
+<p class="text-base text-slate-700 leading-relaxed">Filtering email addresses with specific formats</p>
+<p class="text-base text-slate-700 leading-relaxed">Finding documents where a field contains certain text</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Names starting with “A”</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;name&quot;: { &quot;$regex&quot;: &quot;^A&quot; } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Names ending with “n”</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;name&quot;: { &quot;$regex&quot;: &quot;n$&quot; } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Case-insensitive search</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;city&quot;: { &quot;$regex&quot;: &quot;delhi&quot;, &quot;$options&quot;: &quot;i&quot; } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This matches “Delhi”, “DELHI”, “delhi”, etc.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">14.2 The $exists Operator</h3>
+<p class="text-base text-slate-700 leading-relaxed">The $exists operator checks whether a field is present in a document.
+It is useful for finding documents that have or do not have a specific field.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;fieldName&quot;: { &quot;$exists&quot;: true } }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Documents where “email” field exists</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;email&quot;: { &quot;$exists&quot;: true } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Documents where “phone” field does not exist</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;phone&quot;: { &quot;$exists&quot;: false } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example Use Case</h4>
+<p class="text-base text-slate-700 leading-relaxed">If your dataset contains inconsistent documents, $exists helps identify missing or incomplete fields.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">14.3 The $type Operator</h3>
+<p class="text-base text-slate-700 leading-relaxed">The $type operator is used to match documents based on the data type of a field.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Data Types:</h4>
+<p class="text-base text-slate-700 leading-relaxed">2 → String</p>
+<p class="text-base text-slate-700 leading-relaxed">1 → Number</p>
+<p class="text-base text-slate-700 leading-relaxed">8 → Boolean</p>
+<p class="text-base text-slate-700 leading-relaxed">10 → Null</p>
+<p class="text-base text-slate-700 leading-relaxed">4 → Array</p>
+<p class="text-base text-slate-700 leading-relaxed">3 → Object</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Find documents where “marks” is a number</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;marks&quot;: { &quot;$type&quot;: 1 } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Find documents where “active” is a boolean</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;active&quot;: { &quot;$type&quot;: 8 } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Find documents where “subjects” is an array</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;subjects&quot;: { &quot;$type&quot;: 4 } })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Why $type is useful</h4>
+<p class="text-base text-slate-700 leading-relaxed">Validating data integrity</p>
+<p class="text-base text-slate-700 leading-relaxed">Identifying incorrectly stored values</p>
+<p class="text-base text-slate-700 leading-relaxed">Ensuring uniformity across documents</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the $regex operator?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query that finds all documents where the name contains the letter “e”.</p>
+<p class="text-base text-slate-700 leading-relaxed">What does $exists: false mean?</p>
+<p class="text-base text-slate-700 leading-relaxed">How can you check if a field is stored as a number?</p>
+<p class="text-base text-slate-700 leading-relaxed">Provide one example where $type would be used.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The operator used for pattern matching in strings is:
+a) $type
+b) $exists
+c) $regex</p>
+<p class="text-base text-slate-700 leading-relaxed">To find documents where a field does not exist, you use:
+a) $exists: false
+b) $regex: false
+c) $type: 0</p>
+<p class="text-base text-slate-700 leading-relaxed">To check the data type of a field, you use:
+a) $match
+b) $type
+c) $search</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all students whose names start with the letter “S”.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find documents where the field &quot;grade&quot; exists.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all documents where the field &quot;subjects&quot; is an array.</p>
+      </article>
+      <article id="unit-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 26</span>
+          <a href="/mern-stack/module-3/part2.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">2. Array Query Operators</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB provides specialized query operators for working with array fields.
+These operators help filter documents based on array contents, size, and matching patterns.
+This unit covers three important array operators: $elemMatch, $size, and $all.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">15.1 The $elemMatch Operator</h3>
+<p class="text-base text-slate-700 leading-relaxed">The $elemMatch operator is used to match documents that contain at least one array element satisfying multiple conditions simultaneously.</p>
+<p class="text-base text-slate-700 leading-relaxed">This is required when a single element in the array must meet all conditions, not different elements.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Use Cases</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find students with a specific subject and marks</p>
+<p class="text-base text-slate-700 leading-relaxed">Match orders with items meeting certain price and quantity</p>
+<p class="text-base text-slate-700 leading-relaxed">Filter products with attributes matching multiple rules</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Matching a single object in an array</h4>
+<p class="text-base text-slate-700 leading-relaxed">Consider the following document:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Riya&quot;,
+&quot;exams&quot;: [
+{ &quot;subject&quot;: &quot;Math&quot;, &quot;marks&quot;: 92 },
+{ &quot;subject&quot;: &quot;Science&quot;, &quot;marks&quot;: 88 }
+]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Find students who scored more than 90 in Math:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;exams&quot;: {
+&quot;$elemMatch&quot;: {
+&quot;subject&quot;: &quot;Math&quot;,
+&quot;marks&quot;: { &quot;$gt&quot;: 90 }
+}
+}
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Matching simple array values</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find documents where the array contains an element greater than 50:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.scores.find({
+&quot;values&quot;: { &quot;$elemMatch&quot;: { &quot;$gt&quot;: 50 } }
+})</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">15.2 The $size Operator</h3>
+<p class="text-base text-slate-700 leading-relaxed">The $size operator matches arrays based on their length (number of elements).</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Use Cases</h4>
+<p class="text-base text-slate-700 leading-relaxed">Students enrolled in exactly 3 subjects</p>
+<p class="text-base text-slate-700 leading-relaxed">Products with exactly 2 categories</p>
+<p class="text-base text-slate-700 leading-relaxed">Orders containing 5 items</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Students with exactly 3 subjects</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;subjects&quot;: { &quot;$size&quot;: 3 }
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Array with zero elements</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.logs.find({
+&quot;errors&quot;: { &quot;$size&quot;: 0 }
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Note: $size matches the exact length and does not support comparison operators.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">15.3 The $all Operator</h3>
+<p class="text-base text-slate-700 leading-relaxed">The $all operator is used to match arrays containing all specified elements, regardless of order.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Use Cases</h4>
+<p class="text-base text-slate-700 leading-relaxed">Students who study both Math and Science</p>
+<p class="text-base text-slate-700 leading-relaxed">Products belonging to multiple categories</p>
+<p class="text-base text-slate-700 leading-relaxed">Users with multiple required permissions</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Students with both Math and English</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;subjects&quot;: { &quot;$all&quot;: [&quot;Math&quot;, &quot;English&quot;] }
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Products having required tags</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.products.find({
+&quot;tags&quot;: { &quot;$all&quot;: [&quot;electronics&quot;, &quot;new&quot;] }
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Matching multiple nested values</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.users.find({
+&quot;roles&quot;: { &quot;$all&quot;: [&quot;admin&quot;, &quot;editor&quot;] }
+})</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the $elemMatch operator?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write an example query using $size to find documents containing exactly 4 items.</p>
+<p class="text-base text-slate-700 leading-relaxed">How does the $all operator differ from $elemMatch?</p>
+<p class="text-base text-slate-700 leading-relaxed">Can $size be used to find arrays larger than a certain number? Explain.</p>
+<p class="text-base text-slate-700 leading-relaxed">Provide a scenario where $all would be useful.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The operator used to ensure all specified values exist in an array is:
+a) $size
+b) $all
+c) $elemMatch</p>
+<p class="text-base text-slate-700 leading-relaxed">To match an array based on a single element meeting multiple conditions, use:
+a) $all
+b) $elemMatch
+c) $exists</p>
+<p class="text-base text-slate-700 leading-relaxed">The $size operator matches:
+a) Array content
+b) Array length
+c) Array type</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Insert a document containing a student with an array of subjects.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query using $elemMatch to find students scoring above 80 in Math.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query using $size to find students enrolled in exactly 2 subjects.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query using $all to find students who study both “Physics” and “Chemistry”.</p>
+      </article>
+      <article id="unit-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 26</span>
+          <a href="/mern-stack/module-3/part3.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">3. Sorting &amp; Pagination</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Sorting and pagination are essential for managing large datasets.
+MongoDB provides simple methods to order documents and control how many results are displayed.
+This unit explains how to use sort(), limit(), skip(), and how to apply pagination patterns commonly used in applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">16.1 The sort() Method</h3>
+<p class="text-base text-slate-700 leading-relaxed">The sort() method arranges documents in either ascending or descending order based on specified fields.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.find().sort({ field: value })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Sorting Order:</h4>
+<p class="text-base text-slate-700 leading-relaxed">1 → Ascending</p>
+<p class="text-base text-slate-700 leading-relaxed">-1 → Descending</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Sort students by marks (ascending)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().sort({ &quot;marks&quot;: 1 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Sort students by name (descending)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().sort({ &quot;name&quot;: -1 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Sort by multiple fields</h4>
+<p class="text-base text-slate-700 leading-relaxed">First by department, then by marks:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().sort({
+&quot;department&quot;: 1,
+&quot;marks&quot;: -1
+})</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">16.2 The limit() Method</h3>
+<p class="text-base text-slate-700 leading-relaxed">The limit() method restricts the number of documents returned by a query.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.find().limit(number)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Retrieve only 5 students</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().limit(5)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Retrieve top 3 highest-scoring students</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().sort({ &quot;marks&quot;: -1 }).limit(3)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Limiting results is useful for dashboards, previews, and reducing network load.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">16.3 The skip() Method</h3>
+<p class="text-base text-slate-700 leading-relaxed">The skip() method ignores a specified number of documents before starting to return results.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.find().skip(number)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example: Skip the first 5 results</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find().skip(5)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This is commonly used to display results from the next “page” in paginated applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">16.4 Pagination Patterns</h3>
+<p class="text-base text-slate-700 leading-relaxed">Pagination divides results into multiple pages, typically used in web or mobile applications.</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB pagination is usually achieved by combining skip() and limit().</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example Pattern:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find()
+.skip((pageNumber - 1) * pageSize)
+.limit(pageSize)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example: Page 2 with page size 5</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find()
+.skip(5)
+.limit(5)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Important Notes:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Pagination using skip/limit is simple but may slow down with very large data sets.</p>
+<p class="text-base text-slate-700 leading-relaxed">An alternative is “range-based pagination” using _id or time fields, but skip/limit is appropriate for most learning and mid-scale applications.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What values are used in sort() to specify ascending and descending order?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to retrieve the top 10 highest-scoring students.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the skip() method?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain why pagination is useful in applications.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write the formula used to calculate the number of documents to skip.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The method used to restrict the number of returned documents is:
+a) skip()
+b) limit()
+c) order()</p>
+<p class="text-base text-slate-700 leading-relaxed">To sort names alphabetically in ascending order, use:
+a) { &quot;name&quot;: -1 }
+b) { &quot;name&quot;: 1 }
+c) { &quot;name&quot;: 0 }</p>
+<p class="text-base text-slate-700 leading-relaxed">Pagination is typically implemented using:
+a) sort()
+b) drop()
+c) skip() and limit()</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to sort students by age in descending order.</p>
+<p class="text-base text-slate-700 leading-relaxed">Display only the first 3 documents from the students collection.</p>
+<p class="text-base text-slate-700 leading-relaxed">Implement pagination where page number is 3 and page size is 4.</p>
+<p class="text-base text-slate-700 leading-relaxed">Combine sort, skip, and limit to list the second page of students sorted by marks in descending order.</p>
+      </article>
+      <article id="unit-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 26</span>
+          <a href="/mern-stack/module-3/part4.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">4. Working with Projections</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Projections in MongoDB are used to control which fields appear in the output of a query.
+They allow the inclusion or exclusion of specific fields, helping reduce unnecessary data transfer and improving query readability.
+This unit covers how projections are used and how they can be combined with conditions.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">17.1 Including and Excluding Fields</h3>
+<p class="text-base text-slate-700 leading-relaxed">A projection is specified as the second argument to the find() method.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rules:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use 1 to include a field</p>
+<p class="text-base text-slate-700 leading-relaxed">Use 0 to exclude a field</p>
+<p class="text-base text-slate-700 leading-relaxed">You cannot mix inclusion and exclusion except when excluding _id</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Including Fields</h4>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Include name and marks only</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;name&quot;: 1, &quot;marks&quot;: 1 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Include department only</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;department&quot;: 1 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns documents with only the specified fields plus _id.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Excluding Fields</h4>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Exclude age</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;age&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Exclude _id field</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;_id&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Exclude multiple fields</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;age&quot;: 0, &quot;department&quot;: 0 }
+)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns all other fields except those excluded.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">17.2 Projection with Conditions</h3>
+<p class="text-base text-slate-700 leading-relaxed">A projection can be combined with filters to retrieve only the required fields from matching documents.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Find CSE students but include only name and marks</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{ &quot;department&quot;: &quot;CSE&quot; },
+{ &quot;name&quot;: 1, &quot;marks&quot;: 1, &quot;_id&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Students with marks above 80, include only their names</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{ &quot;marks&quot;: { &quot;$gt&quot;: 80 } },
+{ &quot;name&quot;: 1, &quot;_id&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Find active students and exclude age</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{ &quot;active&quot;: true },
+{ &quot;age&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 4: Combine sorting and projection</h4>
+<p class="text-base text-slate-700 leading-relaxed">List top scoring students but show only name and marks:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;name&quot;: 1, &quot;marks&quot;: 1 }
+).sort({ &quot;marks&quot;: -1 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Projections help create clean, minimal result sets that are suitable for dashboards, reports, and APIs.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of projections in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you include a field in a projection?</p>
+<p class="text-base text-slate-700 leading-relaxed">What special rule applies when mixing inclusion and exclusion?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query that finds students with marks greater than 70 and returns only their names.</p>
+<p class="text-base text-slate-700 leading-relaxed">How do projections improve query efficiency?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">To exclude a field, use the value:
+a) 1
+b) -1
+c) 0</p>
+<p class="text-base text-slate-700 leading-relaxed">Projections are specified in the:
+a) filter section
+b) second argument of find()
+c) database name</p>
+<p class="text-base text-slate-700 leading-relaxed">To include only name and department fields, you write:
+a) { &quot;name&quot;: 0, &quot;department&quot;: 0 }
+b) { &quot;name&quot;: 1, &quot;department&quot;: 1 }
+c) { &quot;name&quot;: 2, &quot;department&quot;: 2 }</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to retrieve only the names and departments of all students.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve documents where age is less than 18 and exclude the _id field.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve students from the ECE department and return only name, marks, and active.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve all documents, exclude the age field, and sort by marks in descending order.</p>
+      </article>
+      <article id="unit-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 26</span>
+          <a href="/mern-stack/module-3/part5.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">5. Understanding Indexes</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">18.1 What is an Index?</h3>
+<p class="text-base text-slate-700 leading-relaxed">An index is a data structure that improves the speed of data retrieval operations.
+It works similarly to an index in a book: instead of scanning every page, you look up a keyword to directly reach the location.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Without Index:</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB checks every document — Full Collection Scan.
+This becomes slow when dealing with large collections.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">With Index:</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB directly jumps to the location of matching documents — Indexed Search.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+If you frequently search for students by &quot;name&quot;, creating an index on the &quot;name&quot; field makes these queries significantly faster.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">18.2 How Indexes Speed Up Queries</h3>
+<p class="text-base text-slate-700 leading-relaxed">Indexes store the values of a field in a sorted order along with references to documents.
+This allows MongoDB to:</p>
+<p class="text-base text-slate-700 leading-relaxed">Avoid scanning the entire collection</p>
+<p class="text-base text-slate-700 leading-relaxed">Perform binary search instead of linear search</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve results faster</p>
+<p class="text-base text-slate-700 leading-relaxed">Reduce CPU and memory usage</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Query:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;grade&quot;: &quot;10th&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">With an index on &quot;grade&quot;:</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB checks the index and returns matching documents directly.</p>
+<p class="text-base text-slate-700 leading-relaxed">Without an index:</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB must examine every document.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">18.3 When to Use Indexes</h3>
+<p class="text-base text-slate-700 leading-relaxed">Indexes should be used when:</p>
+<p class="text-base text-slate-700 leading-relaxed">A field is frequently used in queries</p>
+<p class="text-base text-slate-700 leading-relaxed">A field is used in filtering, sorting, or join-like operations</p>
+<p class="text-base text-slate-700 leading-relaxed">The application requires fast lookup</p>
+<p class="text-base text-slate-700 leading-relaxed">Collections have a large number of documents</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Appropriate fields for indexing:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Usernames</p>
+<p class="text-base text-slate-700 leading-relaxed">Email addresses</p>
+<p class="text-base text-slate-700 leading-relaxed">Product IDs</p>
+<p class="text-base text-slate-700 leading-relaxed">Timestamps</p>
+<p class="text-base text-slate-700 leading-relaxed">Status fields used in filtering</p>
+<p class="text-base text-slate-700 leading-relaxed">Indexes improve read performance but may slightly slow write operations, so they must be used strategically.</p>
+      </article>
+      <article id="unit-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 26</span>
+          <a href="/mern-stack/module-3/part6.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">6. Types of Indexes</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">19.1 Single Field Index</h3>
+<p class="text-base text-slate-700 leading-relaxed">An index created on a single field.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.createIndex({ &quot;name&quot;: 1 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Used for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple lookups</p>
+<p class="text-base text-slate-700 leading-relaxed">Sorting by a single field</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">19.2 Compound Index</h3>
+<p class="text-base text-slate-700 leading-relaxed">An index created on multiple fields.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.createIndex({ &quot;department&quot;: 1, &quot;marks&quot;: -1 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Used when queries filter or sort using more than one field.</p>
+<p class="text-base text-slate-700 leading-relaxed">Compound indexes maintain the order of fields.
+The field sequence is important.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">19.3 Text Index</h3>
+<p class="text-base text-slate-700 leading-relaxed">A text index is used for searching words or phrases inside string fields.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.articles.createIndex({ &quot;content&quot;: &quot;text&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Then search:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.articles.find({ &quot;$text&quot;: { &quot;$search&quot;: &quot;database&quot; } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Useful for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Blog posts</p>
+<p class="text-base text-slate-700 leading-relaxed">Descriptions</p>
+<p class="text-base text-slate-700 leading-relaxed">Product searches</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">19.4 Unique Index</h3>
+<p class="text-base text-slate-700 leading-relaxed">Ensures that no two documents have the same value for a field.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.users.createIndex({ &quot;email&quot;: 1 }, { unique: true })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Used for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Email field</p>
+<p class="text-base text-slate-700 leading-relaxed">Username field</p>
+<p class="text-base text-slate-700 leading-relaxed">Mobile number</p>
+<p class="text-base text-slate-700 leading-relaxed">This prevents duplicate entries and maintains data integrity.</p>
+      </article>
+      <article id="unit-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 26</span>
+          <a href="/mern-stack/module-3/part7.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">7. Performance Tools</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">20.1 explain()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The explain() method shows how MongoDB executes a query.
+It indicates whether the database used:</p>
+<p class="text-base text-slate-700 leading-relaxed">An index</p>
+<p class="text-base text-slate-700 leading-relaxed">A collection scan</p>
+<p class="text-base text-slate-700 leading-relaxed">How many documents were checked</p>
+<p class="text-base text-slate-700 leading-relaxed">Execution time</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: 20 }).explain(&quot;executionStats&quot;)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This provides detailed statistics used for optimization.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">20.2 Query Execution Plan</h3>
+<p class="text-base text-slate-700 leading-relaxed">The execution plan shows:</p>
+<p class="text-base text-slate-700 leading-relaxed">Winning plan (the chosen query strategy)</p>
+<p class="text-base text-slate-700 leading-relaxed">Whether indexes were applied</p>
+<p class="text-base text-slate-700 leading-relaxed">Number of documents scanned</p>
+<p class="text-base text-slate-700 leading-relaxed">Number of index entries scanned</p>
+<p class="text-base text-slate-700 leading-relaxed">Understanding execution plans helps identify slow queries and optimize indexes.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">20.3 Identify Slow Queries</h3>
+<p class="text-base text-slate-700 leading-relaxed">Slow queries usually indicate:</p>
+<p class="text-base text-slate-700 leading-relaxed">Missing indexes</p>
+<p class="text-base text-slate-700 leading-relaxed">Large collections</p>
+<p class="text-base text-slate-700 leading-relaxed">Inefficient query patterns</p>
+<p class="text-base text-slate-700 leading-relaxed">To detect slow queries, check:</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;executionTimeMillis&quot; in explain output</p>
+<p class="text-base text-slate-700 leading-relaxed">Logs in MongoDB logs folder</p>
+<p class="text-base text-slate-700 leading-relaxed">Monitoring tools on MongoDB Atlas</p>
+<p class="text-base text-slate-700 leading-relaxed">Once identified, a proper index can significantly improve performance.</p>
+      </article>
+      <article id="unit-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 26</span>
+          <a href="/mern-stack/module-3/part8.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">8. Indexing Best Practices</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">21.1 When NOT to Use Indexes</h3>
+<p class="text-base text-slate-700 leading-relaxed">Indexes should not be created in the following cases:</p>
+<p class="text-base text-slate-700 leading-relaxed">Fields with high randomness (e.g., constantly changing values)</p>
+<p class="text-base text-slate-700 leading-relaxed">Fields rarely used in queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Collections with very small data (where indexes provide no benefit)</p>
+<p class="text-base text-slate-700 leading-relaxed">Large arrays (can increase index size unnecessarily)</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating unnecessary indexes wastes disk space.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">21.2 Common Indexing Mistakes</h3>
+<p class="text-base text-slate-700 leading-relaxed">Indexing every field</p>
+<p class="text-base text-slate-700 leading-relaxed">Leads to high storage usage and slower writes.</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating compound indexes in wrong field order</p>
+<p class="text-base text-slate-700 leading-relaxed">Order matters for performance.</p>
+<p class="text-base text-slate-700 leading-relaxed">Using skip() with very large collections</p>
+<p class="text-base text-slate-700 leading-relaxed">Causes slow pagination; use range-based pagination instead.</p>
+<p class="text-base text-slate-700 leading-relaxed">Not analyzing queries with explain()</p>
+<p class="text-base text-slate-700 leading-relaxed">Leads to unoptimized query patterns.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">21.3 Index Size Considerations</h3>
+<p class="text-base text-slate-700 leading-relaxed">Indexes require storage space.
+The larger the index, the more memory it consumes.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Points:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Indexes must fit in RAM for best performance</p>
+<p class="text-base text-slate-700 leading-relaxed">Very large indexes reduce efficiency</p>
+<p class="text-base text-slate-700 leading-relaxed">Use selective indexing (index only useful fields)</p>
+<p class="text-base text-slate-700 leading-relaxed">Monitor index size using:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.stats()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">A well-optimized index strategy improves performance without overloading storage or memory.</p>
+      </article>
+      <article id="unit-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 26</span>
+          <a href="/mern-stack/module-3/part9.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">9. Introduction to Aggregation</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">22.1 What is Aggregation?</h3>
+<p class="text-base text-slate-700 leading-relaxed">Aggregation is the process of transforming and analyzing data to produce summarized results.
+It helps answer analytical questions, such as:</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the total number of students in each department?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the average marks score?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the total revenue per month?</p>
+<p class="text-base text-slate-700 leading-relaxed">Aggregation is similar to SQL GROUP BY, but more powerful and flexible.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">22.2 Aggregation Pipeline</h3>
+<p class="text-base text-slate-700 leading-relaxed">The aggregation pipeline is a sequence of stages where each stage performs a specific operation on the data.
+Data flows through each stage and gets transformed step-by-step.</p>
+<p class="text-base text-slate-700 leading-relaxed">Pipeline example structure:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.aggregate([
+{ stage1 },
+{ stage2 },
+{ stage3 }
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Each stage receives input from the previous stage and outputs results to the next one.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">22.3 Pipeline Stages</h3>
+<p class="text-base text-slate-700 leading-relaxed">Each stage performs a specific type of transformation.
+Common pipeline stages include:</p>
+<p class="text-base text-slate-700 leading-relaxed">$match – filters documents</p>
+<p class="text-base text-slate-700 leading-relaxed">$group – groups documents by a field</p>
+<p class="text-base text-slate-700 leading-relaxed">$project – selects and reshapes fields</p>
+<p class="text-base text-slate-700 leading-relaxed">$sort – orders documents</p>
+<p class="text-base text-slate-700 leading-relaxed">$limit – restricts number of output documents</p>
+<p class="text-base text-slate-700 leading-relaxed">The pipeline can consist of a single stage or many stages depending on the complexity of the query.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">Define aggregation.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is an aggregation pipeline?</p>
+<p class="text-base text-slate-700 leading-relaxed">Name any three aggregation pipeline stages.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Aggregation is mainly used for:
+a) Deleting data
+b) Filtering and analyzing data
+c) Renaming collections</p>
+      </article>
+      <article id="unit-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 26</span>
+          <a href="/mern-stack/module-3/part10.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">10. Core Aggregation Stages</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">23.1 $match</h3>
+<p class="text-base text-slate-700 leading-relaxed">Filters documents based on conditions.
+Similar to find() but used inside aggregation.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;$match&quot;: { &quot;department&quot;: &quot;CSE&quot; } }</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">23.2 $group</h3>
+<p class="text-base text-slate-700 leading-relaxed">Groups documents by a field and performs computations like sum, average, max, min, or count.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example: Count students in each department:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$department&quot;,
+&quot;totalStudents&quot;: { &quot;$sum&quot;: 1 }
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">23.3 $project</h3>
+<p class="text-base text-slate-700 leading-relaxed">Controls which fields are displayed and can create new computed fields.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;$project&quot;: {
+&quot;name&quot;: 1,
+&quot;marks&quot;: 1,
+&quot;percentage&quot;: { &quot;$multiply&quot;: [&quot;$marks&quot;, 1] }
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">23.4 $sort</h3>
+<p class="text-base text-slate-700 leading-relaxed">Sorts results in ascending or descending order.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;$sort&quot;: { &quot;marks&quot;: -1 } }</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">23.5 $limit</h3>
+<p class="text-base text-slate-700 leading-relaxed">Limits the number of returned documents.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;$limit&quot;: 5 }</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the $group stage?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write an example of $match.</p>
+<p class="text-base text-slate-700 leading-relaxed">How does $project transform documents?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">To sort documents, use:
+a) $limit
+b) $sort
+c) $count</p>
+      </article>
+      <article id="unit-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 26</span>
+          <a href="/mern-stack/module-3/part11.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">11. Intermediate Aggregation Stages</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">24.1 $lookup</h3>
+<p class="text-base text-slate-700 leading-relaxed">Performs a left outer join between two collections.
+Useful for combining related data.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;$lookup&quot;: {
+&quot;from&quot;: &quot;departments&quot;,
+&quot;localField&quot;: &quot;departmentId&quot;,
+&quot;foreignField&quot;: &quot;id&quot;,
+&quot;as&quot;: &quot;departmentDetails&quot;
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">24.2 $unwind</h3>
+<p class="text-base text-slate-700 leading-relaxed">Converts an array into multiple documents, one per element.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;$unwind&quot;: &quot;$subjects&quot; }</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">24.3 $addFields</h3>
+<p class="text-base text-slate-700 leading-relaxed">Adds or modifies fields inside documents.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;$addFields&quot;: {
+&quot;status&quot;: &quot;Active Student&quot;
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">24.4 $count</h3>
+<p class="text-base text-slate-700 leading-relaxed">Counts the number of resulting documents.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;$count&quot;: &quot;totalStudents&quot; }</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What does $lookup do?</p>
+<p class="text-base text-slate-700 leading-relaxed">When is $unwind used?</p>
+<p class="text-base text-slate-700 leading-relaxed">Give an example of $addFields.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">The operator used to split array elements is:
+a) $group
+b) $unwind
+c) $lookup</p>
+      </article>
+      <article id="unit-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 26</span>
+          <a href="/mern-stack/module-3/part12.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">12. Project – Analytics Dashboard</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This project demonstrates how to build a simple analytics dashboard using aggregation pipelines.
+Data used in this example represents product sales information.</p>
+<p class="text-base text-slate-700 leading-relaxed">Sample document:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;product&quot;: &quot;Laptop&quot;,
+&quot;category&quot;: &quot;Electronics&quot;,
+&quot;price&quot;: 45000,
+&quot;quantity&quot;: 3,
+&quot;date&quot;: ISODate(&quot;2025-04-15&quot;)
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">25.1 Sales Analytics</h3>
+<p class="text-base text-slate-700 leading-relaxed">Calculate total revenue per product:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.sales.aggregate([
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$product&quot;,
+&quot;totalRevenue&quot;: {
+&quot;$sum&quot;: { &quot;$multiply&quot;: [&quot;$price&quot;, &quot;$quantity&quot;] }
+}
+}
+}
+])</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">25.2 Monthly Revenue</h3>
+<p class="text-base text-slate-700 leading-relaxed">Calculate revenue by month:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.sales.aggregate([
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: { &quot;month&quot;: { &quot;$month&quot;: &quot;$date&quot; } },
+&quot;monthlyRevenue&quot;: {
+&quot;$sum&quot;: { &quot;$multiply&quot;: [&quot;$price&quot;, &quot;$quantity&quot;] }
+}
+}
+}
+])</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">25.3 Top Performing Categories</h3>
+<p class="text-base text-slate-700 leading-relaxed">Sort categories by total sales:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.sales.aggregate([
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$category&quot;,
+&quot;categorySales&quot;: { &quot;$sum&quot;: &quot;$quantity&quot; }
+}
+},
+{ &quot;$sort&quot;: { &quot;categorySales&quot;: -1 } }
+])</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">25.4 Product Performance Reports</h3>
+<p class="text-base text-slate-700 leading-relaxed">Generate product-level performance details:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.sales.aggregate([
+{
+&quot;$project&quot;: {
+&quot;product&quot;: 1,
+&quot;totalUnitsSold&quot;: &quot;$quantity&quot;,
+&quot;revenue&quot;: { &quot;$multiply&quot;: [&quot;$price&quot;, &quot;$quantity&quot;] }
+}
+}
+])</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What does the monthly revenue pipeline calculate?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of using $multiply in sales analytics?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you identify top-performing categories?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">To join data from two collections, use:
+a) $project
+b) $lookup
+c) $sort</p>
+<p class="text-base text-slate-700 leading-relaxed">The stage used to compute totals is:
+a) $group
+b) $unwind
+c) $limit</p>
+      </article>
+      <article id="unit-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 26</span>
+          <a href="/mern-stack/module-3/part13.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">13. Schema Design Basics</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">26.1 Embedding vs Referencing</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB supports two ways to represent relationships:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Embedding (Denormalized Data)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Data is stored inside the parent document.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Riya&quot;,
+&quot;address&quot;: {
+&quot;city&quot;: &quot;Hyderabad&quot;,
+&quot;pincode&quot;: 500072
+}
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Advantages:</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster reads</p>
+<p class="text-base text-slate-700 leading-relaxed">Fewer queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Strong consistency</p>
+<p class="text-base text-slate-700 leading-relaxed">When to use:</p>
+<p class="text-base text-slate-700 leading-relaxed">Data is closely related</p>
+<p class="text-base text-slate-700 leading-relaxed">Data is accessed together</p>
+<p class="text-base text-slate-700 leading-relaxed">Low update frequency</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Referencing (Normalized Data)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Data is stored in separate collections, connected by an ID.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+students</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;_id&quot;: 1, &quot;name&quot;: &quot;Rahul&quot;, &quot;departmentId&quot;: 101 }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">departments</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;_id&quot;: 101, &quot;name&quot;: &quot;CSE&quot; }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Advantages:</p>
+<p class="text-base text-slate-700 leading-relaxed">Better for large or frequently changing data</p>
+<p class="text-base text-slate-700 leading-relaxed">Reduces duplication</p>
+<p class="text-base text-slate-700 leading-relaxed">Easier updates</p>
+<p class="text-base text-slate-700 leading-relaxed">When to use:</p>
+<p class="text-base text-slate-700 leading-relaxed">Data grows independently</p>
+<p class="text-base text-slate-700 leading-relaxed">Many-to-many relationships</p>
+<p class="text-base text-slate-700 leading-relaxed">Shared data (e.g., departments)</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">26.2 Normalization vs Denormalization</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Normalization</h4>
+<p class="text-base text-slate-700 leading-relaxed">Data stored in separate collections</p>
+<p class="text-base text-slate-700 leading-relaxed">Avoids duplication</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses references</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example: SQL-style design</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Pros: cleaner data
+Cons: multiple queries, slower reads</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Denormalization</h4>
+<p class="text-base text-slate-700 leading-relaxed">Data combined into one document</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster reads</p>
+<p class="text-base text-slate-700 leading-relaxed">May store repeated fields</p>
+<p class="text-base text-slate-700 leading-relaxed">Pros: high performance
+Cons: more storage, update complexity</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">26.3 Designing Document Structure</h3>
+<p class="text-base text-slate-700 leading-relaxed">A good MongoDB document structure must consider:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. Access Patterns</h4>
+<p class="text-base text-slate-700 leading-relaxed">How the application reads the data.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Update Frequency</h4>
+<p class="text-base text-slate-700 leading-relaxed">Avoid embedding data that changes frequently.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. Document Size Limit</h4>
+<p class="text-base text-slate-700 leading-relaxed">A document must not exceed 16 MB.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4. One-to-X relationships</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use embedding or referencing depending on relationship size.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What is embedding?</p>
+<p class="text-base text-slate-700 leading-relaxed">When should referencing be preferred?</p>
+<p class="text-base text-slate-700 leading-relaxed">Define denormalization.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the MongoDB document size limit?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Embedding is ideal when:
+a) Data changes frequently
+b) Data is always read together
+c) Collections are unrelated</p>
+      </article>
+      <article id="unit-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 26</span>
+          <a href="/mern-stack/module-3/part14.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">14. Relationship Types</h2>
+        <p class="text-base text-slate-700 leading-relaxed">MongoDB represents relationships using flexible schemas.
+This unit covers the three most common relationship types.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">27.1 One-to-One Relationship</h3>
+<p class="text-base text-slate-700 leading-relaxed">One document is related to exactly one other document.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example: User Profile</h4>
+<p class="text-base text-slate-700 leading-relaxed">users</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;_id&quot;: 1, &quot;name&quot;: &quot;Rahul&quot;, &quot;profileId&quot;: 1001 }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">profiles</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;_id&quot;: 1001, &quot;bio&quot;: &quot;Student&quot;, &quot;age&quot;: 20 }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Design Choices:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Embed when profile is small</p>
+<p class="text-base text-slate-700 leading-relaxed">Reference when profile is large or frequently updated</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">27.2 One-to-Many Relationship</h3>
+<p class="text-base text-slate-700 leading-relaxed">One document relates to multiple documents.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example: Department → Students</h4>
+<p class="text-base text-slate-700 leading-relaxed">department</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;_id&quot;: 101, &quot;name&quot;: &quot;CSE&quot; }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">students</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;name&quot;: &quot;Riya&quot;, &quot;departmentId&quot;: 101 }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Design Choices:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Embed if “many” is small</p>
+<p class="text-base text-slate-700 leading-relaxed">Reference if “many” continuously grows</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">27.3 Many-to-Many Relationship</h3>
+<p class="text-base text-slate-700 leading-relaxed">Both sides contain multiple connections.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example: Students ↔ Courses</h4>
+<p class="text-base text-slate-700 leading-relaxed">students</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;name&quot;: &quot;Arjun&quot;, &quot;courseIds&quot;: [201, 202] }</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">courses</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{ &quot;_id&quot;: 201, &quot;name&quot;: &quot;Math&quot; }</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Design Choices:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Always use referencing</p>
+<p class="text-base text-slate-700 leading-relaxed">Avoid embedding large lists</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">Give one example of a one-to-one relationship.</p>
+<p class="text-base text-slate-700 leading-relaxed">When should referencing be used in a one-to-many relationship?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is embedding not suitable for many-to-many relationships?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Many-to-many relationships are best modeled using:
+a) Embedding
+b) Referencing
+c) Projections</p>
+      </article>
+      <article id="unit-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 26</span>
+          <a href="/mern-stack/module-3/part15.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">15. Real System Modeling</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This unit shows how MongoDB can be used to model real-world systems.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">28.1 E-Commerce System</h3>
+<p class="text-base text-slate-700 leading-relaxed">Key entities:</p>
+<p class="text-base text-slate-700 leading-relaxed">Products</p>
+<p class="text-base text-slate-700 leading-relaxed">Users</p>
+<p class="text-base text-slate-700 leading-relaxed">Orders</p>
+<p class="text-base text-slate-700 leading-relaxed">Categories</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Product Document (Embedding + Referencing)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Laptop&quot;,
+&quot;price&quot;: 45000,
+&quot;categoryId&quot;: 10,
+&quot;specs&quot;: { &quot;ram&quot;: &quot;8GB&quot;, &quot;storage&quot;: &quot;512GB SSD&quot; }
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Order Document (Embedding Items)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;userId&quot;: 101,
+&quot;items&quot;: [
+{ &quot;productId&quot;: 1, &quot;quantity&quot;: 2 },
+{ &quot;productId&quot;: 5, &quot;quantity&quot;: 1 }
+],
+&quot;totalAmount&quot;: 125000
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">28.2 College Management System</h3>
+<p class="text-base text-slate-700 leading-relaxed">Key entities:</p>
+<p class="text-base text-slate-700 leading-relaxed">Students</p>
+<p class="text-base text-slate-700 leading-relaxed">Courses</p>
+<p class="text-base text-slate-700 leading-relaxed">Faculty</p>
+<p class="text-base text-slate-700 leading-relaxed">Departments</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Student Document</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Divya&quot;,
+&quot;departmentId&quot;: 1,
+&quot;courses&quot;: [101, 102, 105]
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Course Document</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;_id&quot;: 101,
+&quot;title&quot;: &quot;Database Systems&quot;,
+&quot;facultyId&quot;: 55
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">28.3 Company Structure</h3>
+<p class="text-base text-slate-700 leading-relaxed">Key entities:</p>
+<p class="text-base text-slate-700 leading-relaxed">Employees</p>
+<p class="text-base text-slate-700 leading-relaxed">Teams</p>
+<p class="text-base text-slate-700 leading-relaxed">Departments</p>
+<p class="text-base text-slate-700 leading-relaxed">Managers</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Employee Document</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Suresh&quot;,
+&quot;teamId&quot;: 20,
+&quot;skills&quot;: [&quot;Node.js&quot;, &quot;MongoDB&quot;]
+}</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What fields would you include in an e-commerce product document?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is embedding useful in order items?</p>
+<p class="text-base text-slate-700 leading-relaxed">What relationship type is common in college structures?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">In company structures, employee skills should be stored as:
+a) A nested object
+b) A simple array
+c) A separate collection</p>
+      </article>
+      <article id="unit-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 26</span>
+          <a href="/mern-stack/module-3/part16.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">16. Project – E-Commerce Data Model</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This project requires designing an e-commerce database using MongoDB modeling principles.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">29.1 Product Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Smartphone&quot;,
+&quot;price&quot;: 15000,
+&quot;categoryId&quot;: 2,
+&quot;specifications&quot;: {
+&quot;ram&quot;: &quot;4GB&quot;,
+&quot;storage&quot;: &quot;64GB&quot;
+}
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Decision:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Embed specifications because they are read together and do not require separate updates.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">29.2 User Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Anita&quot;,
+&quot;email&quot;: &quot;anita@example.com&quot;,
+&quot;address&quot;: {
+&quot;city&quot;: &quot;Hyderabad&quot;,
+&quot;pincode&quot;: 500001
+}
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Decision:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Embed the address because it belongs to the user and is not shared.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">29.3 Order Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;userId&quot;: 1,
+&quot;items&quot;: [
+{ &quot;productId&quot;: 10, &quot;quantity&quot;: 2 },
+{ &quot;productId&quot;: 12, &quot;quantity&quot;: 1 }
+],
+&quot;orderDate&quot;: ISODate(),
+&quot;totalAmount&quot;: 48000
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Decision:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Embed items for fast reads, reference product IDs to avoid duplication.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">Why is referencing used in the order’s items array?</p>
+<p class="text-base text-slate-700 leading-relaxed">Should product specifications be embedded or referenced? Explain.</p>
+<p class="text-base text-slate-700 leading-relaxed">List key fields in a user document.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">In an e-commerce system, an order&#x27;s “items” field should be:
+a) A referenced document
+b) An embedded array
+c) A separate collection</p>
+      </article>
+      <article id="unit-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 26</span>
+          <a href="/mern-stack/module-3/part17.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">17. Setting Up MongoDB Atlas</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">30.1 Creating a Cluster</h3>
+<p class="text-base text-slate-700 leading-relaxed">A cluster in Atlas is a cloud-hosted MongoDB deployment.
+Atlas supports free-tier clusters suitable for learning and development.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps to Create a Cluster:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Sign in at
+https://cloud.mongodb.com</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a new project.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Build a Database.</p>
+<p class="text-base text-slate-700 leading-relaxed">Select the Free tier (M0) cluster.</p>
+<p class="text-base text-slate-700 leading-relaxed">Choose a cloud provider (AWS / Azure / GCP).</p>
+<p class="text-base text-slate-700 leading-relaxed">Select the closest region.</p>
+<p class="text-base text-slate-700 leading-relaxed">Name the cluster and create it.</p>
+<p class="text-base text-slate-700 leading-relaxed">The cluster will take a few minutes to provision.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">30.2 Understanding Connection Strings</h3>
+<p class="text-base text-slate-700 leading-relaxed">A connection string is required to connect applications or tools to your Atlas database.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example Connection String:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongodb+srv://username:password@cluster0.mongodb.net/</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Key components:</p>
+<p class="text-base text-slate-700 leading-relaxed">Protocol: mongodb+srv</p>
+<p class="text-base text-slate-700 leading-relaxed">Username &amp; password: database credentials</p>
+<p class="text-base text-slate-700 leading-relaxed">Cluster hostname: provided by Atlas</p>
+<p class="text-base text-slate-700 leading-relaxed">Database name: added at the end when required</p>
+<p class="text-base text-slate-700 leading-relaxed">Connection strings are used in:</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Compass</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB Shell (mongosh)</p>
+<p class="text-base text-slate-700 leading-relaxed">Node.js / Express applications</p>
+<p class="text-base text-slate-700 leading-relaxed">Any MongoDB driver</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What is a cluster in MongoDB Atlas?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is a connection string required?</p>
+<p class="text-base text-slate-700 leading-relaxed">Which cloud providers are supported by Atlas?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">The connection protocol for Atlas is:
+a) mongodb://
+b) mongodb+srv://
+c) mongo://</p>
+      </article>
+      <article id="unit-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 26</span>
+          <a href="/mern-stack/module-3/part18.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">18. Managing Data in Atlas</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">31.1 Creating Databases and Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas provides a browser-based Data Explorer, allowing you to manage collections without a shell.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open your cluster.</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigate to Collections.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Create Database.</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter database name and initial collection name.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Create.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">31.2 Importing and Exporting Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas supports data import/export using several methods:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Import Options</h4>
+<p class="text-base text-slate-700 leading-relaxed">Upload JSON or CSV</p>
+<p class="text-base text-slate-700 leading-relaxed">Use MongoDB Compass</p>
+<p class="text-base text-slate-700 leading-relaxed">Use mongoimport command</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example (JSON import):</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongoimport --uri &quot;your-atlas-connection-string&quot; --collection students --file students.json</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Export Options</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use Atlas UI</p>
+<p class="text-base text-slate-700 leading-relaxed">Use MongoDB Compass</p>
+<p class="text-base text-slate-700 leading-relaxed">Use mongoexport</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongoexport --uri &quot;your-atlas-connection-string&quot; --collection students --out output.json</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">31.3 Working with Compass + Atlas</h3>
+<p class="text-base text-slate-700 leading-relaxed">You can connect Compass to Atlas using your connection string.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Open Compass.</p>
+<p class="text-base text-slate-700 leading-relaxed">Paste your connection string.</p>
+<p class="text-base text-slate-700 leading-relaxed">Replace &lt;password&gt; with your actual password.</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Connect.</p>
+<p class="text-base text-slate-700 leading-relaxed">Compass will load your cloud database collections.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What tools can you use to import data into Atlas?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you create a collection from the Atlas UI?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is Compass useful with Atlas?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">To export a collection in JSON format, use:
+a) mongoimport
+b) mongodump
+c) mongoexport</p>
+      </article>
+      <article id="unit-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 26</span>
+          <a href="/mern-stack/module-3/part19.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">19. Security &amp; Access</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">32.1 Database Users</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas requires creating database users to access your cluster.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Go to Database Access section.</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a new user with:</p>
+<p class="text-base text-slate-700 leading-relaxed">Username</p>
+<p class="text-base text-slate-700 leading-relaxed">Password</p>
+<p class="text-base text-slate-700 leading-relaxed">Role (Read/Write or Admin)</p>
+<p class="text-base text-slate-700 leading-relaxed">These credentials are used in connection strings.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">32.2 IP Whitelisting</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas only allows connections from approved IP addresses.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Steps:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Go to Network Access.</p>
+<p class="text-base text-slate-700 leading-relaxed">Add your device&#x27;s IP:
+Example: 123.45.67.89/32</p>
+<p class="text-base text-slate-700 leading-relaxed">To allow all IPs (not recommended in production):</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">0.0.0.0/0</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">IP whitelisting prevents unauthorized access.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">32.3 Access Permissions</h3>
+<p class="text-base text-slate-700 leading-relaxed">Roles define what operations a user can perform.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Roles:</h4>
+<p class="text-base text-slate-700 leading-relaxed">read – read-only</p>
+<p class="text-base text-slate-700 leading-relaxed">readWrite – read and write</p>
+<p class="text-base text-slate-700 leading-relaxed">dbAdmin – administrative tasks</p>
+<p class="text-base text-slate-700 leading-relaxed">clusterAdmin – cluster-level privileges</p>
+<p class="text-base text-slate-700 leading-relaxed">Choose roles based on the user’s responsibility.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of IP whitelisting?</p>
+<p class="text-base text-slate-700 leading-relaxed">Name two common MongoDB user roles.</p>
+<p class="text-base text-slate-700 leading-relaxed">Why must database users be created separately from Atlas login?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Which IP rule allows all devices?
+a) 255.255.255.255/0
+b) 0.0.0.0/0
+c) 127.0.0.1</p>
+      </article>
+      <article id="unit-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 26</span>
+          <a href="/mern-stack/module-3/part20.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">20. Monitoring &amp; Backups</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">33.1 Performance Dashboard</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas provides real-time monitoring of:</p>
+<p class="text-base text-slate-700 leading-relaxed">CPU usage</p>
+<p class="text-base text-slate-700 leading-relaxed">Memory usage</p>
+<p class="text-base text-slate-700 leading-relaxed">Query performance</p>
+<p class="text-base text-slate-700 leading-relaxed">I/O operations</p>
+<p class="text-base text-slate-700 leading-relaxed">Slow query logs</p>
+<p class="text-base text-slate-700 leading-relaxed">This helps optimize your application and identify performance issues.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">33.2 Alerts</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas supports automated alerts for:</p>
+<p class="text-base text-slate-700 leading-relaxed">High CPU usage</p>
+<p class="text-base text-slate-700 leading-relaxed">Low storage</p>
+<p class="text-base text-slate-700 leading-relaxed">Slow queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Replication lag</p>
+<p class="text-base text-slate-700 leading-relaxed">Cluster health issues</p>
+<p class="text-base text-slate-700 leading-relaxed">Alerts can be received via:</p>
+<p class="text-base text-slate-700 leading-relaxed">Email</p>
+<p class="text-base text-slate-700 leading-relaxed">SMS</p>
+<p class="text-base text-slate-700 leading-relaxed">Slack</p>
+<p class="text-base text-slate-700 leading-relaxed">Webhooks</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">33.3 Backup Snapshots</h3>
+<p class="text-base text-slate-700 leading-relaxed">Atlas automatically creates backups depending on the cluster tier.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Backup Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">On-demand snapshots</p>
+<p class="text-base text-slate-700 leading-relaxed">Automated daily backups</p>
+<p class="text-base text-slate-700 leading-relaxed">Point-in-time restores</p>
+<p class="text-base text-slate-700 leading-relaxed">Downloadable backup files</p>
+<p class="text-base text-slate-700 leading-relaxed">Backups ensure data safety and disaster recovery.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">What metrics can you monitor in the Atlas performance dashboard?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why are automated alerts useful?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a backup snapshot?</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Which feature helps recover lost data?
+a) IP whitelisting
+b) Backup snapshots
+c) Project roles</p>
+      </article>
+      <article id="unit-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 26</span>
+          <a href="/mern-stack/module-3/part21.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">21. Project – Deploy Your Database on Atlas</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This final unit provides a practical implementation of cloud deployment.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">34.1 Create a Cluster</h3>
+<p class="text-base text-slate-700 leading-relaxed">Choose free tier</p>
+<p class="text-base text-slate-700 leading-relaxed">Select region</p>
+<p class="text-base text-slate-700 leading-relaxed">Create database user</p>
+<p class="text-base text-slate-700 leading-relaxed">Whitelist your IP</p>
+<p class="text-base text-slate-700 leading-relaxed">Copy connection string</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">34.2 Migrate Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">Migration methods:</p>
+<p class="text-base text-slate-700 leading-relaxed">Upload JSON files</p>
+<p class="text-base text-slate-700 leading-relaxed">Use Compass import</p>
+<p class="text-base text-slate-700 leading-relaxed">Use mongoimport tool</p>
+<p class="text-base text-slate-700 leading-relaxed">Use mongosh with scripts</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongoimport --uri &quot;your-atlas-url&quot; --collection products --file products.json</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">34.3 Manage Cloud Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">Once data is migrated, manage collections using:</p>
+<p class="text-base text-slate-700 leading-relaxed">Atlas Data Explorer</p>
+<p class="text-base text-slate-700 leading-relaxed">Compass</p>
+<p class="text-base text-slate-700 leading-relaxed">mongosh</p>
+<p class="text-base text-slate-700 leading-relaxed">Application API</p>
+<p class="text-base text-slate-700 leading-relaxed">You can perform:</p>
+<p class="text-base text-slate-700 leading-relaxed">CRUD operations</p>
+<p class="text-base text-slate-700 leading-relaxed">Index creation</p>
+<p class="text-base text-slate-700 leading-relaxed">Aggregations</p>
+<p class="text-base text-slate-700 leading-relaxed">Performance monitoring</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 5 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">How do you upload data to an Atlas collection?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is it necessary to whitelist your IP before connecting?</p>
+<p class="text-base text-slate-700 leading-relaxed">Name two tools you can use to manage Atlas data.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Which tool can import a JSON file into Atlas?
+a) mongoimport
+b) mongod
+c) compass-view</p>
+      </article>
+      <article id="unit-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 26</span>
+          <a href="/mern-stack/module-3/part22.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">22. Movie &amp; OTT Database Project</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Building a Netflix-like Database</p>
+<p class="text-base text-slate-700 leading-relaxed">This project simulates the data model used by OTT platforms such as Netflix or Amazon Prime.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">35.1 Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">Learners will create a movie database with collections for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Movies</p>
+<p class="text-base text-slate-700 leading-relaxed">Actors</p>
+<p class="text-base text-slate-700 leading-relaxed">Genres</p>
+<p class="text-base text-slate-700 leading-relaxed">User watch history</p>
+<p class="text-base text-slate-700 leading-relaxed">The project focuses on CRUD operations and basic analytics.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">35.2 Example Collections</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Movies Collection</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;title&quot;: &quot;Inception&quot;,
+&quot;year&quot;: 2010,
+&quot;genres&quot;: [&quot;Sci-Fi&quot;, &quot;Thriller&quot;],
+&quot;actors&quot;: [&quot;Leonardo DiCaprio&quot;, &quot;Tom Hardy&quot;],
+&quot;rating&quot;: 8.8
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Users Collection</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Rahul&quot;,
+&quot;watchHistory&quot;: [
+{ &quot;movie&quot;: &quot;Inception&quot;, &quot;watchedOn&quot;: ISODate() }
+]
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">35.3 Tasks</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">CRUD Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Add 10 new movies.</p>
+<p class="text-base text-slate-700 leading-relaxed">Update ratings of selective movies.</p>
+<p class="text-base text-slate-700 leading-relaxed">Delete movies below a certain rating.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Query Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find all Sci-Fi movies released after 2010.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve movies of a specific actor.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Aggregation Task</h4>
+<p class="text-base text-slate-700 leading-relaxed">Calculate the top-rated genre:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.movies.aggregate([
+{ &quot;$unwind&quot;: &quot;$genres&quot; },
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$genres&quot;,
+&quot;avgRating&quot;: { &quot;$avg&quot;: &quot;$rating&quot; }
+}
+},
+{ &quot;$sort&quot;: { &quot;avgRating&quot;: -1 } }
+])</pre></div>
+      </article>
+      <article id="unit-23" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 23 of 26</span>
+          <a href="/mern-stack/module-3/part23.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">23. Gaming Leaderboard &amp; Player Stats Project</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Building a Game Analytics &amp; Ranking System</p>
+<p class="text-base text-slate-700 leading-relaxed">This project simulates a gaming leaderboard similar to PUBG, Free Fire, or Call of Duty.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">36.1 Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">The project includes:</p>
+<p class="text-base text-slate-700 leading-relaxed">Player statistics</p>
+<p class="text-base text-slate-700 leading-relaxed">Match history</p>
+<p class="text-base text-slate-700 leading-relaxed">Leaderboard calculations</p>
+<p class="text-base text-slate-700 leading-relaxed">Performance analytics</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">36.2 Example Document</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Players Collection</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;username&quot;: &quot;AceGamer&quot;,
+&quot;level&quot;: 42,
+&quot;kills&quot;: 287,
+&quot;matchesPlayed&quot;: 150,
+&quot;winRate&quot;: 18
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">36.3 Tasks</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">CRUD Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Insert 20 players.</p>
+<p class="text-base text-slate-700 leading-relaxed">Update kill counts for selected players.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Aggregation Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Top 10 Players by Kills</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.players.find().sort({ &quot;kills&quot;: -1 }).limit(10)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Average Player Win Rate</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.players.aggregate([
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: null,
+&quot;avgWinRate&quot;: { &quot;$avg&quot;: &quot;$winRate&quot; }
+}
+}
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Generate Leaderboard (Level + Kills)</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.players.aggregate([
+{
+&quot;$project&quot;: {
+&quot;username&quot;: 1,
+&quot;score&quot;: { &quot;$add&quot;: [&quot;$kills&quot;, { &quot;$multiply&quot;: [&quot;$level&quot;, 10] }] }
+}
+},
+{ &quot;$sort&quot;: { &quot;score&quot;: -1 } }
+])</pre></div>
+      </article>
+      <article id="unit-24" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 24 of 26</span>
+          <a href="/mern-stack/module-3/part24.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">24. Anime &amp; Cartoon Universe Data Modeling Project</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Advanced Data Modeling Across Characters, Episodes, and Worlds</p>
+<p class="text-base text-slate-700 leading-relaxed">This project teaches advanced schema design using anime/cartoon universes such as Naruto, Dragon Ball, Pokémon, or Marvel animations.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">37.1 Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">Collections include:</p>
+<p class="text-base text-slate-700 leading-relaxed">Characters</p>
+<p class="text-base text-slate-700 leading-relaxed">Episodes</p>
+<p class="text-base text-slate-700 leading-relaxed">Powers</p>
+<p class="text-base text-slate-700 leading-relaxed">Universe / Regions</p>
+<p class="text-base text-slate-700 leading-relaxed">Focus: relationships, embedding vs referencing, hierarchical structure.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">37.2 Example Data Model</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Characters Collection</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Naruto Uzumaki&quot;,
+&quot;anime&quot;: &quot;Naruto&quot;,
+&quot;powers&quot;: [&quot;Rasengan&quot;, &quot;Shadow Clone&quot;],
+&quot;rank&quot;: &quot;Hokage&quot;,
+&quot;episodes&quot;: [1, 2, 3, 450]
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Episodes Collection</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;_id&quot;: 450,
+&quot;title&quot;: &quot;Final Battle&quot;,
+&quot;season&quot;: 21,
+&quot;charactersAppeared&quot;: [&quot;Naruto Uzumaki&quot;, &quot;Sasuke Uchiha&quot;]
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">37.3 Tasks</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Modeling Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Decide which data to embed (e.g., powers).</p>
+<p class="text-base text-slate-700 leading-relaxed">Decide which data to reference (e.g., episodes).</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Query Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find all characters with a specific power.</p>
+<p class="text-base text-slate-700 leading-relaxed">Find all episodes a character appears in.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Aggregation Task</h4>
+<p class="text-base text-slate-700 leading-relaxed">Find the most frequently appearing character:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.episodes.aggregate([
+{ &quot;$unwind&quot;: &quot;$charactersAppeared&quot; },
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$charactersAppeared&quot;,
+&quot;appearances&quot;: { &quot;$sum&quot;: 1 }
+}
+},
+{ &quot;$sort&quot;: { &quot;appearances&quot;: -1 } }
+])</pre></div>
+      </article>
+      <article id="unit-25" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 25 of 26</span>
+          <a href="/mern-stack/module-3/part25.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">25. Social Media Mini-Database Project</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Modeling a Basic Social Media Platform</p>
+<p class="text-base text-slate-700 leading-relaxed">This project simulates a real social media system such as Instagram or Twitter.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">38.1 Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">Collections include:</p>
+<p class="text-base text-slate-700 leading-relaxed">Users</p>
+<p class="text-base text-slate-700 leading-relaxed">Posts</p>
+<p class="text-base text-slate-700 leading-relaxed">Comments</p>
+<p class="text-base text-slate-700 leading-relaxed">Likes</p>
+<p class="text-base text-slate-700 leading-relaxed">Followers</p>
+<p class="text-base text-slate-700 leading-relaxed">Focus: referencing, feed generation, and trending analytics.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">38.2 Example Schema</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Posts Collection</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;userId&quot;: 1,
+&quot;content&quot;: &quot;New post!&quot;,
+&quot;likes&quot;: 120,
+&quot;tags&quot;: [&quot;tech&quot;, &quot;coding&quot;],
+&quot;createdAt&quot;: ISODate()
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">38.3 Tasks</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">CRUD Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Add 50 new posts</p>
+<p class="text-base text-slate-700 leading-relaxed">Update likes for specific posts</p>
+<p class="text-base text-slate-700 leading-relaxed">Delete inappropriate posts</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Aggregation Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Trending Hashtags</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.posts.aggregate([
+{ &quot;$unwind&quot;: &quot;$tags&quot; },
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$tags&quot;,
+&quot;usageCount&quot;: { &quot;$sum&quot;: 1 }
+}
+},
+{ &quot;$sort&quot;: { &quot;usageCount&quot;: -1 } }
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Top Active Users</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.posts.aggregate([
+{ &quot;$group&quot;: { &quot;_id&quot;: &quot;$userId&quot;, &quot;totalPosts&quot;: { &quot;$sum&quot;: 1 } } },
+{ &quot;$sort&quot;: { &quot;totalPosts&quot;: -1 } }
+])</pre></div>
+      </article>
+      <article id="unit-26" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 26 of 26</span>
+          <a href="/mern-stack/module-3/part26.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">26. Sports Stats &amp; Match Analytics Project</h2>
+        <p class="text-base text-slate-700 leading-relaxed">Cricket/Football Match Analytics Using Aggregation</p>
+<p class="text-base text-slate-700 leading-relaxed">This project creates a sports analytics system similar to Cricbuzz or FIFA stats.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">39.1 Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">Collections include:</p>
+<p class="text-base text-slate-700 leading-relaxed">Match statistics</p>
+<p class="text-base text-slate-700 leading-relaxed">Players</p>
+<p class="text-base text-slate-700 leading-relaxed">Teams</p>
+<p class="text-base text-slate-700 leading-relaxed">Scorecards</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">39.2 Example Document</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Match Stats</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;matchId&quot;: 1001,
+&quot;team&quot;: &quot;India&quot;,
+&quot;runs&quot;: 320,
+&quot;wickets&quot;: 6,
+&quot;overs&quot;: 50,
+&quot;topScorer&quot;: &quot;Rohit Sharma&quot;
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">39.3 Tasks</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">CRUD Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Insert match records.</p>
+<p class="text-base text-slate-700 leading-relaxed">Update run totals.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Aggregation Tasks</h4>
+<p class="text-base text-slate-700 leading-relaxed">Highest Team Score</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.matches.aggregate([
+{ &quot;$sort&quot;: { &quot;runs&quot;: -1 } },
+{ &quot;$limit&quot;: 1 }
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Average Runs Per Match</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.matches.aggregate([
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: null,
+&quot;avgRuns&quot;: { &quot;$avg&quot;: &quot;$runs&quot; }
+}
+}
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Top Scorers</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.matches.aggregate([
+{
+&quot;$group&quot;: {
+&quot;_id&quot;: &quot;$topScorer&quot;,
+&quot;count&quot;: { &quot;$sum&quot;: 1 }
+}
+},
+{ &quot;$sort&quot;: { &quot;count&quot;: -1 } }
+])</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">PART 9 – Summary</h3>
+<p class="text-base text-slate-700 leading-relaxed">These projects strengthen understanding of:</p>
+<p class="text-base text-slate-700 leading-relaxed">CRUD operations</p>
+<p class="text-base text-slate-700 leading-relaxed">Complex queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Aggregation pipelines</p>
+<p class="text-base text-slate-700 leading-relaxed">Data modeling</p>
+<p class="text-base text-slate-700 leading-relaxed">Analytics and dashboard creation</p>
+<p class="text-base text-slate-700 leading-relaxed">Real-world use cases</p>
+<p class="text-base text-slate-700 leading-relaxed">They also prepare learners for real database work in industries such as entertainment, gaming, social media, and sports analytics.</p>
+      </article>
+  </main>
+  
+</body>
+</html>

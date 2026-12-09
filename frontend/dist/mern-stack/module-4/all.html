@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 04: Backend Foundations, Node.js &amp; Express.js - Complete Textbook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, h4, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/mern-stack/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm"><img src="/brainovision-logo.png" alt="Brainovision" class="h-8 rounded border border-sky-200 px-1" /><span>MERN Stack Home</span></a>
+      <a href="/mern-stack/module-4/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">Part 1 View &rarr;</a>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 3: Backend Engineering (ExpressJS Textbook Parts 1–3) &bull; Weeks 7–8</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 04: Backend Foundations, Node.js &amp; Express.js (9 Units)</h1>
+      <div class="flex flex-wrap gap-1.5"><a href="#unit-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">1. Introduction to Backend</a><a href="#unit-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">2. Understanding HTTP</a><a href="#unit-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">3. API Fundamentals</a><a href="#unit-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">4. What is Node.js?</a><a href="#unit-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">5. Working with npm</a><a href="#unit-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">6. JavaScript for Backend</a><a href="#unit-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">7. Introduction to Express.js</a><a href="#unit-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">8. Printing Output Using Express</a><a href="#unit-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">9. Middleware Essentials</a></div>
+    </div>
+    
+      <article id="unit-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 9</span>
+          <a href="/mern-stack/module-4/part1.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">1. Introduction to Backend</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.1 What is Backend?</h4>
+<p class="text-base text-slate-700 leading-relaxed">The backend is the part of a software application that runs on the server and handles all the logic, processing, data storage, and communication required to support the frontend.
+While the frontend focuses on user interface and user experience, the backend focuses on:</p>
+<p class="text-base text-slate-700 leading-relaxed">Data handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Application logic</p>
+<p class="text-base text-slate-700 leading-relaxed">Security and authentication</p>
+<p class="text-base text-slate-700 leading-relaxed">Database communication</p>
+<p class="text-base text-slate-700 leading-relaxed">Server-side processing</p>
+<p class="text-base text-slate-700 leading-relaxed">In simple terms, if the frontend is what users see, the backend is what makes everything work.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.2 Client–Server Architecture</h4>
+<p class="text-base text-slate-700 leading-relaxed">Client–Server Architecture is a model where:</p>
+<p class="text-base text-slate-700 leading-relaxed">The client is the user or the interface that sends a request (such as a browser or mobile app).</p>
+<p class="text-base text-slate-700 leading-relaxed">The server is a machine or system that processes the request and returns a response.</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic flow:</p>
+<p class="text-base text-slate-700 leading-relaxed">Client sends a request to the server.</p>
+<p class="text-base text-slate-700 leading-relaxed">Server receives the request, processes it, and may interact with a database.</p>
+<p class="text-base text-slate-700 leading-relaxed">Server sends a response back to the client.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+When a user enters a URL such as youtube.com, the browser (client) sends a request to YouTube’s servers. The server fetches the required data (videos, thumbnails, recommendations) and sends it back.</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.3 Request–Response Cycle</h4>
+<p class="text-base text-slate-700 leading-relaxed">Every interaction between a client and a server follows the HTTP request–response cycle.</p>
+<p class="text-base text-slate-700 leading-relaxed">The client sends an HTTP request.</p>
+<p class="text-base text-slate-700 leading-relaxed">The request contains method, URL, headers, and optional body.</p>
+<p class="text-base text-slate-700 leading-relaxed">The server processes the request.</p>
+<p class="text-base text-slate-700 leading-relaxed">The server returns an HTTP response with status code, headers, and body.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Client Request:
+GET /products</p>
+<p class="text-base text-slate-700 leading-relaxed">Server Response:
+200 OK
+[ { &quot;id&quot;: 1, &quot;name&quot;: &quot;Laptop&quot; }, { &quot;id&quot;: 2, &quot;name&quot;: &quot;Keyboard&quot; } ]</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.4 REST APIs and Endpoints</h4>
+<p class="text-base text-slate-700 leading-relaxed">REST (Representational State Transfer) is a set of guidelines for designing scalable and structured APIs.</p>
+<p class="text-base text-slate-700 leading-relaxed">A REST API allows clients to communicate with servers using standard HTTP methods.</p>
+<p class="text-base text-slate-700 leading-relaxed">An endpoint is a specific URL where the API is accessible.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example endpoints:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">GET /students</p>
+<p class="text-base text-slate-700 leading-relaxed">POST /login</p>
+<p class="text-base text-slate-700 leading-relaxed">DELETE /products/5</p>
+<p class="text-base text-slate-700 leading-relaxed">Each endpoint represents an action on a resource.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">Define backend in your own words.</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain the client–server architecture with an example.</p>
+<p class="text-base text-slate-700 leading-relaxed">Describe the request–response cycle.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a REST API?</p>
+<p class="text-base text-slate-700 leading-relaxed">Give two examples of API endpoints and their purposes.</p>
+      </article>
+      <article id="unit-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 9</span>
+          <a href="/mern-stack/module-4/part2.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">2. Understanding HTTP</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.1 HTTP Methods</h4>
+<p class="text-base text-slate-700 leading-relaxed">HTTP (HyperText Transfer Protocol) defines several methods. The most commonly used in backend development are:</p>
+<p class="text-base text-slate-700 leading-relaxed">GET – Retrieve data from the server</p>
+<p class="text-base text-slate-700 leading-relaxed">POST – Send new data to the server</p>
+<p class="text-base text-slate-700 leading-relaxed">PUT – Update existing data</p>
+<p class="text-base text-slate-700 leading-relaxed">DELETE – Remove data</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+GET /books → Returns all books
+POST /books → Creates a new book</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.2 Status Codes</h4>
+<p class="text-base text-slate-700 leading-relaxed">HTTP responses include status codes that indicate the result of the operation.</p>
+<p class="text-base text-slate-700 leading-relaxed">Common categories:</p>
+<p class="text-base text-slate-700 leading-relaxed">200–299 (Success)
+Example: 200 OK, 201 Created</p>
+<p class="text-base text-slate-700 leading-relaxed">400–499 (Client errors)
+Example: 400 Bad Request, 404 Not Found</p>
+<p class="text-base text-slate-700 leading-relaxed">500–599 (Server errors)
+Example: 500 Internal Server Error</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+If the client requests an item that does not exist:
+Response: 404 Not Found</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.3 Headers &amp; Body</h4>
+<p class="text-base text-slate-700 leading-relaxed">Every HTTP request and response contains:</p>
+<p class="text-base text-slate-700 leading-relaxed">Headers: Additional information such as content type, authorization token, or accepted formats.
+Example: Content-Type: application/json</p>
+<p class="text-base text-slate-700 leading-relaxed">Body: The actual data being sent (used mainly in POST, PUT).
+Example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;John Doe&quot;,
+&quot;age&quot;: 22
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.4 JSON for Web APIs</h4>
+<p class="text-base text-slate-700 leading-relaxed">JSON (JavaScript Object Notation) is the most widely used format for sending data over the web.</p>
+<p class="text-base text-slate-700 leading-relaxed">Reasons for using JSON:</p>
+<p class="text-base text-slate-700 leading-relaxed">Lightweight</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy to read</p>
+<p class="text-base text-slate-700 leading-relaxed">Supported by all programming languages</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy to integrate with JavaScript</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example JSON:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;course&quot;: &quot;Backend Development&quot;,
+&quot;duration&quot;: &quot;3 months&quot;
+}</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">List the four main HTTP methods and their purposes.</p>
+<p class="text-base text-slate-700 leading-relaxed">What does the status code 200 represent? What about 404?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain the difference between headers and body.</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is JSON preferred in web APIs?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a simple JSON object representing a student.</p>
+      </article>
+      <article id="unit-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 9</span>
+          <a href="/mern-stack/module-4/part3.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">3. API Fundamentals</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 What is an API?</h4>
+<p class="text-base text-slate-700 leading-relaxed">An API (Application Programming Interface) allows communication between two software systems.
+In backend development, APIs allow frontend applications or external systems to interact with server-side logic and databases.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+A weather application fetches current temperature using a weather API.</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 REST vs RESTful</h4>
+<p class="text-base text-slate-700 leading-relaxed">Both REST and RESTful refer to API design principles, but there is a distinction:</p>
+<p class="text-base text-slate-700 leading-relaxed">REST is the set of guidelines.</p>
+<p class="text-base text-slate-700 leading-relaxed">RESTful refers to APIs that correctly follow these guidelines.</p>
+<p class="text-base text-slate-700 leading-relaxed">A RESTful API:</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses proper HTTP methods</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses clear and meaningful endpoints</p>
+<p class="text-base text-slate-700 leading-relaxed">Is stateless</p>
+<p class="text-base text-slate-700 leading-relaxed">Sends responses in JSON format</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example of RESTful endpoint:
+GET /users/10</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Non-RESTful example:
+GET /getUserDetails?userId=10</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.3 What Makes an API “Good”?</h4>
+<p class="text-base text-slate-700 leading-relaxed">A good API should follow these qualities:</p>
+<p class="text-base text-slate-700 leading-relaxed">Consistency
+All endpoints follow a predictable pattern.</p>
+<p class="text-base text-slate-700 leading-relaxed">Clarity
+Endpoints are meaningful and easy to understand.
+Example: /students instead of /getAllStudentsFromDatabase</p>
+<p class="text-base text-slate-700 leading-relaxed">Proper error handling
+Detailed error messages and correct status codes.</p>
+<p class="text-base text-slate-700 leading-relaxed">Security
+Sensitive data is protected (authentication and validation).</p>
+<p class="text-base text-slate-700 leading-relaxed">Scalability
+API should support increasing traffic and load.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is an API?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain the difference between REST and RESTful.</p>
+<p class="text-base text-slate-700 leading-relaxed">Provide an example of a RESTful endpoint.</p>
+<p class="text-base text-slate-700 leading-relaxed">List three qualities of a good API.</p>
+<p class="text-base text-slate-700 leading-relaxed">Give one example of how APIs are used in daily life applications.</p>
+      </article>
+      <article id="unit-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 9</span>
+          <a href="/mern-stack/module-4/part4.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">4. What is Node.js?</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.1 Why Node.js for Backend Development</h4>
+<p class="text-base text-slate-700 leading-relaxed">Node.js is a JavaScript runtime that allows developers to run JavaScript outside the browser.
+It uses the V8 engine (the same engine used by Google Chrome) to execute JavaScript at high speed.</p>
+<p class="text-base text-slate-700 leading-relaxed">Reasons why Node.js is preferred for backend development:</p>
+<p class="text-base text-slate-700 leading-relaxed">JavaScript everywhere
+Developers can use the same language (JavaScript) for both frontend and backend.</p>
+<p class="text-base text-slate-700 leading-relaxed">High performance
+Node.js handles requests efficiently using non-blocking I/O.</p>
+<p class="text-base text-slate-700 leading-relaxed">Scalability
+Ideal for applications with high traffic such as chat apps, streaming platforms, e-commerce, and social networks.</p>
+<p class="text-base text-slate-700 leading-relaxed">Large ecosystem
+npm (Node Package Manager) provides thousands of reusable libraries.</p>
+<p class="text-base text-slate-700 leading-relaxed">Node.js helps developers build modern, fast, and scalable backend applications.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.2 Node.js for API Servers</h4>
+<p class="text-base text-slate-700 leading-relaxed">Node.js is widely used to build API servers for web and mobile applications.
+An API server built with Node.js can:</p>
+<p class="text-base text-slate-700 leading-relaxed">Handle thousands of concurrent requests</p>
+<p class="text-base text-slate-700 leading-relaxed">Process JSON efficiently</p>
+<p class="text-base text-slate-700 leading-relaxed">Connect to databases like MongoDB</p>
+<p class="text-base text-slate-700 leading-relaxed">Serve data to React, Angular, Flutter, iOS, Android, and more</p>
+<p class="text-base text-slate-700 leading-relaxed">Typical use cases:</p>
+<p class="text-base text-slate-700 leading-relaxed">REST APIs</p>
+<p class="text-base text-slate-700 leading-relaxed">Authentication systems</p>
+<p class="text-base text-slate-700 leading-relaxed">Payment gateways</p>
+<p class="text-base text-slate-700 leading-relaxed">Real-time communication (using WebSockets)</p>
+<p class="text-base text-slate-700 leading-relaxed">Node.js works exceptionally well for REST APIs because it is fast, lightweight, and easy to integrate with modern frontend frameworks.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.3 Installing Node &amp; npm</h4>
+<p class="text-base text-slate-700 leading-relaxed">To begin backend development with Node.js, installation is required.</p>
+<p class="text-base text-slate-700 leading-relaxed">Steps to install:</p>
+<p class="text-base text-slate-700 leading-relaxed">Visit the official Node.js website.</p>
+<p class="text-base text-slate-700 leading-relaxed">Download the LTS (Long-Term Support) version.</p>
+<p class="text-base text-slate-700 leading-relaxed">Install it using the recommended settings.</p>
+<p class="text-base text-slate-700 leading-relaxed">After installation:</p>
+<p class="text-base text-slate-700 leading-relaxed">node command becomes available for running JavaScript files.</p>
+<p class="text-base text-slate-700 leading-relaxed">npm (Node Package Manager) becomes available for managing packages.</p>
+<p class="text-base text-slate-700 leading-relaxed">Verification commands:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">node -v
+npm -v</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If both commands return version numbers, Node.js is successfully installed.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is Node.js?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is Node.js popular for backend development?</p>
+<p class="text-base text-slate-700 leading-relaxed">Give two examples of applications that commonly use Node.js.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is npm used for?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you check if Node.js is installed correctly?</p>
+      </article>
+      <article id="unit-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 9</span>
+          <a href="/mern-stack/module-4/part5.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">5. Working with npm</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.1 What Are Packages?</h4>
+<p class="text-base text-slate-700 leading-relaxed">Packages (or modules) are reusable pieces of code created by developers worldwide.
+Using packages saves development time and prevents rewriting common functionalities.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Examples:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">express (web framework)</p>
+<p class="text-base text-slate-700 leading-relaxed">mongoose (MongoDB integration)</p>
+<p class="text-base text-slate-700 leading-relaxed">nodemon (auto-restart server)</p>
+<p class="text-base text-slate-700 leading-relaxed">Packages can be installed directly using npm.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.2 package.json Explained</h4>
+<p class="text-base text-slate-700 leading-relaxed">package.json is the main configuration file for a Node.js project.
+It stores metadata such as:</p>
+<p class="text-base text-slate-700 leading-relaxed">Project name</p>
+<p class="text-base text-slate-700 leading-relaxed">Version</p>
+<p class="text-base text-slate-700 leading-relaxed">Scripts</p>
+<p class="text-base text-slate-700 leading-relaxed">Dependencies</p>
+<p class="text-base text-slate-700 leading-relaxed">Author information</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example package.json:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;backend-app&quot;,
+&quot;version&quot;: &quot;1.0.0&quot;,
+&quot;dependencies&quot;: {
+&quot;express&quot;: &quot;^4.18.2&quot;
+}
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This file is automatically created using:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm init -y</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.3 Installing &amp; Removing Packages</h4>
+<p class="text-base text-slate-700 leading-relaxed">To install a package:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install express</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">To install a package as a development dependency:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install nodemon --save-dev</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">To remove a package:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm uninstall express</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">When dependencies are added or removed, npm updates the package.json file automatically.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is a package in Node.js?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of package.json?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you create a package.json file?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write the command to install express.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write the command to uninstall a package.</p>
+      </article>
+      <article id="unit-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 9</span>
+          <a href="/mern-stack/module-4/part6.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">6. JavaScript for Backend</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 ES Modules (import/export)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Modern Node.js supports ES Modules, which allow a clean structure using import and export.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+math.js</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">export function add(a, b) {
+return a + b;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">index.js</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { add } from &quot;./math.js&quot;;
+console.log(add(2, 3));</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">To use ES Modules, add the following inside package.json:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;type&quot;: &quot;module&quot;
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 Folder Structure for Node Projects</h4>
+<p class="text-base text-slate-700 leading-relaxed">A recommended structure for small backend projects is:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">project/
+│   package.json
+│   server.js
+└── node_modules/</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">For medium/large applications (Express-based):</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">project/
+│   server.js
+│   package.json
+│   .env
+└── src/
+├── routes/
+├── controllers/
+├── models/
+└── config/</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This structure helps maintain clean and organized code.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.3 Running Node Applications</h4>
+<p class="text-base text-slate-700 leading-relaxed">A Node.js file can be executed with the command:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">node filename.js</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">server.js</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">console.log(&quot;Backend server is running&quot;);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Terminal:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">node server.js</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">For auto-reloading during development, nodemon is recommended:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install nodemon --save-dev</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Then run:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npx nodemon server.js</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What are ES Modules?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you enable ES Module support in Node.js?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is folder structure important in backend development?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you run a Node.js file?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is nodemon used for?</p>
+      </article>
+      <article id="unit-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 9</span>
+          <a href="/mern-stack/module-4/part7.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">7. Introduction to Express.js</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.1 What is Express?</h4>
+<p class="text-base text-slate-700 leading-relaxed">Express.js is a minimal, flexible, and widely-used web framework for Node.js. It provides tools to build backend servers and REST APIs efficiently.</p>
+<p class="text-base text-slate-700 leading-relaxed">Key characteristics:</p>
+<p class="text-base text-slate-700 leading-relaxed">Lightweight and fast</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy to understand</p>
+<p class="text-base text-slate-700 leading-relaxed">Highly customizable</p>
+<p class="text-base text-slate-700 leading-relaxed">Works perfectly with MongoDB, React, and other modern technologies</p>
+<p class="text-base text-slate-700 leading-relaxed">Provides routing, middleware support, HTTP utilities, and more</p>
+<p class="text-base text-slate-700 leading-relaxed">Express allows developers to handle requests, send responses, and structure backend code cleanly.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.2 Why Express Is Used Everywhere</h4>
+<p class="text-base text-slate-700 leading-relaxed">Express is the most popular Node.js framework due to:</p>
+<p class="text-base text-slate-700 leading-relaxed">Simplicity
+Developers can create a complete API server using very few lines of code.</p>
+<p class="text-base text-slate-700 leading-relaxed">Middleware architecture
+Express allows the addition of multiple layers (authentication, logging, validation).</p>
+<p class="text-base text-slate-700 leading-relaxed">Large ecosystem
+A huge collection of third-party middleware and packages exist for Express applications.</p>
+<p class="text-base text-slate-700 leading-relaxed">Flexibility
+Express does not enforce strict rules; developers can structure their projects as needed.</p>
+<p class="text-base text-slate-700 leading-relaxed">Industry usage
+Many modern web and mobile applications use Express as their backend.</p>
+<p class="text-base text-slate-700 leading-relaxed">Because of its speed and minimalism, Express is considered the default backend framework for Node.js developers.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.3 Installing Express</h4>
+<p class="text-base text-slate-700 leading-relaxed">Before installing Express, ensure Node.js and npm are installed.</p>
+<p class="text-base text-slate-700 leading-relaxed">To install Express in a project:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install express</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This adds Express to the project’s dependencies.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.4 Creating Your First Express Server</h4>
+<p class="text-base text-slate-700 leading-relaxed">Below is a simple Express server:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import express from &quot;express&quot;;
+const app = express();
+app.get(&quot;/&quot;, (req, res) =&gt; {
+res.send(&quot;Welcome to Express.js&quot;);
+});
+app.listen(5000, () =&gt; {
+console.log(&quot;Server is running on port 5000&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Explanation:</p>
+<p class="text-base text-slate-700 leading-relaxed">express() creates an application instance.</p>
+<p class="text-base text-slate-700 leading-relaxed">app.get() defines a route.</p>
+<p class="text-base text-slate-700 leading-relaxed">app.listen() starts the server and listens on port 5000.</p>
+<p class="text-base text-slate-700 leading-relaxed">When the server runs and the user opens http://localhost:5000, the browser displays:
+“Welcome to Express.js”.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">Define Express.js in your own words.</p>
+<p class="text-base text-slate-700 leading-relaxed">List two reasons why Express is widely used.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write the command to install Express.</p>
+<p class="text-base text-slate-700 leading-relaxed">What does app.listen() do?</p>
+<p class="text-base text-slate-700 leading-relaxed">What happens when a client visits http://localhost:5000/ in the example shown?</p>
+      </article>
+      <article id="unit-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 9</span>
+          <a href="/mern-stack/module-4/part8.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">8. Printing Output Using Express</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.1 app.listen()</h4>
+<p class="text-base text-slate-700 leading-relaxed">app.listen() tells the Express server to start running on a specific port.</p>
+<p class="text-base text-slate-700 leading-relaxed">Syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.listen(PORT, () =&gt; {
+console.log(&quot;Server running&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The callback function runs after the server starts.
+Port numbers can be 3000, 4000, 5000, etc.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.2 app.get() Basics</h4>
+<p class="text-base text-slate-700 leading-relaxed">app.get() is used to respond to HTTP GET requests.</p>
+<p class="text-base text-slate-700 leading-relaxed">Syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/route&quot;, (req, res) =&gt; {
+res.send(&quot;Response message&quot;);
+});</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/hello&quot;, (req, res) =&gt; {
+res.send(&quot;Hello World&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">When the user visits /hello, the server returns the message “Hello World”.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.3 Returning Text &amp; JSON Responses</h4>
+<p class="text-base text-slate-700 leading-relaxed">Express supports text and JSON responses.</p>
+<p class="text-base text-slate-700 leading-relaxed">Text Response Example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">res.send(&quot;Backend Course&quot;);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">JSON Response Example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">res.json({
+course: &quot;Backend Development&quot;,
+duration: &quot;3 months&quot;
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">res.send() is used for simple strings or buffers.
+res.json() ensures that the response is formatted as valid JSON.</p>
+<p class="text-base text-slate-700 leading-relaxed">These methods help the server communicate with frontend applications.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of app.listen()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a simple app.get() route that returns “Welcome Student”.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the difference between res.send() and res.json()?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the output type of res.json()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Which HTTP method does app.get() respond to?</p>
+      </article>
+      <article id="unit-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 9</span>
+          <a href="/mern-stack/module-4/part9.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">9. Middleware Essentials</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 What Is Middleware?</h4>
+<p class="text-base text-slate-700 leading-relaxed">Middleware is a function that runs between the request and response.
+Every request passes through middleware before reaching the final route handler.</p>
+<p class="text-base text-slate-700 leading-relaxed">Middleware can:</p>
+<p class="text-base text-slate-700 leading-relaxed">Read or modify the request</p>
+<p class="text-base text-slate-700 leading-relaxed">Validate data</p>
+<p class="text-base text-slate-700 leading-relaxed">Handle authentication</p>
+<p class="text-base text-slate-700 leading-relaxed">Log details</p>
+<p class="text-base text-slate-700 leading-relaxed">Process errors</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic middleware structure:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.use((req, res, next) =&gt; {
+console.log(&quot;Middleware executed&quot;);
+next();
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">next() forwards the request to the next middleware or route.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 express.json()</h4>
+<p class="text-base text-slate-700 leading-relaxed">express.json() is a built-in middleware used to parse JSON request bodies.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.use(express.json());</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Without this middleware, Express cannot read JSON data sent by the client.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example request body:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;John&quot;,
+&quot;age&quot;: 21
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This middleware makes req.body available inside routes.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.3 Request Logging</h4>
+<p class="text-base text-slate-700 leading-relaxed">Logging is essential for monitoring requests.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example middleware:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.use((req, res, next) =&gt; {
+console.log(req.method, req.url);
+next();
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Output example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">GET /users
+POST /login</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This helps developers track activity on the server.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.4 Error Handling Basics</h4>
+<p class="text-base text-slate-700 leading-relaxed">Express provides special error-handling middleware.</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.use((err, req, res, next) =&gt; {
+res.status(500).json({ message: &quot;Server error&quot; });
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Key points:</p>
+<p class="text-base text-slate-700 leading-relaxed">Error middleware has four parameters (err, req, res, next).</p>
+<p class="text-base text-slate-700 leading-relaxed">It catches errors from routes or other middleware.</p>
+<p class="text-base text-slate-700 leading-relaxed">It provides structured error responses.</p>
+<p class="text-base text-slate-700 leading-relaxed">Proper error handling makes APIs reliable and easier to debug.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is middleware?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is express.json() important?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a middleware that logs request method and URL.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the role of next() inside middleware?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is special about Express error-handling middleware?</p>
+      </article>
+  </main>
+  
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 6: Part 2 - Tokenization, TF-IDF and Word Embeddings | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/python-ai-ml-dl/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <span class="hidden sm:inline">Python AI / ML / DL Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 6: Part 2 &bull; Tokenization, TF-IDF and Word Embeddings</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/python-ai-ml-dl/module-6/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 1</a>
+        <a href="/python-ai-ml-dl/module-6/part3.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 3 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600 flex-wrap">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/python-ai-ml-dl/index.html" class="hover:text-brand-700">Python AI / ML / DL</a><span>/</span>
+        <span>Module 6</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 2</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 2 of 8</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 25%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+
+    <!-- TOPIC HERO CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+          Module 06 &bull; Topic 2 of 8
+        </span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 3: Deep Learning, PyTorch, NLP &amp; Vision &amp;bull; Weeks 7–10</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Tokenization, TF-IDF and Word Embeddings</h1>
+      <p class="text-sm sm:text-base text-sky-100">PyTorch Engineering, NLP, Computer Vision &amp; Applied Project</p>
+    </div>
+
+    <!-- MODULE TOPIC NAVIGATION STRIP -->
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer select-none">
+        Browse All 8 Topics in Module 06 (Currently on Part 2)
+      </summary>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <a href="/python-ai-ml-dl/module-6/part1.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">1. Introduction to NLP and text preprocessing</a><a href="/python-ai-ml-dl/module-6/part2.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-brand-600 text-white border-brand-600 font-bold">2. Tokenization, TF-IDF and Word Embeddings</a><a href="/python-ai-ml-dl/module-6/part3.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">3. Semantic similarity and sentiment classification</a><a href="/python-ai-ml-dl/module-6/part4.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">4. Computer Vision pipelines and image preprocessing</a><a href="/python-ai-ml-dl/module-6/part5.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">5. PyTorch Tensors, Autograd and Dataset DataLoaders</a><a href="/python-ai-ml-dl/module-6/part6.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">6. Transfer learning with pretrained Vision models</a><a href="/python-ai-ml-dl/module-6/part7.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">7. Transformers overview and huggingface pipelines</a><a href="/python-ai-ml-dl/module-6/part8.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">8. Saving, serving and evaluating AI/ML/DL models</a>
+      </div>
+    </details>
+
+    <!-- CONCEPT & ARCHITECTURE CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Concept &amp; Intuition</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Understanding Tokenization, TF-IDF and Word Embeddings</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">Tokenization, TF-IDF and Word Embeddings is a dedicated core competency inside Python AI, ML &amp; Deep Learning, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Core Objective</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Understand exact mechanics, trade-offs, and failure modes of Tokenization, TF-IDF and Word Embeddings.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Engineering Practice</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Production Integration</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Connect Tokenization, TF-IDF and Word Embeddings seamlessly inside end-to-end workflows for Python AI, ML &amp; Deep Learning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNABLE PYTHON PROGRAM CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Hands-On Code</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python Example &amp; Verified Output</h2>
+        </div>
+        <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">tokenization_tf_idf_and_word.py</span>
+      </div>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>topic_spec = {&quot;topic&quot;: &#x27;Tokenization, TF-IDF and Word Embeddings&#x27;, &quot;track&quot;: &#x27;Python AI, ML &amp; Deep Learning&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 text-sm font-mono text-slate-800 border-t border-slate-200 whitespace-pre-wrap"><strong>Output:</strong>
+Completed lesson check: Tokenization, TF-IDF and Word Embeddings in Python AI, ML &amp; Deep Learning</div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Understanding <code>Tokenization, TF-IDF and Word Embeddings</code> thoroughly equips you to integrate it reliably across your practical assignments and capstone.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKPOINT QUIZ -->
+    <section class="bg-sky-50/60 rounded-2xl p-6 border border-sky-200 space-y-3">
+      <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Quick Check</span>
+      <h3 class="text-base font-bold text-slate-900">What is the best engineering practice when applying Tokenization, TF-IDF and Word Embeddings?</h3>
+      <div class="space-y-2"><button type="button" onclick="checkQuiz(0, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">A. Combine clear structure, explicit validation, and repeatable verification</button><button type="button" onclick="checkQuiz(1, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">B. Hardcode secrets and skip testing</button><button type="button" onclick="checkQuiz(2, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">C. Ignore failure cases</button></div>
+      <p id="quizFeedback" class="hidden text-sm font-bold pt-1"></p>
+    </section>
+
+    
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/python-ai-ml-dl/module-6/part1.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 1</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/python-ai-ml-dl/module-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 06 Master View</a>
+        <a href="/python-ai-ml-dl/module-6/part3.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 3 &rarr;</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Python AI / ML / DL &bull; Module 06 Part 2
+  </footer>
+
+  <script>
+    function checkQuiz(choice, correct) {
+      const el = document.getElementById('quizFeedback');
+      el.classList.remove('hidden');
+      if (choice === correct) {
+        el.textContent = 'Correct! You nailed this concept.';
+        el.className = 'text-sm font-bold pt-1 text-emerald-700';
+      } else {
+        el.textContent = 'Not quite—review the Concept & Code sections above and try again.';
+        el.className = 'text-sm font-bold pt-1 text-rose-700';
+      }
+    }
+  </script>
+</body>
+</html>

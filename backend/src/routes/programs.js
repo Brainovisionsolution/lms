@@ -23,6 +23,8 @@ export function formatProgram(p, modules = []) {
     category: p.category,
     badge: p.badge,
     isLocked: Boolean(p.is_locked),
+    isArchived: Boolean(p.is_archived),
+    isPublished: p.is_published === undefined ? true : Boolean(p.is_published),
     duration: p.duration,
     level: p.level,
     rating: Number(p.rating),
@@ -50,10 +52,14 @@ export function formatProgram(p, modules = []) {
 }
 
 // Public: List all programs + modules from MySQL
-router.get('/', async (_req, res) => {
+router.get('/', async (req, res) => {
   try {
     const db = getPool();
-    const [programs] = await db.query('SELECT * FROM programs ORDER BY sort_order ASC, created_at ASC');
+    const includeAll = req.query.includeAll === '1' || req.query.includeAll === 'true';
+    const whereClause = includeAll
+      ? ''
+      : 'WHERE COALESCE(is_archived, 0) = 0 AND COALESCE(is_published, 1) = 1';
+    const [programs] = await db.query(`SELECT * FROM programs ${whereClause} ORDER BY sort_order ASC, created_at ASC`);
     const [modules] = await db.query('SELECT * FROM program_modules ORDER BY sort_order ASC, id ASC');
 
     const byProg = {};
@@ -192,9 +198,54 @@ router.put('/:id', requireAuth, requireAdmin, async (req, res) => {
 });
 
 // Admin: Delete program
+// Admin: Archive / Unarchive program safely (preserves student history)
+router.patch('/:id/archive', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const db = getPool();
+    const val = req.body?.isArchived ? 1 : 0;
+    await db.query('UPDATE programs SET is_archived = ? WHERE id = ?', [val, req.params.id]);
+    res.json({ message: val ? 'Program archived safely (student history kept).' : 'Program restored from archive.', isArchived: Boolean(val) });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update archive status.' });
+  }
+});
+
+// Admin: Publish / Unpublish program
+router.patch('/:id/publish', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const db = getPool();
+    const val = req.body?.isPublished ? 1 : 0;
+    await db.query('UPDATE programs SET is_published = ? WHERE id = ?', [val, req.params.id]);
+    res.json({ message: val ? 'Program published to catalog.' : 'Program unpublished from public view.', isPublished: Boolean(val) });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update publish visibility.' });
+  }
+});
+
+// Admin: Reorder modules cleanly
+router.put('/:id/modules/reorder', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const orderedIds = Array.isArray(req.body?.moduleIds) ? req.body.moduleIds : [];
+    const db = getPool();
+    for (let i = 0; i < orderedIds.length; i += 1) {
+      await db.query('UPDATE program_modules SET sort_order = ? WHERE id = ? AND program_id = ?', [i + 1, orderedIds[i], req.params.id]);
+    }
+    res.json({ message: 'Modules reordered.' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to reorder modules.' });
+  }
+});
+
+// Admin: Delete program (blocks accidental deletion if active enrollments exist unless force=1)
 router.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
   try {
     const db = getPool();
+    const [enr] = await db.query('SELECT COUNT(*) AS cnt FROM enrollments WHERE program_id = ?', [req.params.id]);
+    if (enr[0].cnt > 0 && req.query.force !== '1') {
+      return res.status(409).json({
+        error: `This course has ${enr[0].cnt} student enrollments. Archive it instead to preserve student records, or pass force=1.`
+      });
+    }
     await db.query('DELETE FROM programs WHERE id = ?', [req.params.id]);
     res.json({ message: 'Program deleted successfully.' });
   } catch (err) {

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Python for Data Science | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span, button { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 border border-sky-200" />
+        <div>
+          <div class="text-xs font-bold text-blue-700 uppercase">Brainovision LMS</div>
+          <div class="text-base sm:text-lg font-bold text-slate-900">Python Data Science</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/" class="text-slate-600 hover:text-blue-700 font-medium hidden sm:inline">Main LMS</a>
+        <a href="/python-ds/module-1/part1.html" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Start Module 01 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+    <section class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-800 rounded-3xl p-8 sm:p-10 text-white shadow-lg space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+        6 Modules &bull; 59 Dedicated Topic Files &bull; 8 Weeks (80 Hours)
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Python for Data Science</h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">Master end-to-end Data Science using Python: clean data structures, descriptive &amp; inferential statistics, high-speed NumPy array computing, Pandas DataFrame manipulation, Matplotlib &amp; Seaborn visual storytelling, outlier/bias auditing, and predictive ML pipelines.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/python-ds/module-1/part1.html" class="px-6 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm shadow">Start Module 01: Part 1 &rarr;</a>
+        <a href="#modules" class="px-6 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-semibold text-sm">Browse All 6 Modules</a>
+      </div>
+    </section>
+
+    <section id="modules" class="space-y-6">
+      <div class="flex flex-wrap gap-2"><button type="button" data-phase="all" onclick="selectPhase('all')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white">All (6)</button><button type="button" data-phase="1" onclick="selectPhase('1')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 1: Python &amp; Statistical Foundations</button><button type="button" data-phase="2" onclick="selectPhase('2')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 2: NumPy &amp; Pandas Data Wrangling</button><button type="button" data-phase="3" onclick="selectPhase('3')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 3: EDA</button></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 01 &bull; 8 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Core Python &amp; Data Structures for Data Science</h3>
+            <p class="text-sm text-slate-600">Master essential Python syntax, collections, functions and file I/O tailored for analytical workflows.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/python-ds/module-1/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Data Science Python setup (Jupyter &amp; VS Code)</a><a href="/python-ds/module-1/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Variables, numeric &amp; string data types</a><a href="/python-ds/module-1/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Conditional statements and loops</a><a href="/python-ds/module-1/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Lists, tuples, sets and dictionaries</a><a href="/python-ds/module-1/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Functions, lambda, map and filter</a><a href="/python-ds/module-1/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. List and dictionary comprehensions</a><div class="text-xs font-bold text-blue-700 mt-1">+ 2 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a multi-format sales CSV &amp; JSON aggregator using pure Python collections and comprehensions.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/python-ds/module-1/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/python-ds/module-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Parts</a>
+          </div>
+        </article>
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 02 &bull; 20 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Mathematics, Statistics and Data Foundations</h3>
+            <p class="text-sm text-slate-600">Understand the mathematical concepts behind AI without requiring advanced mathematical expertise.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/python-ds/module-2/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Scalars, vectors, matrices and tensors</a><a href="/python-ds/module-2/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Matrix multiplication</a><a href="/python-ds/module-2/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Dot product</a><a href="/python-ds/module-2/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Vector magnitude and normalization</a><a href="/python-ds/module-2/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Euclidean distance</a><a href="/python-ds/module-2/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Cosine similarity</a><div class="text-xs font-bold text-blue-700 mt-1">+ 14 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a vector similarity engine using NumPy and analyze a real-world dataset.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/python-ds/module-2/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/python-ds/module-2/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 20 Parts</a>
+          </div>
+        </article>
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 03 &bull; 8 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">NumPy for High-Performance Numerical Computing</h3>
+            <p class="text-sm text-slate-600">Perform vectorized array computations, broadcasting and matrix math efficiently using NumPy.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/python-ds/module-3/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. NumPy arrays vs Python lists</a><a href="/python-ds/module-3/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Creating 1D, 2D and nD arrays</a><a href="/python-ds/module-3/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Array indexing, slicing and boolean masking</a><a href="/python-ds/module-3/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Vectorized math and universal functions (ufuncs)</a><a href="/python-ds/module-3/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Broadcasting rules in NumPy</a><a href="/python-ds/module-3/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Aggregations, axis operations and reshaping</a><div class="text-xs font-bold text-blue-700 mt-1">+ 2 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Implement a financial portfolio return &amp; covariance calculator with vectorized NumPy arrays.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/python-ds/module-3/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/python-ds/module-3/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Parts</a>
+          </div>
+        </article>
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 04 &bull; 8 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Pandas for Data Wrangling &amp; Manipulation</h3>
+            <p class="text-sm text-slate-600">Clean, filter, reshape, aggregate and join messy tabular datasets using Pandas DataFrames.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/python-ds/module-4/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Pandas Series and DataFrame anatomy</a><a href="/python-ds/module-4/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Reading CSV, Excel, JSON and SQL tables</a><a href="/python-ds/module-4/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Inspecting, selecting, loc and iloc filtering</a><a href="/python-ds/module-4/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Handling missing values (NaN) and duplicates</a><a href="/python-ds/module-4/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Applying custom transformations (.apply / .map)</a><a href="/python-ds/module-4/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. GroupBy, split-apply-combine &amp; pivot tables</a><div class="text-xs font-bold text-blue-700 mt-1">+ 2 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Clean a multi-table e-commerce customer &amp; order dataset and generate monthly KPI summaries.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/python-ds/module-4/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/python-ds/module-4/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Parts</a>
+          </div>
+        </article>
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 05 &bull; 7 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Exploratory Data Analysis (EDA) &amp; Data Visualization</h3>
+            <p class="text-sm text-slate-600">Uncover trends, correlations, outliers and visual insights while guarding against dataset bias.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/python-ds/module-5/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Structured EDA workflow and data profiling</a><a href="/python-ds/module-5/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Outlier detection with IQR and Z-score</a><a href="/python-ds/module-5/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Correlation vs causation and covariance matrices</a><a href="/python-ds/module-5/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Matplotlib fundamentals (Line, Bar, Scatter plots)</a><a href="/python-ds/module-5/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Seaborn distributions (Histograms, Boxplots, Heatmaps)</a><a href="/python-ds/module-5/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Feature scaling and categorical encoding</a><div class="text-xs font-bold text-blue-700 mt-1">+ 1 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Produce a complete visual EDA notebook with univariate, bivariate and correlation heatmaps.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/python-ds/module-5/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/python-ds/module-5/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 7 Parts</a>
+          </div>
+        </article>
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 06 &bull; 8 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Predictive Analytics, Scikit-Learn &amp; Data Science Capstone</h3>
+            <p class="text-sm text-slate-600">Bridge cleaned datasets into predictive regression, classification, clustering and business dashboards.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/python-ds/module-6/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Train, validation and test dataset splitting</a><a href="/python-ds/module-6/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Linear regression for continuous forecasting</a><a href="/python-ds/module-6/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Logistic regression and classification baselines</a><a href="/python-ds/module-6/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Decision trees, Random Forests &amp; K-Means clustering</a><a href="/python-ds/module-6/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Evaluating with RMSE, R2, Precision, Recall &amp; F1</a><a href="/python-ds/module-6/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Scikit-learn pipelines and model export</a><div class="text-xs font-bold text-blue-700 mt-1">+ 2 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build and evaluate an end-to-end house-price prediction and customer segmentation pipeline.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/python-ds/module-6/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/python-ds/module-6/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Parts</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
+    Brainovision Solutions India Pvt. Ltd. &bull; Python for Data Science
+  </footer>
+
+  <script>
+    function selectPhase(phase) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b.dataset.phase === String(phase);
+        b.className = active
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50';
+      });
+      document.querySelectorAll('.module-card').forEach(c => {
+        c.classList.toggle('hidden', String(phase) !== 'all' && c.dataset.phase !== String(phase));
+      });
+    }
+  </script>
+</body>
+</html>

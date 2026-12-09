@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Natural Language Processing and Embeddings - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-6/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-7/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 07 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 2: Machine Learning, Deep Learning and NLP &amp;bull; Weeks 4–6</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 06: Natural Language Processing and Embeddings (22 Topics)</h1>
+      <p class="text-sm text-slate-700">Understand how computers represent, process and interpret human language.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Introduction to NLP</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Text cleaning and normalization</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Tokenization</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Stop words</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Stemming and lemmatization</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Bag of Words</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. N-grams</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. TF-IDF</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Word2Vec</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. GloVe and FastText</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Word embeddings</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Sentence embeddings</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Contextual embeddings</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Semantic similarity</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Named Entity Recognition</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Sentiment analysis</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Language modelling</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Next-word prediction</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Sequence-to-sequence architecture</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Encoder-decoder architecture</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Limitations of traditional NLP</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Introduction to attention mechanisms</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 22</span>
+            <a href="/agentic-ai/module-6/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Introduction to NLP</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Introduction to NLP translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Introduction to NLP&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Introduction to NLP -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 22</span>
+            <a href="/agentic-ai/module-6/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Text cleaning and normalization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Text cleaning removes punctuation noise, HTML tags, URLs, extra spaces, and inconsistent letter casing (Hello!!!! -&gt; hello) so models never treat capitalized or noisy variants as unrelated words.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Case Normalization:</strong> text.lower() collapses &#x27;Python&#x27;, &#x27;PYTHON&#x27;, and &#x27;python&#x27; into one token.</li><li><strong>Regex Punctuation Strip:</strong> re.sub(r&#x27;[^\w\s]&#x27;, &#x27;&#x27;, text) cleanly removes symbols, hashtags, and repeated exclamation marks.</li><li><strong>Whitespace Collapse:</strong> &#x27; &#x27;.join(text.split()) turns messy newlines/tabs into clean single spaces.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import re
+raw = &quot;Hello!!!!   This is an AMAZING #NLP day in 2026!!!&quot;
+cleaned = re.sub(r&quot;[^\w\s]&quot;, &quot;&quot;, raw.lower())
+normalized = &quot; &quot;.join(cleaned.split())
+print(&quot;Normalized:&quot;, normalized)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Normalized: hello this is an amazing nlp day in 2026</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 22</span>
+            <a href="/agentic-ai/module-6/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Tokenization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Tokenization splits continuous text strings into discrete machine-readable chunks (words, characters, sentences, or BPE subwords) that map to vocabulary IDs.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Word &amp; Sentence Tokens:</strong> text.split() vs punctuation splits; sentence splitting powers RAG PDF chunking.</li><li><strong>Subword (BPE / WordPiece):</strong> Breaks rare words like &#x27;unbelievable&#x27; -&gt; [&#x27;un&#x27;, &#x27;believ&#x27;, &#x27;able&#x27;]—used by GPT, Gemini &amp; Claude.</li><li><strong>Special Tokens:</strong> [CLS], [SEP], [PAD], &lt;s&gt;, &lt;/s&gt; mark batch padding &amp; turn boundaries cleanly.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">text = &quot;I love unbelievable AI agents!&quot;
+words = text.split()
+subwords = [w if len(w) &lt;= 6 else f&quot;{w[:3]}+{w[3:6]}+{w[6:]}&quot; for w in words]
+print(&quot;Word tokens:&quot;, words)
+print(&quot;Subword sim:&quot;, subwords)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Word tokens: [&#x27;I&#x27;, &#x27;love&#x27;, &#x27;unbelievable&#x27;, &#x27;AI&#x27;, &#x27;agents!&#x27;]
+Subword sim: [&#x27;I&#x27;, &#x27;love&#x27;, &#x27;unb+eli+evable&#x27;, &#x27;AI&#x27;, &#x27;age+nts+!&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 22</span>
+            <a href="/agentic-ai/module-6/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Stop words</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Stop words are high-frequency grammatical glue words (&#x27;the&#x27;, &#x27;is&#x27;, &#x27;an&#x27;, &#x27;and&#x27;, &#x27;for&#x27;) often removed in classic keyword search or topic clustering to highlight distinctive content words.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Space &amp; Noise Reduction:</strong> Dropping common glue words shrinks BoW/TF-IDF matrices by 30%–50%.</li><li><strong>Negation Safety Trap!:</strong> NEVER blindly remove &#x27;not&#x27;, &#x27;no&#x27;, or &#x27;never&#x27; in Sentiment Analysis (&#x27;not happy&#x27; -&gt; &#x27;happy&#x27;!).</li><li><strong>Modern LLMs:</strong> Transformers retain stopwords because self-attention relies on grammatical prepositions &amp; negation.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">stops = {&quot;the&quot;, &quot;is&quot;, &quot;an&quot;, &quot;a&quot;, &quot;for&quot;, &quot;this&quot;, &quot;in&quot;, &quot;and&quot;}
+words = &quot;this is not bad for an nlp project&quot;.split()
+safe_filtered = [w for w in words if w not in stops]
+print(&quot;Negation-safe words:&quot;, safe_filtered)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Negation-safe words: [&#x27;not&#x27;, &#x27;bad&#x27;, &#x27;nlp&#x27;, &#x27;project&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 22</span>
+            <a href="/agentic-ai/module-6/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Stemming and lemmatization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Both Stemming and Lemmatization reduce inflected words (&#x27;studies&#x27;, &#x27;running&#x27;) to a base root, trading speed vs dictionary accuracy.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Stemming (Fast Rule Cut):</strong> Chops suffixes via fixed heuristics (Porter Stemmer): &#x27;studies&#x27; -&gt; &#x27;studi&#x27; (can create non-words!).</li><li><strong>Lemmatization (Dictionary Root):</strong> Looks up valid dictionary roots &amp; grammar roles: &#x27;studies&#x27; -&gt; &#x27;study&#x27;, &#x27;better&#x27; -&gt; &#x27;good&#x27;, &#x27;went&#x27; -&gt; &#x27;go&#x27;.</li><li><strong>When to Pick Which:</strong> Stemming for ultra-fast search indexing; Lemmatization for chatbots, analytics &amp; legal/medical NLP.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">words = [&quot;studies&quot;, &quot;running&quot;, &quot;better&quot;, &quot;caring&quot;]
+stem = {&quot;studies&quot;: &quot;studi&quot;, &quot;running&quot;: &quot;run&quot;, &quot;better&quot;: &quot;better&quot;, &quot;caring&quot;: &quot;car&quot;}
+lemma = {&quot;studies&quot;: &quot;study&quot;, &quot;running&quot;: &quot;run&quot;, &quot;better&quot;: &quot;good&quot;, &quot;caring&quot;: &quot;care&quot;}
+for w in words:
+    print(f&quot;{w:8} -&gt; Stem: {stem[w]:7} | Lemma: {lemma[w]}&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> studies  -&gt; Stem: studi   | Lemma: study
+running  -&gt; Stem: run     | Lemma: run
+better   -&gt; Stem: better  | Lemma: good
+caring   -&gt; Stem: car     | Lemma: care</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 22</span>
+            <a href="/agentic-ai/module-6/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Bag of Words</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Bag of Words translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Bag of Words&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Bag of Words -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 22</span>
+            <a href="/agentic-ai/module-6/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. N-grams</h2>
+          <p class="text-base text-slate-700 leading-relaxed">N-grams translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;N-grams&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> N-grams -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 22</span>
+            <a href="/agentic-ai/module-6/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. TF-IDF</h2>
+          <p class="text-base text-slate-700 leading-relaxed">TF-IDF (Term Frequency x Inverse Document Frequency) converts documents into vectors that boost rare, topic-defining keywords while down-weighting words appearing across every document.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>TF (Term Frequency):</strong> How often word t appears inside this specific document.</li><li><strong>IDF (Inverse Doc Frequency):</strong> log(TotalDocs / DocsContainingWord) — penalizes generic words like &#x27;the&#x27; or &#x27;report&#x27;.</li><li><strong>Hybrid RAG Partner:</strong> Combines cleanly with dense vector search for exact acronym/product-code retrieval (BM25/TF-IDF)!</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+docs = [[&quot;ai&quot;, &quot;python&quot;], [&quot;ai&quot;, &quot;agents&quot;], [&quot;ai&quot;, &quot;data&quot;]]
+def idf(word):
+    df = sum(1 for d in docs if word in d)
+    return round(math.log((len(docs) + 1) / (df + 1)) + 1, 3)
+
+print(&quot;IDF(&#x27;ai&#x27; in all 3 docs):&quot;, idf(&quot;ai&quot;))
+print(&quot;IDF(&#x27;agents&#x27; rare):&quot;, idf(&quot;agents&quot;))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> IDF(&#x27;ai&#x27; in all 3 docs): 1.0
+IDF(&#x27;agents&#x27; rare): 1.693</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 22</span>
+            <a href="/agentic-ai/module-6/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Word2Vec</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Word2Vec translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Word2Vec&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Word2Vec -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 22</span>
+            <a href="/agentic-ai/module-6/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. GloVe and FastText</h2>
+          <p class="text-base text-slate-700 leading-relaxed">GloVe and FastText translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;GloVe and FastText&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> GloVe and FastText -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 22</span>
+            <a href="/agentic-ai/module-6/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Word embeddings</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Word Embeddings encode words into dense floating-point vectors (e.g., 300–1536 numbers) learned by neural networks so semantically similar concepts live close together in vector space.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Semantic Geometry:</strong> Synonyms like &#x27;laptop&#x27; and &#x27;computer&#x27; share near-1.0 Cosine Similarity unlike BoW/TF-IDF.</li><li><strong>Vector Arithmetic:</strong> Famous analogy relation: Vector(&#x27;King&#x27;) - Vector(&#x27;Man&#x27;) + Vector(&#x27;Woman&#x27;) ≈ Vector(&#x27;Queen&#x27;).</li><li><strong>Foundation for Vector DBs:</strong> Text embeddings power Pinecone, ChromaDB, Qdrant, and FAISS semantic search!</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+vecs = {&quot;king&quot;: [0.95, 0.85, 0.70], &quot;queen&quot;: [0.94, 0.84, 0.71], &quot;apple&quot;: [0.15, 0.88, 0.10]}
+def cos(a, b): return sum(x*y for x,y in zip(a,b)) / (math.sqrt(sum(x*x for x in a))*math.sqrt(sum(y*y for y in b)))
+print(&quot;king vs queen:&quot;, round(cos(vecs[&quot;king&quot;], vecs[&quot;queen&quot;]), 4))
+print(&quot;king vs apple:&quot;, round(cos(vecs[&quot;king&quot;], vecs[&quot;apple&quot;]), 4))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> king vs queen: 0.9999
+king vs apple: 0.7352</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 22</span>
+            <a href="/agentic-ai/module-6/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Sentence embeddings</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Sentence embeddings translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Sentence embeddings&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Sentence embeddings -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 22</span>
+            <a href="/agentic-ai/module-6/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Contextual embeddings</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Contextual embeddings translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Contextual embeddings&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Contextual embeddings -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 22</span>
+            <a href="/agentic-ai/module-6/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Semantic similarity</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Semantic similarity translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Semantic similarity&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Semantic similarity -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 22</span>
+            <a href="/agentic-ai/module-6/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Named Entity Recognition</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Named Entity Recognition translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Named Entity Recognition&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Named Entity Recognition -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 22</span>
+            <a href="/agentic-ai/module-6/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Sentiment analysis</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Sentiment analysis translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Sentiment analysis&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Sentiment analysis -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 22</span>
+            <a href="/agentic-ai/module-6/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Language modelling</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Language modelling translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Language modelling&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Language modelling -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 22</span>
+            <a href="/agentic-ai/module-6/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Next-word prediction</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Next-word prediction translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Next-word prediction&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Next-word prediction -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 22</span>
+            <a href="/agentic-ai/module-6/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Sequence-to-sequence architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Sequence-to-sequence architecture translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Sequence-to-sequence architecture&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Sequence-to-sequence architecture -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 22</span>
+            <a href="/agentic-ai/module-6/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Encoder-decoder architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Encoder-decoder architecture translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Encoder-decoder architecture&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Encoder-decoder architecture -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 22</span>
+            <a href="/agentic-ai/module-6/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Limitations of traditional NLP</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Limitations of traditional NLP translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Limitations of traditional NLP&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Limitations of traditional NLP -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 22</span>
+            <a href="/agentic-ai/module-6/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Introduction to attention mechanisms</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Introduction to attention mechanisms translates unstructured human sentences into structured linguistic tags or dense numerical coordinates so software can compare semantic meaning, extract entities, and model context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Words to Meaning:</strong> Modern contextual embeddings distinguish meanings like &#x27;bank account&#x27; vs &#x27;river bank&#x27; dynamically.</li><li><strong>Sequence Context:</strong> Predicting the next token or encoding sentences captures grammar, tone, and factual relationships.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Directly enables high-recall semantic retrieval, entity extraction, and LLM input understanding in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">sentence = &quot;Natural Language Processing enables semantic search cleanly&quot;
+words = sentence.lower().split()
+bigrams = [(words[i], words[i+1]) for i in range(len(words)-1)]
+print(&#x27;Introduction to attention mechanisms&#x27;, &quot;-&gt; Sample bigrams:&quot;, bigrams[:3])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Introduction to attention mechanisms -&gt; Sample bigrams: [(&#x27;natural&#x27;, &#x27;language&#x27;), (&#x27;language&#x27;, &#x27;processing&#x27;), (&#x27;processing&#x27;, &#x27;enables&#x27;)]</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-5/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-7/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 07 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,217 +1,167 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/brainovision-logo.png" />
-  <title>MERN Stack Web Engineering | Brainovision LMS</title>
-<script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
-              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
-            }
-          },
-          fontFamily: {
-            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html { font-size: 18px; }
-    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
-    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
-  </style>
+  <title>Full Stack Web Development with MERN | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }</style>
 </head>
-<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
-
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 group">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 py-0.5 border border-sky-200 shadow-sm" />
-        <div class="leading-tight">
-          <div class="text-sm font-semibold text-brand-700 uppercase tracking-wider">Brainovision LMS</div>
-          <div class="text-lg sm:text-xl font-heading font-bold text-slate-900">MERN Stack Course</div>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-10 rounded-lg px-1.5 border border-sky-200" />
+        <div>
+          <div class="text-xs font-bold text-blue-700 uppercase">Brainovision LMS</div>
+          <div class="text-lg font-bold text-slate-900">Full Stack MERN Textbook Track</div>
         </div>
       </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#overview" class="hover:text-brand-700 transition-colors">Overview</a>
-        <a href="#modules" class="hover:text-brand-700 transition-colors">Modules</a>
-        <a href="/" class="hover:text-brand-700 transition-colors">Main LMS</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#modules" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shadow-sm">
-          <span>View Modules</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-        <button id="menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm">
-      <a href="#overview" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Overview</a>
-      <a href="#modules" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Modules</a>
-      <a href="/" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Main LMS</a>
+      <a href="/mern-stack/module-1/part1.html" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold">Start Module 01 &rarr;</a>
     </div>
   </header>
-
-  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-14">
-
-    <section id="overview" class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-700 rounded-3xl p-8 sm:p-12 text-white shadow-lg">
-      <div class="max-w-6xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-50 text-sm font-medium">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>12-Week Web Track &bull; AICTE Aligned</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-tight">
-          MERN Stack Web Engineering
-        </h1>
-
-        <p class="text-lg sm:text-xl text-sky-50 leading-relaxed max-w-5xl">
-          Build complete full-stack web apps with MongoDB, Express, React, Node.js, and TypeScript—from UI components to secure APIs and live deployment.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-1 text-sm font-medium text-sky-50">
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">7 Core Modules</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">12 Weeks</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">3 Full-Stack Apps</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Upcoming Cohort</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#modules" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-brand-50 text-blue-900 font-semibold text-sm transition-colors shadow-sm">
-            <span>Browse Modules</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-          <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-colors">
-            <span>Back to Main LMS</span>
-          </a>
-        </div>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+    <section class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-800 rounded-3xl p-8 sm:p-11 text-white shadow-lg space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">7 Modules &bull; 86 Dedicated Textbook Parts &bull; 14 Weeks</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Full Stack Web Development with MERN</h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">Complete structured textbook curriculum starting from HTML5, CSS3 &amp; Modern ES6+ JavaScript through MongoDB &amp; Atlas, Node.js &amp; Express REST APIs, and React Hooks, Routing &amp; Portfolio Projects.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/mern-stack/module-1/part1.html" class="px-6 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm">Start Module 01: HTML, CSS &amp; JS &rarr;</a>
+        <a href="/mern-stack/module-2/part1.html" class="px-6 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-semibold text-sm">Jump to MongoDB Textbook</a>
       </div>
     </section>
-
-    <section id="modules" class="space-y-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-tight">Course Modules</h2>
-        <p class="text-base text-slate-500 mt-1">7 practical modules covering modern frontend, backend APIs, databases, and deployment.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 01</span>
-              <span class="text-slate-400 font-medium">JavaScript</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">TypeScript &amp; Async JavaScript</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Write clean, type-safe code with modern ES features, promises, and async/await patterns.</p>
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 01 &bull; 8 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 1–2</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 02</span>
-              <span class="text-slate-400 font-medium">Frontend</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">React Components, Hooks &amp; State</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Build responsive user interfaces using reusable React components and custom hooks.</p>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">HTML5, CSS3 &amp; Modern JavaScript (ES6+)</h3>
+          <p class="text-sm text-slate-600">Master semantic HTML5, responsive CSS3 Flexbox/Grid, DOM events, ES6+ syntax, and async fetch() before diving into MERN.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-1/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. HTML5 Semantic Elements, Forms &amp; Accessibility</a><a href="/mern-stack/module-1/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. CSS3 Box Model, Flexbox &amp; Responsive Layouts</a><a href="/mern-stack/module-1/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. CSS Grid, Tailwind Utilities &amp; Transitions</a><a href="/mern-stack/module-1/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. JavaScript Variables, Data Types &amp; Control Flow</a><a href="/mern-stack/module-1/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. JavaScript Functions, Arrays, Objects &amp; ES6+ Features</a><a href="/mern-stack/module-1/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. DOM Manipulation, Event Listeners &amp; Form Validation</a><div class="text-xs font-bold text-blue-700 mt-1">+ 2 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build a dynamic Interactive Task &amp; Budget Tracker using pure HTML5, CSS3 &amp; ES6+ JavaScript.
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 03</span>
-              <span class="text-slate-400 font-medium">Backend</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Node.js &amp; Express REST APIs</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Design structured backend routes, middleware, validation, and error handling with Express.</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-1/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Parts</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 02 &bull; 13 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 3–4</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 04</span>
-              <span class="text-slate-400 font-medium">Database</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">MongoDB Modeling &amp; Indexing</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Model document schemas, run aggregation queries, and speed up reads with indexes.</p>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">MongoDB Foundations, Data &amp; CRUD</h3>
+          <p class="text-sm text-slate-600">Understand NoSQL document storage, MongoDB architecture, Compass GUI, BSON data types, and complete Create/Read/Update/Delete operations.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-2/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to Databases</a><a href="/mern-stack/module-2/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. MongoDB Architecture Overview</a><a href="/mern-stack/module-2/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Installing &amp; Setting Up MongoDB</a><a href="/mern-stack/module-2/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Introduction to MongoDB Tools</a><a href="/mern-stack/module-2/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. MongoDB Data Types</a><a href="/mern-stack/module-2/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Understanding Document Structure</a><div class="text-xs font-bold text-blue-700 mt-1">+ 7 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build and query a Student Records Management document database in MongoDB.
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 05</span>
-              <span class="text-slate-400 font-medium">Security</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">JWT Authentication &amp; Access Control</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Secure user login, sessions, and role-based permissions across frontend and APIs.</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-2/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-2/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 13 Parts</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 03 &bull; 26 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 5–6</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 06</span>
-              <span class="text-slate-400 font-medium">Real-Time</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Real-Time Apps with WebSockets</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Add live chat, notifications, and collaborative updates using WebSocket connections.</p>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">MongoDB Querying, Indexing, Aggregation &amp; Atlas Cloud</h3>
+          <p class="text-sm text-slate-600">Master advanced query/array operators, index performance tuning, Aggregation Pipelines, schema modeling, MongoDB Atlas cloud hosting &amp; real DB projects.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-3/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Advanced Query Operators</a><a href="/mern-stack/module-3/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Array Query Operators</a><a href="/mern-stack/module-3/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Sorting &amp; Pagination</a><a href="/mern-stack/module-3/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Working with Projections</a><a href="/mern-stack/module-3/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Understanding Indexes</a><a href="/mern-stack/module-3/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Types of Indexes</a><div class="text-xs font-bold text-blue-700 mt-1">+ 20 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Design an E-Commerce Data Model, Aggregation Analytics Dashboard &amp; deploy on MongoDB Atlas.
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 07</span>
-              <span class="text-slate-400 font-medium">Deployment</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Testing, Docker &amp; Cloud Hosting</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Write automated tests, package your app with Docker, and deploy it to the cloud.</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-3/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-3/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 26 Parts</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 04 &bull; 9 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 7–8</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-      </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">Backend Foundations, Node.js &amp; Express.js</h3>
+          <p class="text-sm text-slate-600">Understand client-server HTTP cycles, REST API design, Node.js internals, npm packages, Express server setup, and middleware pipelines.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-4/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to Backend</a><a href="/mern-stack/module-4/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Understanding HTTP</a><a href="/mern-stack/module-4/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. API Fundamentals</a><a href="/mern-stack/module-4/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. What is Node.js?</a><a href="/mern-stack/module-4/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Working with npm</a><a href="/mern-stack/module-4/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. JavaScript for Backend</a><div class="text-xs font-bold text-blue-700 mt-1">+ 3 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build an Express.js web server with custom logging, JSON middleware, and structured routes.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-4/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-4/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 9 Parts</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 05 &bull; 13 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 9–10</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">Express Routing, MongoDB CRUD &amp; Postman Testing</h3>
+          <p class="text-sm text-slate-600">Implement RESTful GET/POST/PUT/DELETE routes, Mongoose/MongoDB integration, clean MVC controllers, and Postman API verification suites.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-5/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. GET Requests</a><a href="/mern-stack/module-5/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. POST Requests</a><a href="/mern-stack/module-5/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Route Parameters</a><a href="/mern-stack/module-5/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Building Mini APIs</a><a href="/mern-stack/module-5/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Project Setup</a><a href="/mern-stack/module-5/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. MongoDB Integration</a><div class="text-xs font-bold text-blue-700 mt-1">+ 7 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build and test a complete MongoDB-backed Express REST API validated end-to-end with Postman.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-5/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-5/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 13 Parts</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 06 &bull; 8 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 11–12</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">React.js Foundations, JSX, Components &amp; Hooks</h3>
+          <p class="text-sm text-slate-600">Understand Virtual DOM, Vite tooling, JSX rendering, reusable props/components, useState, useEffect, events, and controlled forms.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-6/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to React</a><a href="/mern-stack/module-6/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. JSX &amp; Rendering</a><a href="/mern-stack/module-6/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Components</a><a href="/mern-stack/module-6/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Project – Basic React UI</a><a href="/mern-stack/module-6/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. useState Hook</a><a href="/mern-stack/module-6/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. useEffect Hook</a><div class="text-xs font-bold text-blue-700 mt-1">+ 2 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build reusable React UI components, interactive state counters, and validated forms.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-6/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-6/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Parts</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 07 &bull; 9 Parts</span>
+            <span class="text-slate-500 font-semibold">Weeks 13–14</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">React Router, API Integration, Context &amp; Portfolio Capstone</h3>
+          <p class="text-sm text-slate-600">Connect React SPAs with Router navigation, live REST APIs, Context global state, memoization, custom hooks, and deploy your portfolio app.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1"><a href="/mern-stack/module-7/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. React Router</a><a href="/mern-stack/module-7/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Custom Hooks</a><div class="text-xs font-bold text-blue-700 mt-1">+ 3 more textbook units</div></div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build an API-integrated Mini Blog / Dashboard and complete Portfolio Website.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/mern-stack/module-7/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Lesson &rarr;</a>
+          <a href="/mern-stack/module-7/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 9 Parts</a>
+        </div>
+      </article>
     </section>
-
   </main>
-
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="w-full px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-      <div class="flex items-center gap-2.5">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-7 w-auto object-contain bg-white rounded px-1 py-0.5 border border-sky-200" />
-        <span>Brainovision Solutions India Pvt. Ltd. &bull; MERN Stack Engineering</span>
-      </div>
-      <a href="/" class="hover:text-brand-700 font-medium">Back to Main LMS</a>
-    </div>
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN (86 Units)
   </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-  </script>
 </body>
 </html>

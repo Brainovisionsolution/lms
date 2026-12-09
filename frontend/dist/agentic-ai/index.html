@@ -4,453 +4,547 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/brainovision-logo.png" />
-  <title>AI Generalist | Brainovision LMS</title>
-<script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
-              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
-            }
-          },
-          fontFamily: {
-            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
-          }
-        }
-      }
-    }
-  </script>
+  <title>Advanced AI Generalist Program – Agentic AI Systems | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html { font-size: 18px; }
-    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
-    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+    body, h1, h2, h3, p, li, a, span, button { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
   </style>
 </head>
-<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
-
-  <!-- CLEAN NAVBAR -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-
-      <!-- Brand -->
-      <a href="/" class="flex items-center gap-3 group">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 py-0.5 border border-sky-200 shadow-sm" />
-        <div class="leading-tight">
-          <div class="text-sm font-semibold text-brand-700 uppercase tracking-wider">Brainovision LMS</div>
-          <div class="text-lg sm:text-xl font-heading font-bold text-slate-900">AI Generalist Program</div>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 border border-sky-200" />
+        <div>
+          <div class="text-xs font-bold text-blue-700 uppercase">Brainovision LMS</div>
+          <div class="text-base sm:text-lg font-bold text-slate-900">AI Generalist</div>
         </div>
       </a>
-
-      <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#overview" class="hover:text-brand-700 transition-colors">Overview</a>
-        <a href="#modules" class="hover:text-brand-700 transition-colors">Modules</a>
-        <a href="/" class="hover:text-brand-700 transition-colors">Main LMS</a>
-      </nav>
-
-      <!-- Primary CTA + Mobile Menu Button -->
-      <div class="flex items-center gap-2">
-        <a href="/agentic-ai/day-1/part1.html" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shadow-sm">
-          <span>Start Learning</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-
-        <button id="menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/" class="text-slate-600 hover:text-blue-700 font-medium hidden sm:inline">Main LMS</a>
+        <a href="/agentic-ai/module-1/part1.html" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Start Module 01 &rarr;</a>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm">
-      <a href="#overview" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Overview</a>
-      <a href="#modules" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Modules</a>
-      <a href="/" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Main LMS</a>
-      <a href="/agentic-ai/day-1/part1.html" class="block mt-2 text-center px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold">Start Learning</a>
     </div>
   </header>
 
-  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-14">
-
-    <!-- COURSE INTRODUCTION -->
-    <section id="overview" class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-700 rounded-3xl p-8 sm:p-12 text-white shadow-lg relative overflow-hidden">
-      <div class="max-w-6xl space-y-5 relative z-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-50 text-sm font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>13-Module Hands-On Track &bull; AICTE Aligned</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-tight">
-          AI Generalist
-        </h1>
-
-        <p class="text-lg sm:text-xl text-sky-50 leading-relaxed max-w-5xl">
-          Go from foundation models to building autonomous AI agents that plan, call external tools, retain memory, retrieve documents with RAG, and collaborate in real-world workflows.
-        </p>
-
-        <!-- Clean Quick Stats -->
-        <div class="flex flex-wrap gap-3 pt-1 text-sm font-medium text-sky-50">
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">13 Practical Modules</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">6 Learning Phases</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Hands-On Projects</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Open &amp; Active</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="/agentic-ai/day-1/part1.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-brand-50 text-blue-900 font-semibold text-sm transition-colors shadow-sm">
-            <span>Start Module 01</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-          <a href="#modules" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-colors">
-            <span>Browse All Modules</span>
-          </a>
-        </div>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+    <section class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-800 rounded-3xl p-8 sm:p-10 text-white shadow-lg space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+        24 Modules &bull; 524 Dedicated Topic Files &bull; 24 Weeks (240 Hours)
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Advanced AI Generalist Program – Agentic AI Systems</h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">Complete 24-module, 8-phase engineering program covering AI Foundations, Python, Math, ML, Deep Learning, NLP, Transformers, LLM App Dev, SLMs &amp; LoRA, Agents from Scratch, Tool Calling, Planning, Memory, RAG, Agentic RAG, LangChain/LangGraph, Multi-Agent Systems, MCP/A2A/Computer-Use, Evaluation, Security, Deployment/vLLM, Multimodal AI, Emerging AI &amp; Industry Capstone.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/agentic-ai/module-1/part1.html" class="px-6 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm shadow">Start Module 01: Part 1 &rarr;</a>
+        <a href="#modules" class="px-6 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-semibold text-sm">Browse All 24 Modules</a>
       </div>
     </section>
 
-    <!-- ALL 12 MODULES IN ONE CLEAN SECTION -->
     <section id="modules" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-tight">Course Modules</h2>
-          <p class="text-base text-slate-500 mt-1">13 step-by-step modules from AI basics to production deployment.</p>
-        </div>
-
-        <!-- Simple Phase Filter Pills -->
-        <div class="flex flex-wrap gap-1.5" id="phase-filters">
-          <button type="button" data-phase="all" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-brand-600 text-white transition-colors">All (13)</button>
-          <button type="button" data-phase="1" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Foundations</button>
-          <button type="button" data-phase="2" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Core Agents</button>
-          <button type="button" data-phase="3" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Memory &amp; RAG</button>
-          <button type="button" data-phase="4" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Multi-Agent</button>
-          <button type="button" data-phase="5" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Frameworks</button>
-          <button type="button" data-phase="6" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors">Production</button>
-        </div>
-      </div>
-
-      <!-- 12 Module Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="modules-grid">
-
-        <!-- Module 01 -->
-        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+      <div class="flex flex-wrap gap-2"><button type="button" data-phase="all" onclick="selectPhase('all')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white">All (24)</button><button type="button" data-phase="1" onclick="selectPhase('1')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 1: AI</button><button type="button" data-phase="2" onclick="selectPhase('2')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 2: Machine Learning</button><button type="button" data-phase="3" onclick="selectPhase('3')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 3: Generative AI and Language Model Engineering</button><button type="button" data-phase="4" onclick="selectPhase('4')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 4: Core Agentic AI Engineering</button><button type="button" data-phase="5" onclick="selectPhase('5')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 5: Memory</button><button type="button" data-phase="6" onclick="selectPhase('6')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 6: Advanced Agents</button><button type="button" data-phase="7" onclick="selectPhase('7')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 7: Production AI</button><button type="button" data-phase="8" onclick="selectPhase('8')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 8: Applied AI</button></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 01</span>
-              <span class="text-slate-400 font-medium">Foundations</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 01 &bull; 15 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Introduction to Artificial Intelligence</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              How AI evolved from traditional systems to LLMs and autonomous agents, and where each fits.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Introduction and Evolution of Artificial Intelligence</h3>
+            <p class="text-sm text-slate-600">Understand the history, capabilities, limitations and evolution of intelligent systems.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-1/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. What is intelligence?</a><a href="/agentic-ai/module-1/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Human intelligence vs artificial intelligence</a><a href="/agentic-ai/module-1/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. History and evolution of AI</a><a href="/agentic-ai/module-1/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Symbolic AI and rule-based systems</a><a href="/agentic-ai/module-1/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Expert systems and knowledge representation</a><a href="/agentic-ai/module-1/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Artificial Narrow Intelligence, AGI and ASI</a><div class="text-xs font-bold text-blue-700 mt-1">+ 9 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Compare a rule-based chatbot, an LLM chatbot, a traditional automation system and an AI agent.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-1/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-1/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 15 Parts</a>
           </div>
         </article>
-
-        <!-- Module 02 -->
-        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 02</span>
-              <span class="text-slate-400 font-medium">Foundations</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 02 &bull; 21 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Programming &amp; LLM Foundations</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Python roadmap, NLP, full Transformer architecture, ChatGPT math &amp; mechanisms, LLM internals, and Gemini/OpenRouter APIs.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Python Programming for AI Engineering</h3>
+            <p class="text-sm text-slate-600">Learn the programming concepts required to develop AI applications without unnecessary theory.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-2/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Python environment setup</a><a href="/agentic-ai/module-2/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Variables and data types</a><a href="/agentic-ai/module-2/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Conditional statements and loops</a><a href="/agentic-ai/module-2/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Lists, tuples, sets and dictionaries</a><a href="/agentic-ai/module-2/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Functions and lambda functions</a><a href="/agentic-ai/module-2/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. List and dictionary comprehensions</a><div class="text-xs font-bold text-blue-700 mt-1">+ 15 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a Python application that retrieves information from external APIs, validates responses and stores results in a database.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-2/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-2/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-2/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-2/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 21 Parts</a>
           </div>
         </article>
-
-        <!-- Module 03 -->
-        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 03</span>
-              <span class="text-slate-400 font-medium">Foundations</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 03 &bull; 20 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Prompt Engineering &amp; Structured Prompting</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Master prompt anatomy, CoT reasoning, JSON schemas, injection defense, 30+ AI tools directory, and a 30-year pro prompt library.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Mathematics, Statistics and Data Foundations</h3>
+            <p class="text-sm text-slate-600">Understand the mathematical concepts behind AI without requiring advanced mathematical expertise.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-3/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Scalars, vectors, matrices and tensors</a><a href="/agentic-ai/module-3/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Matrix multiplication</a><a href="/agentic-ai/module-3/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Dot product</a><a href="/agentic-ai/module-3/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Vector magnitude and normalization</a><a href="/agentic-ai/module-3/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Euclidean distance</a><a href="/agentic-ai/module-3/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Cosine similarity</a><div class="text-xs font-bold text-blue-700 mt-1">+ 14 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a vector similarity engine using NumPy and analyze a real-world dataset.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-3/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-3/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-3/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-3/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 20 Parts</a>
           </div>
         </article>
-
-        <!-- Module 04 -->
-        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 04</span>
-              <span class="text-slate-400 font-medium">Core Agents</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 04 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Retrieval-Augmented Generation (RAG)</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Master documents, overlapping chunks, vector embeddings, cosine similarity, Chroma/Pinecone, and Hybrid/Agentic RAG.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Machine Learning Fundamentals</h3>
+            <p class="text-sm text-slate-600">Understand how machines learn patterns and make predictions from data.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-4/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Traditional programming vs machine learning</a><a href="/agentic-ai/module-4/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Features, labels and datasets</a><a href="/agentic-ai/module-4/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Supervised learning</a><a href="/agentic-ai/module-4/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Unsupervised learning</a><a href="/agentic-ai/module-4/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Semi-supervised learning</a><a href="/agentic-ai/module-4/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Self-supervised learning</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Train, evaluate and save a customer churn prediction or spam detection model.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-4/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-4/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-4/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-4/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
           </div>
         </article>
-
-        <!-- Module 05 -->
-        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 05</span>
-              <span class="text-slate-400 font-medium">Core Agents</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 05 &bull; 21 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">LangChain Framework &amp; RAG Apps</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Connect PDF loaders, splitters, Chroma, prompts, and LLMs with LCEL pipes, FastAPI + React, and LangGraph.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Deep Learning and Neural Network Architecture</h3>
+            <p class="text-sm text-slate-600">Understand how neural networks process information and learn representations.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-5/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Biological neurons vs artificial neurons</a><a href="/agentic-ai/module-5/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Perceptrons</a><a href="/agentic-ai/module-5/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Weights and biases</a><a href="/agentic-ai/module-5/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Activation functions: Sigmoid, ReLU, Tanh and Softmax</a><a href="/agentic-ai/module-5/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Artificial Neural Networks</a><a href="/agentic-ai/module-5/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Forward propagation</a><div class="text-xs font-bold text-blue-700 mt-1">+ 15 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Implement a simple neural network from scratch and train an image classification model using PyTorch.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-5/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-5/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-5/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-5/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 21 Parts</a>
           </div>
         </article>
-
-        <!-- Module 06 -->
-        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 06</span>
-              <span class="text-slate-400 font-medium">Memory &amp; RAG</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 06 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Memory &amp; Context Engineering</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Give agents short-term and long-term memory using MySQL persistence and rolling summaries.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Natural Language Processing and Embeddings</h3>
+            <p class="text-sm text-slate-600">Understand how computers represent, process and interpret human language.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-6/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to NLP</a><a href="/agentic-ai/module-6/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Text cleaning and normalization</a><a href="/agentic-ai/module-6/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Tokenization</a><a href="/agentic-ai/module-6/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Stop words</a><a href="/agentic-ai/module-6/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Stemming and lemmatization</a><a href="/agentic-ai/module-6/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Bag of Words</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a semantic search application and a basic next-word prediction model.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-6/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-6/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-6/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-6/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
           </div>
         </article>
-
-        <!-- Module 07 -->
-        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 07</span>
-              <span class="text-slate-400 font-medium">Memory &amp; RAG</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 07 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Retrieval-Augmented Generation (RAG)</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Index PDFs and documents into vector databases to build an accurate Document Q&amp;A assistant.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Transformers and Large Language Models</h3>
+            <p class="text-sm text-slate-600">Understand the architecture behind modern language models.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-7/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Evolution from RNNs to transformers</a><a href="/agentic-ai/module-7/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Attention mechanism</a><a href="/agentic-ai/module-7/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Query, Key and Value</a><a href="/agentic-ai/module-7/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Scaled dot-product attention</a><a href="/agentic-ai/module-7/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Self-attention</a><a href="/agentic-ai/module-7/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Multi-head attention</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Implement a simplified attention mechanism and train a tiny character-level transformer.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-7/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-7/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-7/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-7/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
           </div>
         </article>
-
-        <!-- Module 08 -->
-        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 08</span>
-              <span class="text-slate-400 font-medium">Multi-Agent</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 08 &bull; 25 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Planning, Reasoning &amp; Execution</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Teach agents to break down goals with ReAct loops, self-reflection, and error recovery.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">LLM Application Development and Prompt Engineering</h3>
+            <p class="text-sm text-slate-600">Build reliable applications using commercial and open-weight language models.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-8/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Foundation models and model providers</a><a href="/agentic-ai/module-8/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Proprietary vs open-weight models</a><a href="/agentic-ai/module-8/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Gemini API</a><a href="/agentic-ai/module-8/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. OpenRouter API</a><a href="/agentic-ai/module-8/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. OpenAI-compatible APIs</a><a href="/agentic-ai/module-8/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Hugging Face ecosystem</a><div class="text-xs font-bold text-blue-700 mt-1">+ 19 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a multi-model AI assistant with structured responses, streaming, token tracking and fallback mechanisms.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-8/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-8/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-8/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-8/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 25 Parts</a>
           </div>
         </article>
-
-        <!-- Module 09 -->
-        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 09</span>
-              <span class="text-slate-400 font-medium">Multi-Agent</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 09 &bull; 20 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Multi-Agent Systems</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Coordinate supervisor and worker agents to research, delegate, and generate reports together.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Small Language Models, Fine-Tuning and Local AI</h3>
+            <p class="text-sm text-slate-600">Understand how to customize, optimize and run language models independently.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-9/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Large Language Models vs Small Language Models</a><a href="/agentic-ai/module-9/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Model parameter sizes</a><a href="/agentic-ai/module-9/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Model selection criteria</a><a href="/agentic-ai/module-9/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Hugging Face Transformers</a><a href="/agentic-ai/module-9/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Model weights and checkpoints</a><a href="/agentic-ai/module-9/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Local model inference</a><div class="text-xs font-bold text-blue-700 mt-1">+ 14 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Run an open-weight SLM locally and fine-tune a small model using a domain-specific dataset.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-9/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-9/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-9/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-9/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 20 Parts</a>
           </div>
         </article>
-
-        <!-- Module 10 -->
-        <article data-phase="5" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 10</span>
-              <span class="text-slate-400 font-medium">Frameworks</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 10 &bull; 24 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 4</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Agent Development Frameworks</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Build stateful, graph-based support workflows with routing and checkpoints using LangChain &amp; LangGraph.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">AI Agent Fundamentals and Architecture</h3>
+            <p class="text-sm text-slate-600">Understand how an AI agent works internally and how it differs from a conventional LLM application.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-10/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Definition of an intelligent agent</a><a href="/agentic-ai/module-10/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Agents vs chatbots vs copilots vs automation</a><a href="/agentic-ai/module-10/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Agentic workflows vs autonomous agents</a><a href="/agentic-ai/module-10/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Agent environments</a><a href="/agentic-ai/module-10/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. PEAS framework</a><a href="/agentic-ai/module-10/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Agent lifecycle</a><div class="text-xs font-bold text-blue-700 mt-1">+ 18 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build an AI agent from scratch using Python and an LLM API without LangChain or other frameworks.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-10/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-10/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-10/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-10/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 24 Parts</a>
           </div>
         </article>
-
-        <!-- Module 11 -->
-        <article data-phase="5" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 11</span>
-              <span class="text-slate-400 font-medium">Frameworks</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 11 &bull; 23 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 4</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Interoperability &amp; Computer Use</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Connect agents with Model Context Protocol (MCP), A2A messaging, and browser automation.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Tool Calling, Function Execution and External Integration</h3>
+            <p class="text-sm text-slate-600">Enable agents to interact with external systems and perform meaningful actions.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-11/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. What is tool calling?</a><a href="/agentic-ai/module-11/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Function calling vs ordinary text generation</a><a href="/agentic-ai/module-11/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Tool definitions and descriptions</a><a href="/agentic-ai/module-11/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. JSON Schema</a><a href="/agentic-ai/module-11/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Function parameters and validation</a><a href="/agentic-ai/module-11/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Tool registration and discovery</a><div class="text-xs font-bold text-blue-700 mt-1">+ 17 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a personal AI assistant capable of searching information, performing calculations, querying databases and drafting emails.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-11/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-11/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-11/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-11/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 23 Parts</a>
           </div>
         </article>
-
-        <!-- Module 12 -->
-        <article data-phase="6" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 12</span>
-              <span class="text-slate-400 font-medium">Production</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 12 &bull; 23 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 4</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Production, Deployment &amp; Evaluation</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Test, secure, monitor, and deploy reliable agents using FastAPI, Docker, and observability tools.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Agent Workflows, Planning and Reasoning</h3>
+            <p class="text-sm text-slate-600">Build agents capable of completing complex, multi-step tasks reliably.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-12/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Deterministic workflows</a><a href="/agentic-ai/module-12/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Prompt chaining</a><a href="/agentic-ai/module-12/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Intent classification and routing</a><a href="/agentic-ai/module-12/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Parallelization</a><a href="/agentic-ai/module-12/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Orchestrator-worker patterns</a><a href="/agentic-ai/module-12/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Evaluator-optimizer patterns</a><div class="text-xs font-bold text-blue-700 mt-1">+ 17 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a research agent that receives a goal, prepares a plan, selects tools, collects information, evaluates results and generates a final report.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-12/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-12/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-12/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-12/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 23 Parts</a>
           </div>
         </article>
-
-        <!-- Module 13 -->
-        <article data-phase="6" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="5" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 13</span>
-              <span class="text-slate-400 font-medium">Production</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 13 &bull; 24 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 5</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Beyond Agentic AI</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Explore Small Language Models, multimodal intelligence, world models, robotics, and AI safety.
-            </p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Agent Memory and Context Engineering</h3>
+            <p class="text-sm text-slate-600">Build agents that retain, retrieve and use relevant information across interactions.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-13/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. What is context engineering?</a><a href="/agentic-ai/module-13/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Prompt engineering vs context engineering</a><a href="/agentic-ai/module-13/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Context window management</a><a href="/agentic-ai/module-13/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Working memory</a><a href="/agentic-ai/module-13/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Short-term memory</a><a href="/agentic-ai/module-13/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Long-term memory</a><div class="text-xs font-bold text-blue-700 mt-1">+ 18 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a persistent personal AI assistant that remembers user preferences, previous tasks and relevant conversations.
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <a href="/agentic-ai/day-13/part1.html" class="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
-              <span>Start Lesson</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/agentic-ai/day-13/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All Parts</a>
+            <a href="/agentic-ai/module-13/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-13/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 24 Parts</a>
           </div>
         </article>
-
+        <article data-phase="5" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 14 &bull; 27 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 5</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Retrieval-Augmented Generation and Knowledge Engineering</h3>
+            <p class="text-sm text-slate-600">Connect AI systems to external, private and domain-specific knowledge.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-14/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to RAG</a><a href="/agentic-ai/module-14/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Parametric vs external knowledge</a><a href="/agentic-ai/module-14/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. RAG vs fine-tuning</a><a href="/agentic-ai/module-14/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Document ingestion</a><a href="/agentic-ai/module-14/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. PDF, Word, CSV, HTML and JSON processing</a><a href="/agentic-ai/module-14/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Document parsing and OCR fundamentals</a><div class="text-xs font-bold text-blue-700 mt-1">+ 21 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a college knowledge assistant capable of answering questions from institutional documents with source citations.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-14/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-14/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 27 Parts</a>
+          </div>
+        </article>
+        <article data-phase="5" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 15 &bull; 25 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 5</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Advanced RAG and Agentic RAG</h3>
+            <p class="text-sm text-slate-600">Develop intelligent retrieval systems that dynamically decide how and where to retrieve information.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-15/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Limitations of traditional RAG</a><a href="/agentic-ai/module-15/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Naive RAG vs advanced RAG vs Agentic RAG</a><a href="/agentic-ai/module-15/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Query rewriting</a><a href="/agentic-ai/module-15/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Query expansion</a><a href="/agentic-ai/module-15/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Multi-query retrieval</a><a href="/agentic-ai/module-15/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Query decomposition</a><div class="text-xs font-bold text-blue-700 mt-1">+ 19 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build an Agentic RAG system that searches multiple knowledge sources, detects insufficient evidence and performs additional retrieval before answering.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-15/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-15/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 25 Parts</a>
+          </div>
+        </article>
+        <article data-phase="6" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 16 &bull; 28 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 6</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Agent Development Frameworks</h3>
+            <p class="text-sm text-slate-600">Implement scalable and maintainable agent workflows using established frameworks.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-16/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. LangChain architecture</a><a href="/agentic-ai/module-16/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Chat model integrations</a><a href="/agentic-ai/module-16/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Prompt templates</a><a href="/agentic-ai/module-16/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Messages and structured outputs</a><a href="/agentic-ai/module-16/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Runnables and composition</a><a href="/agentic-ai/module-16/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Document loaders</a><div class="text-xs font-bold text-blue-700 mt-1">+ 22 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Convert the previously developed research agent into a stateful LangGraph application with checkpoints and human approval.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-16/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-16/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 28 Parts</a>
+          </div>
+        </article>
+        <article data-phase="6" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 17 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 6</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Multi-Agent Systems and Agent Orchestration</h3>
+            <p class="text-sm text-slate-600">Build systems where multiple specialized agents collaborate to achieve complex objectives.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-17/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Single-agent vs multi-agent systems</a><a href="/agentic-ai/module-17/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. When multi-agent systems are necessary</a><a href="/agentic-ai/module-17/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Centralized and decentralized orchestration</a><a href="/agentic-ai/module-17/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Supervisor-worker architecture</a><a href="/agentic-ai/module-17/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Hierarchical agents</a><a href="/agentic-ai/module-17/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Specialized role-based agents</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a multi-agent business intelligence system consisting of research, analysis, visualization, report-generation and reviewer agents.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-17/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-17/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
+          </div>
+        </article>
+        <article data-phase="6" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 18 &bull; 23 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 6</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">MCP, A2A and Computer-Use Agents</h3>
+            <p class="text-sm text-slate-600">Connect intelligent agents with applications, tools, data sources and other agents.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-18/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Why MCP is required</a><a href="/agentic-ai/module-18/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. MCP architecture</a><a href="/agentic-ai/module-18/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Hosts, clients and servers</a><a href="/agentic-ai/module-18/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. MCP tools, resources and prompts</a><a href="/agentic-ai/module-18/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Capability discovery</a><a href="/agentic-ai/module-18/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Protocol communication</a><div class="text-xs font-bold text-blue-700 mt-1">+ 17 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a JARVIS-style personal assistant that interacts with browser applications, connects to a custom MCP server and requests approval before consequential actions.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-18/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-18/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 23 Parts</a>
+          </div>
+        </article>
+        <article data-phase="7" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 19 &bull; 25 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 7</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">AI Evaluation, Testing and Observability</h3>
+            <p class="text-sm text-slate-600">Measure whether AI systems are accurate, reliable and capable of completing their intended tasks.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-19/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Why conventional software testing is insufficient for AI</a><a href="/agentic-ai/module-19/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Deterministic vs probabilistic testing</a><a href="/agentic-ai/module-19/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Unit and integration testing</a><a href="/agentic-ai/module-19/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Mocking LLMs and external tools</a><a href="/agentic-ai/module-19/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Evaluation datasets</a><a href="/agentic-ai/module-19/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Golden test cases</a><div class="text-xs font-bold text-blue-700 mt-1">+ 19 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Create an automated evaluation suite for a previously developed RAG or agent application.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-19/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-19/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 25 Parts</a>
+          </div>
+        </article>
+        <article data-phase="7" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 20 &bull; 24 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 7</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Responsible AI, Agent Security and Red Teaming</h3>
+            <p class="text-sm text-slate-600">Develop safe and trustworthy AI systems that protect users, data and connected applications.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-20/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Responsible AI principles</a><a href="/agentic-ai/module-20/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Fairness and algorithmic bias</a><a href="/agentic-ai/module-20/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Explainability and transparency</a><a href="/agentic-ai/module-20/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Data privacy and PII handling</a><a href="/agentic-ai/module-20/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Data minimization</a><a href="/agentic-ai/module-20/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Prompt injection</a><div class="text-xs font-bold text-blue-700 mt-1">+ 18 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Conduct a controlled security assessment of an AI agent and implement defenses against prompt injection, unauthorized tool calls and data leakage.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-20/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-20/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 24 Parts</a>
+          </div>
+        </article>
+        <article data-phase="7" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 21 &bull; 24 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 7</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">AI Deployment, Inference Engineering and LLMOps</h3>
+            <p class="text-sm text-slate-600">Convert experimental AI applications into production-ready services.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-21/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. AI application architecture</a><a href="/agentic-ai/module-21/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. FastAPI and REST API development</a><a href="/agentic-ai/module-21/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. WebSocket and server-sent events</a><a href="/agentic-ai/module-21/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Streaming AI responses</a><a href="/agentic-ai/module-21/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Frontend integration</a><a href="/agentic-ai/module-21/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Database architecture</a><div class="text-xs font-bold text-blue-700 mt-1">+ 18 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Deploy a full-stack Agentic AI application with a React frontend, FastAPI backend, persistent database, authentication, monitoring and cloud hosting.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-21/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-21/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 24 Parts</a>
+          </div>
+        </article>
+        <article data-phase="8" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 22 &bull; 19 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 8</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Multimodal AI and Applied Intelligent Systems</h3>
+            <p class="text-sm text-slate-600">Expand AI applications beyond text-based interaction.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-22/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to multimodal AI</a><a href="/agentic-ai/module-22/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Text-to-image generation</a><a href="/agentic-ai/module-22/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Image-to-text understanding</a><a href="/agentic-ai/module-22/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Vision-Language Models</a><a href="/agentic-ai/module-22/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Image classification and object detection</a><a href="/agentic-ai/module-22/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Document intelligence</a><div class="text-xs font-bold text-blue-700 mt-1">+ 13 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a multimodal voice assistant that accepts speech, text, images and documents and uses tools to complete tasks.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-22/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-22/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 19 Parts</a>
+          </div>
+        </article>
+        <article data-phase="8" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 23 &bull; 18 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 8</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Emerging AI Technologies and Future Intelligence</h3>
+            <p class="text-sm text-slate-600">Introduce students to advanced research directions beyond conventional LLM-based agents.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-23/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Advanced reinforcement learning concepts</a><a href="/agentic-ai/module-23/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Agent learning and continual adaptation</a><a href="/agentic-ai/module-23/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Test-time computation</a><a href="/agentic-ai/module-23/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Reasoning-oriented models</a><a href="/agentic-ai/module-23/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. World models</a><a href="/agentic-ai/module-23/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Predictive intelligence</a><div class="text-xs font-bold text-blue-700 mt-1">+ 12 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Design and simulate a future-oriented intelligent system architecture.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-23/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-23/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 18 Parts</a>
+          </div>
+        </article>
+        <article data-phase="8" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 24 &bull; 7 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 8</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Industry-Level Capstone Project</h3>
+            <p class="text-sm text-slate-600">Apply the entire program to solve a meaningful real-world problem.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/agentic-ai/module-24/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Problem identification and user validation</a><a href="/agentic-ai/module-24/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Solution and architecture design</a><a href="/agentic-ai/module-24/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Minimum viable prototype development</a><a href="/agentic-ai/module-24/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Intelligent system integration (Memory, RAG, Tools)</a><a href="/agentic-ai/module-24/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Automated evaluation and security red teaming</a><a href="/agentic-ai/module-24/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Production cloud deployment and monitoring</a><div class="text-xs font-bold text-blue-700 mt-1">+ 1 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Deliver a deployed full-stack AI system with GitHub repository, evaluation report, security audit and technical viva.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/agentic-ai/module-24/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/agentic-ai/module-24/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 7 Parts</a>
+          </div>
+        </article>
       </div>
     </section>
-
   </main>
 
-  <!-- SIMPLE FOOTER -->
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="w-full px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-      <div class="flex items-center gap-2.5">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-7 w-auto object-contain bg-white rounded px-1 py-0.5 border border-sky-200" />
-        <span>Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist</span>
-      </div>
-      <a href="/" class="hover:text-brand-700 font-medium">Back to Main LMS</a>
-    </div>
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
+    Brainovision Solutions India Pvt. Ltd. &bull; Advanced AI Generalist Program – Agentic AI Systems
   </footer>
 
   <script>
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // Clean phase filter for modules
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const moduleCards = document.querySelectorAll('.module-card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const phase = btn.dataset.phase;
-
-        filterButtons.forEach((b) => {
-          const isActive = b === btn;
-          b.className = isActive
-            ? 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-brand-600 text-white transition-colors'
-            : 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-colors';
-        });
-
-        moduleCards.forEach((card) => {
-          const match = phase === 'all' || card.dataset.phase === phase;
-          card.classList.toggle('hidden', !match);
-        });
+    function selectPhase(phase) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b.dataset.phase === String(phase);
+        b.className = active
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50';
       });
-    });
+      document.querySelectorAll('.module-card').forEach(c => {
+        c.classList.toggle('hidden', String(phase) !== 'all' && c.dataset.phase !== String(phase));
+      });
+    }
   </script>
-
 </body>
 </html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 02: Part 9 - Create Operations | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 02: Part 9 &bull; Create Operations</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-2/part8.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 8</a>
+        <a href="/mern-stack/module-2/part10.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 10 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 02</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 9</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 9 of 13</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 69%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 02 &bull; Unit 9 of 13</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 2: Database Engineering (MongoDB Textbook Parts 1–3) &bull; Weeks 3–4</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Create Operations</h1>
+      <p class="text-sm sm:text-base text-sky-100">MongoDB Foundations, Data &amp; CRUD</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 13 Units in Module 02</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-2/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to Databases</a><a href="/mern-stack/module-2/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. MongoDB Architecture Overview</a><a href="/mern-stack/module-2/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Installing &amp; Setting Up MongoDB</a><a href="/mern-stack/module-2/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Introduction to MongoDB Tools</a><a href="/mern-stack/module-2/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. MongoDB Data Types</a><a href="/mern-stack/module-2/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Understanding Document Structure</a><a href="/mern-stack/module-2/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with Documents in Compass</a><a href="/mern-stack/module-2/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Create Your First MongoDB Database</a><a href="/mern-stack/module-2/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">9. Create Operations</a><a href="/mern-stack/module-2/part10.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">10. Read Operations</a><a href="/mern-stack/module-2/part11.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">11. Update Operations</a><a href="/mern-stack/module-2/part12.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">12. Delete Operations</a><a href="/mern-stack/module-2/part13.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">13. Project – Student Records Management</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">Create operations allow users to add new documents into collections. MongoDB provides flexible methods for inserting single documents, multiple documents, nested objects, and arrays. Understanding these operations is essential for building and managing a MongoDB database.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.1 insertOne()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The insertOne() method is used to add a single document into a collection.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collectionName.insertOne(document)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Riya&quot;,
+&quot;age&quot;: 15,
+&quot;grade&quot;: &quot;10th&quot;
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">When executed, MongoDB adds this document to the students collection and automatically generates an _id field if not provided.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.2 insertMany()</h3>
+<p class="text-base text-slate-700 leading-relaxed">The insertMany() method allows inserting multiple documents at the same time.
+This is useful when loading initial data or importing large datasets.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collectionName.insertMany([document1, document2, ...])</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertMany([
+{ &quot;name&quot;: &quot;Arjun&quot;, &quot;age&quot;: 14, &quot;grade&quot;: &quot;9th&quot; },
+{ &quot;name&quot;: &quot;Sara&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;10th&quot; },
+{ &quot;name&quot;: &quot;Karan&quot;, &quot;age&quot;: 16, &quot;grade&quot;: &quot;11th&quot; }
+])</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB inserts all provided documents and assigns each one a unique _id.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.3 Insert Nested Objects</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows inserting nested documents (documents inside documents).
+This is useful when storing structured or related information.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Divya&quot;,
+&quot;age&quot;: 15,
+&quot;address&quot;: {
+&quot;city&quot;: &quot;Hyderabad&quot;,
+&quot;pincode&quot;: 500072
+}
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Here, the address field contains another document.
+This helps group related data together without creating a separate collection.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9.4 Insert Arrays</h3>
+<p class="text-base text-slate-700 leading-relaxed">Arrays are useful for storing lists such as subjects, hobbies, skills, or tags.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Array of values</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Rohan&quot;,
+&quot;age&quot;: 14,
+&quot;subjects&quot;: [&quot;Math&quot;, &quot;Science&quot;, &quot;English&quot;]
+})</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Array of objects</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.insertOne({
+&quot;name&quot;: &quot;Sneha&quot;,
+&quot;age&quot;: 15,
+&quot;exams&quot;: [
+{ &quot;subject&quot;: &quot;Math&quot;, &quot;marks&quot;: 88 },
+{ &quot;subject&quot;: &quot;Science&quot;, &quot;marks&quot;: 92 }
+]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Arrays allow storing multiple related values inside a single field.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the main purpose of the insertOne() method?</p>
+<p class="text-base text-slate-700 leading-relaxed">How does MongoDB handle the _id field during insert operations?</p>
+<p class="text-base text-slate-700 leading-relaxed">When should you use insertMany()?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a nested object? Provide an example.</p>
+<p class="text-base text-slate-700 leading-relaxed">Give one example of when an array might be used in a document.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The method used to insert multiple documents is:
+a) insertGroup()
+b) insertMany()
+c) addDocuments()</p>
+<p class="text-base text-slate-700 leading-relaxed">Arrays in MongoDB can store:
+a) Only strings
+b) Only numbers
+c) Any data type, including objects</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested objects help store:
+a) Unrelated information
+b) Related structured information
+c) Empty values</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Insert the following document into a collection named courses:</p>
+<p class="text-base text-slate-700 leading-relaxed">A document with:</p>
+<p class="text-base text-slate-700 leading-relaxed">A string field</p>
+<p class="text-base text-slate-700 leading-relaxed">A nested object</p>
+<p class="text-base text-slate-700 leading-relaxed">An array</p>
+<p class="text-base text-slate-700 leading-relaxed">Template:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;courseName&quot;: &quot;&quot;,
+&quot;trainer&quot;: {
+&quot;name&quot;: &quot;&quot;,
+&quot;experience&quot;:
+},
+&quot;topics&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Write and execute your version of this document using insertOne().</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-2/part8.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 8</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 02 Master View</a>
+        <a href="/mern-stack/module-2/part10.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 10 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 02 Part 9
+  </footer>
+  
+</body>
+</html>

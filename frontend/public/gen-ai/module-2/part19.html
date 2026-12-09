@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 2: Part 19 - Pydantic and data validation | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/gen-ai/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <span class="hidden sm:inline">Gen AI &amp; LLMs Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 2: Part 19 &bull; Pydantic and data validation</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/gen-ai/module-2/part18.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 18</a>
+        <a href="/gen-ai/module-2/part20.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 20 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600 flex-wrap">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/gen-ai/index.html" class="hover:text-brand-700">Gen AI &amp; LLMs</a><span>/</span>
+        <span>Module 2</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 19</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 19 of 21</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 90%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+
+    <!-- TOPIC HERO CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+          Module 02 &bull; Topic 19 of 21
+        </span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 1: AI, Python &amp; Mathematical Foundations &amp;bull; Weeks 1–3</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Pydantic and data validation</h1>
+      <p class="text-sm sm:text-base text-sky-100">Python Programming for AI Engineering</p>
+    </div>
+
+    <!-- MODULE TOPIC NAVIGATION STRIP -->
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer select-none">
+        Browse All 21 Topics in Module 02 (Currently on Part 19)
+      </summary>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <a href="/gen-ai/module-2/part1.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">1. Python environment setup</a><a href="/gen-ai/module-2/part2.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">2. Variables and data types</a><a href="/gen-ai/module-2/part3.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">3. Conditional statements and loops</a><a href="/gen-ai/module-2/part4.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">4. Lists, tuples, sets and dictionaries</a><a href="/gen-ai/module-2/part5.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">5. Functions and lambda functions</a><a href="/gen-ai/module-2/part6.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">6. List and dictionary comprehensions</a><a href="/gen-ai/module-2/part7.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">7. Modules and packages</a><a href="/gen-ai/module-2/part8.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">8. Object-oriented programming</a><a href="/gen-ai/module-2/part9.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">9. Classes, objects and inheritance</a><a href="/gen-ai/module-2/part10.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">10. Type hints and dataclasses</a><a href="/gen-ai/module-2/part11.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">11. Exception handling</a><a href="/gen-ai/module-2/part12.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">12. File handling</a><a href="/gen-ai/module-2/part13.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">13. JSON and CSV processing</a><a href="/gen-ai/module-2/part14.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">14. Environment variables and API keys</a><a href="/gen-ai/module-2/part15.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">15. Virtual environments and package management</a><a href="/gen-ai/module-2/part16.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">16. HTTP methods and REST APIs</a><a href="/gen-ai/module-2/part17.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">17. Python Requests and HTTPX</a><a href="/gen-ai/module-2/part18.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">18. Asynchronous programming</a><a href="/gen-ai/module-2/part19.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-brand-600 text-white border-brand-600 font-bold">19. Pydantic and data validation</a><a href="/gen-ai/module-2/part20.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">20. Logging and debugging</a><a href="/gen-ai/module-2/part21.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">21. Git and GitHub fundamentals</a>
+      </div>
+    </details>
+
+    <!-- CONCEPT & ARCHITECTURE CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Concept &amp; Intuition</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Understanding Pydantic and data validation</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">Pydantic defines strongly typed data models that automatically parse, coerce, and validate messy user inputs and unreliable LLM JSON outputs cleanly at runtime.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">BaseModel Schemas</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Rejects missing keys, wrong types, or invalid numeric ranges immediately.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">FastAPI Integration</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Powers automatic request validation and OpenAPI/Swagger docs.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Structured LLM Outputs</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Pass Pydantic schema to Gemini/OpenAI structured output endpoints cleanly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNABLE PYTHON PROGRAM CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Hands-On Code</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python Example &amp; Verified Output</h2>
+        </div>
+        <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">pydantic_and_data_validation.py</span>
+      </div>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>def validate_agent_plan(data: dict) -&gt; dict:
+    assert isinstance(data.get(&quot;goal&quot;), str) and len(data[&quot;goal&quot;]) &gt; 2
+    steps = int(data.get(&quot;max_steps&quot;, 5))
+    assert 1 &lt;= steps &lt;= 20
+    return {&quot;goal&quot;: data[&quot;goal&quot;], &quot;max_steps&quot;: steps}
+
+print(&quot;Validated:&quot;, validate_agent_plan({&quot;goal&quot;: &quot;Summarize PDF&quot;, &quot;max_steps&quot;: &quot;4&quot;}))</pre>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 text-sm font-mono text-slate-800 border-t border-slate-200 whitespace-pre-wrap"><strong>Output:</strong>
+Validated: {&#x27;goal&#x27;: &#x27;Summarize PDF&#x27;, &#x27;max_steps&#x27;: 4}</div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Just like Pydantic's <code>BaseModel</code>, coercing types and checking constraints prevents bad payloads from corrupting tools.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKPOINT QUIZ -->
+    <section class="bg-sky-50/60 rounded-2xl p-6 border border-sky-200 space-y-3">
+      <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Quick Check</span>
+      <h3 class="text-base font-bold text-slate-900">What happens when an LLM returns max_steps=&#x27;abc&#x27; to a Pydantic int field?</h3>
+      <div class="space-y-2"><button type="button" onclick="checkQuiz(0, 1)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">A. Pydantic silently saves the string</button><button type="button" onclick="checkQuiz(1, 1)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">B. Validation raises a crisp typed ValidationError cleanly</button><button type="button" onclick="checkQuiz(2, 1)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">C. The server reboots</button></div>
+      <p id="quizFeedback" class="hidden text-sm font-bold pt-1"></p>
+    </section>
+
+    
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/gen-ai/module-2/part18.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 18</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/gen-ai/module-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 02 Master View</a>
+        <a href="/gen-ai/module-2/part20.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 20 &rarr;</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Gen AI &amp; LLMs &bull; Module 02 Part 19
+  </footer>
+
+  <script>
+    function checkQuiz(choice, correct) {
+      const el = document.getElementById('quizFeedback');
+      el.classList.remove('hidden');
+      if (choice === correct) {
+        el.textContent = 'Correct! You nailed this concept.';
+        el.className = 'text-sm font-bold pt-1 text-emerald-700';
+      } else {
+        el.textContent = 'Not quite—review the Concept & Code sections above and try again.';
+        el.className = 'text-sm font-bold pt-1 text-rose-700';
+      }
+    }
+  </script>
+</body>
+</html>

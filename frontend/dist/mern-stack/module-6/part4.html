@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Part 4 - Project – Basic React UI | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 06: Part 4 &bull; Project – Basic React UI</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-6/part3.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 3</a>
+        <a href="/mern-stack/module-6/part5.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 5 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 06</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 4</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 4 of 8</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 50%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 06 &bull; Unit 4 of 8</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Frontend Engineering (ReactJS Textbook Parts 1–2) &bull; Weeks 11–12</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Project – Basic React UI</h1>
+      <p class="text-sm sm:text-base text-sky-100">React.js Foundations, JSX, Components &amp; Hooks</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 8 Units in Module 06</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-6/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to React</a><a href="/mern-stack/module-6/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. JSX &amp; Rendering</a><a href="/mern-stack/module-6/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Components</a><a href="/mern-stack/module-6/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">4. Project – Basic React UI</a><a href="/mern-stack/module-6/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. useState Hook</a><a href="/mern-stack/module-6/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. useEffect Hook</a><a href="/mern-stack/module-6/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Handling Events &amp; Forms</a><a href="/mern-stack/module-6/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Interactive Counter &amp; Form</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">This project introduces how to build a simple multi-section React page using components.
+Students will learn how to structure a React UI, split it into reusable components, and pass props to customize content.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">In this mini-project, we will create a basic webpage with these sections:</p>
+<p class="text-base text-slate-700 leading-relaxed">Header</p>
+<p class="text-base text-slate-700 leading-relaxed">Hero Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Card Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Footer</p>
+<p class="text-base text-slate-700 leading-relaxed">Each part will be a separate component to help students understand component-based design.</p>
+<p class="text-base text-slate-700 leading-relaxed">The goal is to show:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure a page using components</p>
+<p class="text-base text-slate-700 leading-relaxed">How to pass props to customize the UI</p>
+<p class="text-base text-slate-700 leading-relaxed">How to reuse components for multiple items</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│      ├── Header.jsx
+│      ├── Hero.jsx
+│      ├── Card.jsx
+│      └── Footer.jsx
+├── App.jsx
+└── main.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating the Components</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Header Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Header.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Header() {
+return (
+&lt;header&gt;
+&lt;h1&gt;My React Website&lt;/h1&gt;
+&lt;/header&gt;
+);
+}
+export default Header;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Hero Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Hero.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Hero({ title, subtitle }) {
+return (
+&lt;section&gt;
+&lt;h2&gt;{title}&lt;/h2&gt;
+&lt;p&gt;{subtitle}&lt;/p&gt;
+&lt;/section&gt;
+);
+}
+export default Hero;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This component accepts props title and subtitle, making it customizable.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Card Component (Reusable)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Card.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Card({ heading, description }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{heading}&lt;/h3&gt;
+&lt;p&gt;{description}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default Card;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This component will be reused to display multiple cards.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">D. Footer Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Footer.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Footer() {
+return (
+&lt;footer&gt;
+&lt;p&gt;© 2025 My React Website&lt;/p&gt;
+&lt;/footer&gt;
+);
+}
+export default Footer;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Creating the App Layout</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Header from &quot;./components/Header&quot;;
+import Hero from &quot;./components/Hero&quot;;
+import Card from &quot;./components/Card&quot;;
+import Footer from &quot;./components/Footer&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;Header /&gt;
+&lt;Hero
+title=&quot;Welcome to React&quot;
+subtitle=&quot;Building UI with components&quot;
+/&gt;
+&lt;section&gt;
+&lt;h2&gt;Our Features&lt;/h2&gt;
+&lt;Card
+heading=&quot;Fast Development&quot;
+description=&quot;React makes UI building fast and efficient.&quot;
+/&gt;
+&lt;Card
+heading=&quot;Reusable Components&quot;
+description=&quot;Build once and reuse everywhere.&quot;
+/&gt;
+&lt;Card
+heading=&quot;Modern JavaScript&quot;
+description=&quot;React uses the latest JavaScript features.&quot;
+/&gt;
+&lt;/section&gt;
+&lt;Footer /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. What Students Learn From This Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this project, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure a page using multiple components</p>
+<p class="text-base text-slate-700 leading-relaxed">How to pass props to customize different sections</p>
+<p class="text-base text-slate-700 leading-relaxed">How to create reusable components (Card)</p>
+<p class="text-base text-slate-700 leading-relaxed">How components combine to form a complete UI</p>
+<p class="text-base text-slate-700 leading-relaxed">The basic layout of a React application</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Final Output Structure</h3>
+<p class="text-base text-slate-700 leading-relaxed">The final page will contain:</p>
+<p class="text-base text-slate-700 leading-relaxed">A header with a title</p>
+<p class="text-base text-slate-700 leading-relaxed">A hero section with customizable text</p>
+<p class="text-base text-slate-700 leading-relaxed">A features section with three reusable cards</p>
+<p class="text-base text-slate-700 leading-relaxed">A footer</p>
+<p class="text-base text-slate-700 leading-relaxed">This teaches the foundation of creating structured UI layouts in React.</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-6/part3.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 3</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 06 Master View</a>
+        <a href="/mern-stack/module-6/part5.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 5 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 06 Part 4
+  </footer>
+  
+</body>
+</html>

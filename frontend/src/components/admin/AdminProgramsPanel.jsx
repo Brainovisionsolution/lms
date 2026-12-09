@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Edit3, Save, BookOpen, Lock, Unlock, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Trash2, Edit3, Save, BookOpen, Lock, Unlock, ChevronDown, ChevronUp, Archive, Eye, EyeOff, ExternalLink } from 'lucide-react';
 import { apiRequest } from '../../api/client';
 
 export default function AdminProgramsPanel({ programs, onReload, onToast }) {
@@ -83,10 +83,40 @@ export default function AdminProgramsPanel({ programs, onReload, onToast }) {
   };
 
   const handleDeleteProgram = async (id) => {
-    if (!window.confirm('Delete this program and its modules?')) return;
-    await apiRequest(`/api/programs/${id}`, { method: 'DELETE' });
-    onToast('Program removed.');
-    await onReload();
+    if (!window.confirm('Delete this unused program and its modules?')) return;
+    try {
+      await apiRequest(`/api/programs/${id}`, { method: 'DELETE' });
+      onToast('Program removed.');
+      await onReload();
+    } catch (err) {
+      onToast(err.message);
+    }
+  };
+
+  const handleToggleArchive = async (p) => {
+    try {
+      const res = await apiRequest(`/api/programs/${p.id}/archive`, {
+        method: 'PATCH',
+        body: JSON.stringify({ isArchived: !p.isArchived })
+      });
+      onToast(res.message);
+      await onReload();
+    } catch (err) {
+      onToast(err.message);
+    }
+  };
+
+  const handleTogglePublish = async (p) => {
+    try {
+      const res = await apiRequest(`/api/programs/${p.id}/publish`, {
+        method: 'PATCH',
+        body: JSON.stringify({ isPublished: !p.isPublished })
+      });
+      onToast(res.message);
+      await onReload();
+    } catch (err) {
+      onToast(err.message);
+    }
   };
 
   const handleAddModule = async (programId) => {
@@ -269,6 +299,33 @@ export default function AdminProgramsPanel({ programs, onReload, onToast }) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  {p.programUrl && (
+                    <a
+                      href={p.programUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3 py-2 rounded-xl border border-sky-200 text-slate-700 hover:bg-sky-50 text-xs font-bold flex items-center gap-1"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" /> Preview
+                    </a>
+                  )}
+                  <button
+                    onClick={() => handleTogglePublish(p)}
+                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 ${
+                      p.isPublished ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-amber-200 bg-amber-50 text-amber-800'
+                    }`}
+                  >
+                    {p.isPublished ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                    {p.isPublished ? 'Published' : 'Unpublished'}
+                  </button>
+                  <button
+                    onClick={() => handleToggleArchive(p)}
+                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 ${
+                      p.isArchived ? 'border-amber-300 bg-amber-100 text-amber-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <Archive className="w-3.5 h-3.5" /> {p.isArchived ? 'Restore' : 'Archive'}
+                  </button>
                   <button
                     onClick={() => setExpandedId(isOpen ? null : p.id)}
                     className="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-blue-800 text-xs font-bold flex items-center gap-1"
@@ -280,11 +337,12 @@ export default function AdminProgramsPanel({ programs, onReload, onToast }) {
                     onClick={() => startEdit(p)}
                     className="px-3.5 py-2 rounded-xl border border-sky-200 text-blue-700 hover:bg-sky-50 text-xs font-bold flex items-center gap-1"
                   >
-                    <Edit3 className="w-3.5 h-3.5" /> Edit Program
+                    <Edit3 className="w-3.5 h-3.5" /> Edit
                   </button>
                   <button
                     onClick={() => handleDeleteProgram(p.id)}
                     className="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold"
+                    title="Delete unused course (or Archive to keep enrollments)"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

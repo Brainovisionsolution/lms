@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Part 5 - useState Hook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 06: Part 5 &bull; useState Hook</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-6/part4.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 4</a>
+        <a href="/mern-stack/module-6/part6.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 6 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 06</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 5</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 5 of 8</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 62%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 06 &bull; Unit 5 of 8</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Frontend Engineering (ReactJS Textbook Parts 1–2) &bull; Weeks 11–12</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">useState Hook</h1>
+      <p class="text-sm sm:text-base text-sky-100">React.js Foundations, JSX, Components &amp; Hooks</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 8 Units in Module 06</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-6/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to React</a><a href="/mern-stack/module-6/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. JSX &amp; Rendering</a><a href="/mern-stack/module-6/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Components</a><a href="/mern-stack/module-6/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Basic React UI</a><a href="/mern-stack/module-6/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">5. useState Hook</a><a href="/mern-stack/module-6/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. useEffect Hook</a><a href="/mern-stack/module-6/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Handling Events &amp; Forms</a><a href="/mern-stack/module-6/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Interactive Counter &amp; Form</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is State?</h3>
+<p class="text-base text-slate-700 leading-relaxed">State represents data that changes over time in a component.
+Whenever state changes, React automatically re-renders the component with updated values.</p>
+<p class="text-base text-slate-700 leading-relaxed">State is used for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Counters</p>
+<p class="text-base text-slate-700 leading-relaxed">Form inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Toggle buttons</p>
+<p class="text-base text-slate-700 leading-relaxed">Showing/hiding content</p>
+<p class="text-base text-slate-700 leading-relaxed">Dynamic UI updates</p>
+<p class="text-base text-slate-700 leading-relaxed">React provides the useState hook to manage state inside function components.</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [value, setValue] = useState(initialValue);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Updating State</h3>
+<p class="text-base text-slate-700 leading-relaxed">State should always be updated using the setter function returned by useState.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [count, setCount] = useState(0);
+function increase() {
+setCount(count + 1);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React updates the UI automatically when setCount runs.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. State Rules</h3>
+<p class="text-base text-slate-700 leading-relaxed">React enforces some important rules when using state:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 1: State updates are asynchronous</h4>
+<p class="text-base text-slate-700 leading-relaxed">React may batch multiple updates together.
+Never rely on the old value directly when updating multiple times.</p>
+<p class="text-base text-slate-700 leading-relaxed">Correct:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">setCount(prev =&gt; prev + 1);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 2: Do not modify state directly</h4>
+<p class="text-base text-slate-700 leading-relaxed">Incorrect:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">count = 5;   // Not allowed</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Correct:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">setCount(5);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 3: Hooks must be called at the top level</h4>
+<p class="text-base text-slate-700 leading-relaxed">Hooks cannot be used:</p>
+<p class="text-base text-slate-700 leading-relaxed">inside loops</p>
+<p class="text-base text-slate-700 leading-relaxed">inside conditions</p>
+<p class="text-base text-slate-700 leading-relaxed">inside nested functions</p>
+<p class="text-base text-slate-700 leading-relaxed">Correct:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function App() {
+const [name] = useState(&quot;React&quot;);
+return &lt;p&gt;{name}&lt;/p&gt;;
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Multiple States in a Component</h3>
+<p class="text-base text-slate-700 leading-relaxed">A component can have more than one state variable.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [name, setName] = useState(&quot;Praneeth&quot;);
+const [age, setAge] = useState(21);
+const [isLoggedIn, setIsLoggedIn] = useState(false);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Each state is independent.
+Updating one state does not affect the others.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Handling Input Fields with State</h3>
+<p class="text-base text-slate-700 leading-relaxed">State is commonly used to store form input values.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [username, setUsername] = useState(&quot;&quot;);
+function handleChange(e) {
+setUsername(e.target.value);
+}
+&lt;input type=&quot;text&quot; value={username} onChange={handleChange} /&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This is called a controlled input, because React controls the input value through state.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">Below is a small example demonstrating:</p>
+<p class="text-base text-slate-700 leading-relaxed">useState</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state</p>
+<p class="text-base text-slate-700 leading-relaxed">Multiple state values</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling input fields</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: UserForm.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function UserForm() {
+const [name, setName] = useState(&quot;&quot;);
+const [age, setAge] = useState(0);
+const [count, setCount] = useState(0);
+function handleSubmit(e) {
+e.preventDefault();
+console.log(&quot;User:&quot;, name, age);
+}
+return (
+&lt;div&gt;
+&lt;h2&gt;Profile Form&lt;/h2&gt;
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+value={name}
+placeholder=&quot;Enter name&quot;
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;input
+type=&quot;number&quot;
+value={age}
+placeholder=&quot;Enter age&quot;
+onChange={(e) =&gt; setAge(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+&lt;h3&gt;Counter Example&lt;/h3&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev + 1)}&gt;Increase&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev - 1)}&gt;Decrease&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default UserForm;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">State creation with useState</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state safely</p>
+<p class="text-base text-slate-700 leading-relaxed">Managing multiple states</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled form inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Component re-rendering based on state changes</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-6/part4.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 4</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 06 Master View</a>
+        <a href="/mern-stack/module-6/part6.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 6 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 06 Part 5
+  </footer>
+  
+</body>
+</html>

@@ -48,6 +48,10 @@ function LMSContent() {
     }
   };
 
+  const hideChrome =
+    currentPage === 'admin' ||
+    (currentPage === 'dashboard' && user?.role === 'student' && user?.approvalStatus === 'approved');
+
   return (
     <div className="min-h-screen flex flex-col bg-white selection:bg-sky-500 selection:text-white font-sans">
       {toastMessage && (
@@ -60,8 +64,8 @@ function LMSContent() {
         </div>
       )}
 
-      {currentPage !== 'admin' && (
-        <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      {!hideChrome && (
+        <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} onSelectProgram={handleOpenProgramDetails} />
       )}
 
       <main className="flex-1">
@@ -88,7 +92,7 @@ function LMSContent() {
         />
       )}
 
-      {currentPage !== 'admin' && (
+      {!hideChrome && (
         <Footer setCurrentPage={setCurrentPage} onSelectProgram={handleOpenProgramDetails} />
       )}
     </div>

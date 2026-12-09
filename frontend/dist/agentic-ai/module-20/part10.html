@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 20: Part 10 - RAG poisoning | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <span class="hidden sm:inline">AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 20: Part 10 &bull; RAG poisoning</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/agentic-ai/module-20/part9.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 9</a>
+        <a href="/agentic-ai/module-20/part11.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 11 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600 flex-wrap">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a><span>/</span>
+        <span>Module 20</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 10</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 10 of 24</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 42%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+
+    <!-- TOPIC HERO CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+          Module 20 &bull; Topic 10 of 24
+        </span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 7: Production AI, Deployment and LLMOps &amp;bull; Weeks 19–21</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">RAG poisoning</h1>
+      <p class="text-sm sm:text-base text-sky-100">Responsible AI, Agent Security and Red Teaming</p>
+    </div>
+
+    <!-- MODULE TOPIC NAVIGATION STRIP -->
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer select-none">
+        Browse All 24 Topics in Module 20 (Currently on Part 10)
+      </summary>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <a href="/agentic-ai/module-20/part1.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">1. Responsible AI principles</a><a href="/agentic-ai/module-20/part2.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">2. Fairness and algorithmic bias</a><a href="/agentic-ai/module-20/part3.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">3. Explainability and transparency</a><a href="/agentic-ai/module-20/part4.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">4. Data privacy and PII handling</a><a href="/agentic-ai/module-20/part5.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">5. Data minimization</a><a href="/agentic-ai/module-20/part6.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">6. Prompt injection</a><a href="/agentic-ai/module-20/part7.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">7. Indirect prompt injection</a><a href="/agentic-ai/module-20/part8.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">8. Jailbreaks</a><a href="/agentic-ai/module-20/part9.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">9. Data poisoning</a><a href="/agentic-ai/module-20/part10.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-brand-600 text-white border-brand-600 font-bold">10. RAG poisoning</a><a href="/agentic-ai/module-20/part11.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">11. Tool abuse</a><a href="/agentic-ai/module-20/part12.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">12. Excessive agent autonomy</a><a href="/agentic-ai/module-20/part13.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">13. Unauthorized actions and data exfiltration</a><a href="/agentic-ai/module-20/part14.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">14. Output validation</a><a href="/agentic-ai/module-20/part15.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">15. Input and output guardrails</a><a href="/agentic-ai/module-20/part16.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">16. Least-privilege access</a><a href="/agentic-ai/module-20/part17.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">17. Role-based access control</a><a href="/agentic-ai/module-20/part18.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">18. Secrets management</a><a href="/agentic-ai/module-20/part19.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">19. Sandboxing</a><a href="/agentic-ai/module-20/part20.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">20. Audit logging</a><a href="/agentic-ai/module-20/part21.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">21. Human approval mechanisms</a><a href="/agentic-ai/module-20/part22.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">22. Red-teaming methodologies</a><a href="/agentic-ai/module-20/part23.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">23. Incident detection and response</a><a href="/agentic-ai/module-20/part24.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">24. Intellectual property and AI governance</a>
+      </div>
+    </details>
+
+    <!-- CONCEPT & ARCHITECTURE CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Concept &amp; Intuition</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Understanding RAG poisoning</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">RAG poisoning upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+      
+      <figure class="rounded-2xl overflow-hidden border border-sky-200 bg-sky-50/40 shadow-sm">
+        <img src="/agentic-ai/assets/two-stage-rag.jpg" alt="RAG poisoning" class="w-full h-auto object-contain max-h-[380px] mx-auto bg-white" />
+        <figcaption class="px-4 py-2.5 text-sm text-slate-600 bg-sky-50/70 border-t border-sky-100">
+          <strong>Visual Architecture:</strong> Diagram illustrating concepts related to <em>RAG poisoning</em>.
+        </figcaption>
+      </figure>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Offline Index &amp; Online Query</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Quality Safeguards</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Agentic AI &amp; Autonomous Workflows</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNABLE PYTHON PROGRAM CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Hands-On Code</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python Example &amp; Verified Output</h2>
+        </div>
+        <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">rag_poisoning.py</span>
+      </div>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;RAG poisoning&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 text-sm font-mono text-slate-800 border-t border-slate-200 whitespace-pre-wrap"><strong>Output:</strong>
+RAG poisoning -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Retrieving exact source passages and attaching page citations prevents LLM hallucinations in <code>RAG poisoning</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKPOINT QUIZ -->
+    <section class="bg-sky-50/60 rounded-2xl p-6 border border-sky-200 space-y-3">
+      <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Quick Check</span>
+      <h3 class="text-base font-bold text-slate-900">Why do production RAG pipelines pair dense vector search with keyword/BM25 or Reranking?</h3>
+      <div class="space-y-2"><button type="button" onclick="checkQuiz(0, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">A. To catch exact IDs/acronyms and boost the truly relevant top evidence chunks</button><button type="button" onclick="checkQuiz(1, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">B. To delete source citations</button><button type="button" onclick="checkQuiz(2, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">C. To slow down answers</button></div>
+      <p id="quizFeedback" class="hidden text-sm font-bold pt-1"></p>
+    </section>
+
+    
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/agentic-ai/module-20/part9.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 9</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/module-20/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 20 Master View</a>
+        <a href="/agentic-ai/module-20/part11.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 11 &rarr;</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 20 Part 10
+  </footer>
+
+  <script>
+    function checkQuiz(choice, correct) {
+      const el = document.getElementById('quizFeedback');
+      el.classList.remove('hidden');
+      if (choice === correct) {
+        el.textContent = 'Correct! You nailed this concept.';
+        el.className = 'text-sm font-bold pt-1 text-emerald-700';
+      } else {
+        el.textContent = 'Not quite—review the Concept & Code sections above and try again.';
+        el.className = 'text-sm font-bold pt-1 text-rose-700';
+      }
+    }
+  </script>
+</body>
+</html>

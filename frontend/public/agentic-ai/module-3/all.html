@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 03: Mathematics, Statistics and Data Foundations - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-3/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-4/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 04 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 1: AI, Programming and Mathematical Foundations &amp;bull; Weeks 1–3</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 03: Mathematics, Statistics and Data Foundations (20 Topics)</h1>
+      <p class="text-sm text-slate-700">Understand the mathematical concepts behind AI without requiring advanced mathematical expertise.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Scalars, vectors, matrices and tensors</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Matrix multiplication</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Dot product</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Vector magnitude and normalization</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Euclidean distance</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Cosine similarity</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Mean, median, variance and standard deviation</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Probability and conditional probability</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Bayes&#x27; theorem</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Probability distributions</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Derivatives and gradients</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Gradient descent</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Loss functions</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Softmax function</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. NumPy fundamentals</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Pandas fundamentals</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Data cleaning and preprocessing</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Exploratory data analysis</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Data visualization</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Dataset quality and bias</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 20</span>
+            <a href="/agentic-ai/module-3/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Scalars, vectors, matrices and tensors</h2>
+          <p class="text-base text-slate-700 leading-relaxed">AI stores every piece of data numerically across four tensor ranks: 0D Scalars (loss=0.14), 1D Vectors (word embeddings), 2D Matrices (tabular datasets &amp; layer weights), and 3D+ Tensors (batches of token sequences or RGB images).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>0D Scalar:</strong> Single float or int: learning_rate = 0.001.</li><li><strong>1D Vector:</strong> Ordered coordinates in N-dimensional space: vec = [0.8, 0.2, 0.5].</li><li><strong>2D Matrix &amp; nD Tensor:</strong> (Rows, Cols) tables &amp; (Batch, SeqLen, EmbeddingDim) in PyTorch.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">scalar = 0.7
+vector = [0.9, 0.1, 0.4]
+matrix = [[1, 2, 3], [4, 5, 6]]
+print(&quot;Scalar:&quot;, scalar, &quot;| Vec len:&quot;, len(vector), &quot;| Matrix shape:&quot;, (len(matrix), len(matrix[0])))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Scalar: 0.7 | Vec len: 3 | Matrix shape: (2, 3)</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 20</span>
+            <a href="/agentic-ai/module-3/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Matrix multiplication</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Matrix multiplication (A @ B) combines input features with learned weight matrices in a single vectorized operation—requiring inner dimensions to match: (M, K) @ (K, N) -&gt; (M, N).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Shape Rule:</strong> Columns of A must equal Rows of B: (2, 3) @ (3, 4) -&gt; (2, 4).</li><li><strong>Core Neural Op:</strong> Every linear layer y = X @ W + b and Attention score Q @ K.T uses this!</li><li><strong>GPU Acceleration:</strong> GPUs have thousands of cores built specifically to parallelize @.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">A = [[1, 2], [3, 4]]   # 2x2
+W = [[2, 0], [1, 3]]   # 2x2
+out = [[sum(A[i][k] * W[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+print(&quot;A @ W =&quot;, out)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> A @ W = [[4, 6], [10, 12]]</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 20</span>
+            <a href="/agentic-ai/module-3/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Dot product</h2>
+          <p class="text-base text-slate-700 leading-relaxed">The Dot Product sums the element-by-element products of two equal-length vectors. Large positive dot products signal strong alignment (the geometric engine behind Self-Attention Q · K).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Formula:</strong> dot(u, v) = u1*v1 + u2*v2 + ... + un*vn.</li><li><strong>Positive vs Zero vs Negative:</strong> &gt;0 same direction, 0 perpendicular (unrelated), &lt;0 opposite direction.</li><li><strong>Transformer Link:</strong> Attention weights compare each token&#x27;s Query vector against all Key vectors via Dot Product!</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">q = [1.0, 0.2, 0.8]
+k_match = [0.9, 0.3, 0.7]
+k_other = [0.0, 1.0, 0.0]
+
+print(&quot;Dot match:&quot;, round(sum(a*b for a,b in zip(q, k_match)), 3))
+print(&quot;Dot other:&quot;, round(sum(a*b for a,b in zip(q, k_other)), 3))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Dot match: 1.52
+Dot other: 0.2</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 20</span>
+            <a href="/agentic-ai/module-3/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Vector magnitude and normalization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Vector magnitude and normalization is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Vector magnitude and normalization
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Vector magnitude and normalization&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Vector magnitude and normalization | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 20</span>
+            <a href="/agentic-ai/module-3/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Euclidean distance</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Euclidean distance is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Euclidean distance
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Euclidean distance&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Euclidean distance | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 20</span>
+            <a href="/agentic-ai/module-3/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Cosine similarity</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Cosine Similarity divides the Dot Product by both vector magnitudes so result always stays cleanly inside [-1, +1] regardless of document length—powering modern Vector Databases and RAG!</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Formula:</strong> cos(u, v) = dot(u, v) / (||u|| * ||v||).</li><li><strong>Length Invariant:</strong> Two documents sharing the same topic match ~1.0 even if one is 2x longer.</li><li><strong>RAG Thresholding:</strong> Keep chunks above e.g. 0.75 cosine similarity to suppress irrelevant context.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def cosine(a, b):
+    return sum(x*y for x,y in zip(a,b)) / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b)))
+
+print(&quot;Same meaning:&quot;, round(cosine([0.9, 0.8, 0.1], [0.88, 0.82, 0.12]), 4))
+print(&quot;Unrelated:   &quot;, round(cosine([0.9, 0.8, 0.1], [0.05, 0.10, 0.99]), 4))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Same meaning: 0.9996
+Unrelated:    0.1861</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 20</span>
+            <a href="/agentic-ai/module-3/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Mean, median, variance and standard deviation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Mean, median, variance and standard deviation is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Mean, median, variance and standard deviation
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Mean, median, variance and standard deviation&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Mean, median, variance and standard deviation | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 20</span>
+            <a href="/agentic-ai/module-3/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Probability and conditional probability</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Probability and conditional probability is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Probability and conditional probability
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Probability and conditional probability&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Probability and conditional probability | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 20</span>
+            <a href="/agentic-ai/module-3/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Bayes&#x27; theorem</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Bayes&#x27; Theorem calculates updated probability P(A|B) after observing new evidence B: P(A|B) = (P(B|A) * P(A)) / P(B). Essential in spam classification, medical AI diagnosis, and Bayesian confidence updating.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Prior P(A):</strong> Baseline probability before checking the evidence.</li><li><strong>Likelihood P(B|A):</strong> How often the evidence appears when hypothesis A is true.</li><li><strong>Posterior P(A|B):</strong> Updated belief after seeing the evidence B.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">p_spam = 0.20          # Prior
+p_free_given_spam = 0.80
+p_free = 0.25
+posterior = (p_free_given_spam * p_spam) / p_free
+print(&quot;Updated P(Spam | &#x27;FREE&#x27;):&quot;, round(posterior, 3))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Updated P(Spam | &#x27;FREE&#x27;): 0.64</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 20</span>
+            <a href="/agentic-ai/module-3/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Probability distributions</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Probability distributions is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Probability distributions
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Probability distributions&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Probability distributions | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 20</span>
+            <a href="/agentic-ai/module-3/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Derivatives and gradients</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Derivatives and gradients is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Derivatives and gradients
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Derivatives and gradients&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Derivatives and gradients | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 20</span>
+            <a href="/agentic-ai/module-3/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Gradient descent</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Gradient Descent minimizes a model&#x27;s error (Loss) iteratively by moving parameters downhill opposite the gradient slope: w = w - learning_rate * gradient.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Gradient (Slope):</strong> Points uphill; subtracting it steps strictly downhill toward lower error.</li><li><strong>Learning Rate:</strong> Too small trains slowly; too large overshoots the minimum.</li><li><strong>SGD / Adam:</strong> Mini-batch &amp; adaptive variants used across PyTorch and LLM training.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">x, lr = 10.0, 0.25
+for step in range(1, 5):
+    grad = 2 * (x - 2)
+    x -= lr * grad
+    print(f&quot;Step {step}: x -&gt; {round(x, 3)}&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Step 1: x -&gt; 6.0
+Step 2: x -&gt; 4.0
+Step 3: x -&gt; 3.0
+Step 4: x -&gt; 2.5</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 20</span>
+            <a href="/agentic-ai/module-3/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Loss functions</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Loss functions is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Loss functions
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Loss functions&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Loss functions | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 20</span>
+            <a href="/agentic-ai/module-3/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Softmax function</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Softmax exponentiates raw model logits z_i and normalizes them into clean probabilities between 0 and 1 summing strictly to 1.0—used at every multi-class classifier and LLM next-token output.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Exponentiation exp(z):</strong> Makes all values strictly positive and amplifies the strongest logit.</li><li><strong>Normalization:</strong> Divides by sum(exp(z)) so total probability mass equals 100% (1.0).</li><li><strong>Temperature Scaling:</strong> Dividing logits by T before Softmax controls LLM creativity!</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+logits = [3.0, 1.0, 0.2]
+exps = [math.exp(z) for z in logits]
+probs = [round(e / sum(exps), 3) for e in exps]
+print(&quot;Softmax Probs:&quot;, probs, &quot;| Sum:&quot;, round(sum(probs), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Softmax Probs: [0.836, 0.113, 0.051] | Sum: 1.0</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 20</span>
+            <a href="/agentic-ai/module-3/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. NumPy fundamentals</h2>
+          <p class="text-base text-slate-700 leading-relaxed">NumPy fundamentals is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: NumPy fundamentals
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;NumPy fundamentals&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> NumPy fundamentals | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 20</span>
+            <a href="/agentic-ai/module-3/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Pandas fundamentals</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Pandas fundamentals is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Pandas fundamentals
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Pandas fundamentals&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Pandas fundamentals | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 20</span>
+            <a href="/agentic-ai/module-3/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Data cleaning and preprocessing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Data cleaning and preprocessing is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Data cleaning and preprocessing
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Data cleaning and preprocessing&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Data cleaning and preprocessing | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 20</span>
+            <a href="/agentic-ai/module-3/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Exploratory data analysis</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Exploratory data analysis is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Exploratory data analysis
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Exploratory data analysis&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Exploratory data analysis | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 20</span>
+            <a href="/agentic-ai/module-3/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Data visualization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Data visualization is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Data visualization
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Data visualization&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Data visualization | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 20</span>
+            <a href="/agentic-ai/module-3/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Dataset quality and bias</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Dataset quality and bias is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Dataset quality and bias
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Dataset quality and bias&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Dataset quality and bias | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-2/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-4/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 04 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

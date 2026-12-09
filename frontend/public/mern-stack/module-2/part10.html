@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 02: Part 10 - Read Operations | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 02: Part 10 &bull; Read Operations</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-2/part9.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 9</a>
+        <a href="/mern-stack/module-2/part11.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 11 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 02</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 10</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 10 of 13</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 77%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 02 &bull; Unit 10 of 13</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 2: Database Engineering (MongoDB Textbook Parts 1–3) &bull; Weeks 3–4</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Read Operations</h1>
+      <p class="text-sm sm:text-base text-sky-100">MongoDB Foundations, Data &amp; CRUD</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 13 Units in Module 02</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-2/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to Databases</a><a href="/mern-stack/module-2/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. MongoDB Architecture Overview</a><a href="/mern-stack/module-2/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Installing &amp; Setting Up MongoDB</a><a href="/mern-stack/module-2/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Introduction to MongoDB Tools</a><a href="/mern-stack/module-2/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. MongoDB Data Types</a><a href="/mern-stack/module-2/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Understanding Document Structure</a><a href="/mern-stack/module-2/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with Documents in Compass</a><a href="/mern-stack/module-2/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Create Your First MongoDB Database</a><a href="/mern-stack/module-2/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Create Operations</a><a href="/mern-stack/module-2/part10.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">10. Read Operations</a><a href="/mern-stack/module-2/part11.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">11. Update Operations</a><a href="/mern-stack/module-2/part12.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">12. Delete Operations</a><a href="/mern-stack/module-2/part13.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">13. Project – Student Records Management</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">Read operations allow users to retrieve data stored in MongoDB collections. MongoDB provides flexible methods to find documents, apply filters, combine conditions with logical operators, and control which fields are returned.
+This unit covers all essential read operations used in real-world applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.1 find() and findOne()</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">find()</h4>
+<p class="text-base text-slate-700 leading-relaxed">The find() method retrieves all documents that match a given query.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collectionName.find(query)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve all documents from the students collection:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find()</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve students aged 15:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: 15 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">findOne()</h4>
+<p class="text-base text-slate-700 leading-relaxed">The findOne() method retrieves only the first matching document.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.findOne({ &quot;grade&quot;: &quot;10th&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns a single document even if multiple documents match.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.2 Filtering Documents</h3>
+<p class="text-base text-slate-700 leading-relaxed">Filters allow retrieving only those documents that meet specific conditions.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Students from Hyderabad</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;city&quot;: &quot;Hyderabad&quot; })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Students taking “Math” subject</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;subjects&quot;: &quot;Math&quot; })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Filtering is the most common type of read operation and forms the basis of all query operations.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.3 Comparison Operators</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB provides comparison operators for advanced filtering.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Operators:</h4>
+<p class="text-base text-slate-700 leading-relaxed">$eq – Equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$ne – Not equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$gt – Greater than</p>
+<p class="text-base text-slate-700 leading-relaxed">$lt – Less than</p>
+<p class="text-base text-slate-700 leading-relaxed">$gte – Greater than or equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$lte – Less than or equal to</p>
+<p class="text-base text-slate-700 leading-relaxed">$in – Matches any value in an array</p>
+<p class="text-base text-slate-700 leading-relaxed">$nin – Not in an array</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Examples:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Students aged greater than 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: { &quot;$gt&quot;: 14 } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Students not in grade 9:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;grade&quot;: { &quot;$ne&quot;: &quot;9th&quot; } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Students aged 14 or 15:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: { &quot;$in&quot;: [14, 15] } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Students not aged 13 or 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({ &quot;age&quot;: { &quot;$nin&quot;: [13, 14] } })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Comparison operators make filtering more precise and powerful.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.4 Logical Operators</h3>
+<p class="text-base text-slate-700 leading-relaxed">Logical operators combine multiple conditions in a single query.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Common Logical Operators:</h4>
+<p class="text-base text-slate-700 leading-relaxed">$and</p>
+<p class="text-base text-slate-700 leading-relaxed">$or</p>
+<p class="text-base text-slate-700 leading-relaxed">$not</p>
+<p class="text-base text-slate-700 leading-relaxed">$nor</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Examples:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Using $and</p>
+<p class="text-base text-slate-700 leading-relaxed">Students aged 15 and studying in grade 10:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;$and&quot;: [
+{ &quot;age&quot;: 15 },
+{ &quot;grade&quot;: &quot;10th&quot; }
+]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Using $or</p>
+<p class="text-base text-slate-700 leading-relaxed">Students aged 14 or 15:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;$or&quot;: [
+{ &quot;age&quot;: 14 },
+{ &quot;age&quot;: 15 }
+]
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Using $not</p>
+<p class="text-base text-slate-700 leading-relaxed">Students whose age is not 14:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({
+&quot;age&quot;: { &quot;$not&quot;: { &quot;$eq&quot;: 14 } }
+})</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Logical operators allow combining multiple query rules to create complex filtering conditions.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">10.5 Projections</h3>
+<p class="text-base text-slate-700 leading-relaxed">A projection specifies which fields should be included or excluded in the output.
+This is useful for improving readability and reducing unnecessary data transfer.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.collection.find(query, projection)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Include selected fields</h4>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve only name and grade:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;name&quot;: 1, &quot;grade&quot;: 1 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Exclude specific fields</h4>
+<p class="text-base text-slate-700 leading-relaxed">Exclude the _id field:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;_id&quot;: 0 })</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Combined projection</h4>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve only name (include) and exclude _id:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;name&quot;: 1, &quot;_id&quot;: 0 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Projections allow producing clean, focused output suitable for reports and UI displays.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the difference between find() and findOne()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all documents where age is greater than 16.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of the $in operator?</p>
+<p class="text-base text-slate-700 leading-relaxed">When would you use the $or operator?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain what a projection is.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">The operator used to match any value in a list is:
+a) $ne
+b) $in
+c) $not</p>
+<p class="text-base text-slate-700 leading-relaxed">The method that returns only one matching document is:
+a) find()
+b) findOne()
+c) findAll()</p>
+<p class="text-base text-slate-700 leading-relaxed">Projections are used to:
+a) Insert documents
+b) Specify output fields
+c) Delete documents</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find all students studying “Science” as a subject.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to find students aged between 14 and 16 (inclusive).</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a projection that displays only the name and age fields while hiding _id.</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-2/part9.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 9</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 02 Master View</a>
+        <a href="/mern-stack/module-2/part11.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 11 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 02 Part 10
+  </footer>
+  
+</body>
+</html>

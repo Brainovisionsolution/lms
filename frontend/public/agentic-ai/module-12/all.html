@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 12: Agent Workflows, Planning and Reasoning - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-12/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-13/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 13 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 4: Core Agentic AI Engineering &amp;bull; Weeks 10–12</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 12: Agent Workflows, Planning and Reasoning (23 Topics)</h1>
+      <p class="text-sm text-slate-700">Build agents capable of completing complex, multi-step tasks reliably.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Deterministic workflows</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Prompt chaining</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Intent classification and routing</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Parallelization</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Orchestrator-worker patterns</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Evaluator-optimizer patterns</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Goal-oriented planning</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Task decomposition</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. ReAct architecture</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Plan-and-execute architecture</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Reflection and self-evaluation</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Search-based planning concepts</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Dynamic replanning</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Task dependencies</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. State machines</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Directed acyclic graphs</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Execution budgets</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Maximum iteration limits</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Error detection and recovery</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Human-in-the-loop</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Human-on-the-loop</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Approval checkpoints</a><a href="#topic-23" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">23. Autonomous execution boundaries</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 23</span>
+            <a href="/agentic-ai/module-12/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Deterministic workflows</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Deterministic workflows bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Deterministic workflows&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Deterministic workflows -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 23</span>
+            <a href="/agentic-ai/module-12/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Prompt chaining</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Prompt chaining bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Prompt chaining&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Prompt chaining -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 23</span>
+            <a href="/agentic-ai/module-12/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Intent classification and routing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Intent classification and routing bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Intent classification and routing&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Intent classification and routing -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 23</span>
+            <a href="/agentic-ai/module-12/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Parallelization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Parallelization bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Parallelization&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Parallelization -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 23</span>
+            <a href="/agentic-ai/module-12/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Orchestrator-worker patterns</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Orchestrator-worker patterns bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Orchestrator-worker patterns&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Orchestrator-worker patterns -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 23</span>
+            <a href="/agentic-ai/module-12/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Evaluator-optimizer patterns</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Evaluator-optimizer patterns bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Evaluator-optimizer patterns&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Evaluator-optimizer patterns -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 23</span>
+            <a href="/agentic-ai/module-12/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Goal-oriented planning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Goal-oriented planning bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Goal-oriented planning&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Goal-oriented planning -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 23</span>
+            <a href="/agentic-ai/module-12/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Task decomposition</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Task decomposition governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Task decomposition&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 23</span>
+            <a href="/agentic-ai/module-12/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. ReAct architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">ReAct architecture bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;ReAct architecture&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> ReAct architecture -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 23</span>
+            <a href="/agentic-ai/module-12/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Plan-and-execute architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Plan-and-execute architecture bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Plan-and-execute architecture&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Plan-and-execute architecture -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 23</span>
+            <a href="/agentic-ai/module-12/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Reflection and self-evaluation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Reflection and self-evaluation bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Reflection and self-evaluation&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Reflection and self-evaluation -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 23</span>
+            <a href="/agentic-ai/module-12/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Search-based planning concepts</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Search-based planning concepts bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Search-based planning concepts&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Search-based planning concepts -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 23</span>
+            <a href="/agentic-ai/module-12/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Dynamic replanning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Dynamic replanning bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Dynamic replanning&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Dynamic replanning -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 23</span>
+            <a href="/agentic-ai/module-12/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Task dependencies</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Task dependencies bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Task dependencies&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Task dependencies -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 23</span>
+            <a href="/agentic-ai/module-12/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. State machines</h2>
+          <p class="text-base text-slate-700 leading-relaxed">State machines bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;State machines&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> State machines -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 23</span>
+            <a href="/agentic-ai/module-12/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Directed acyclic graphs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Directed acyclic graphs bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Directed acyclic graphs&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Directed acyclic graphs -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 23</span>
+            <a href="/agentic-ai/module-12/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Execution budgets</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Execution budgets bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Execution budgets&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Execution budgets -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 23</span>
+            <a href="/agentic-ai/module-12/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Maximum iteration limits</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Maximum iteration limits bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Maximum iteration limits&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Maximum iteration limits -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 23</span>
+            <a href="/agentic-ai/module-12/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Error detection and recovery</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Error detection and recovery is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Error detection and recovery.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Error detection and recovery seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Error detection and recovery&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Error detection and recovery in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 23</span>
+            <a href="/agentic-ai/module-12/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Human-in-the-loop</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Human-in-the-loop bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Human-in-the-loop&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Human-in-the-loop -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 23</span>
+            <a href="/agentic-ai/module-12/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Human-on-the-loop</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Human-on-the-loop bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Human-on-the-loop&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Human-on-the-loop -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 23</span>
+            <a href="/agentic-ai/module-12/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Approval checkpoints</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Approval checkpoints bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Approval checkpoints&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Approval checkpoints -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-23" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 23 of 23</span>
+            <a href="/agentic-ai/module-12/part23.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">23. Autonomous execution boundaries</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Autonomous execution boundaries bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Autonomous execution boundaries&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Autonomous execution boundaries -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-11/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-13/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 13 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

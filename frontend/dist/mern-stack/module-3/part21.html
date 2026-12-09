@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 03: Part 21 - Project – Deploy Your Database on Atlas | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 03: Part 21 &bull; Project – Deploy Your Database on Atlas</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-3/part20.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 20</a>
+        <a href="/mern-stack/module-3/part22.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 22 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 03</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 21</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 21 of 26</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 81%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 03 &bull; Unit 21 of 26</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 2: Database Mastery (MongoDB Textbook Parts 4–9) &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Project – Deploy Your Database on Atlas</h1>
+      <p class="text-sm sm:text-base text-sky-100">MongoDB Querying, Indexing, Aggregation &amp; Atlas Cloud</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 26 Units in Module 03</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-3/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Advanced Query Operators</a><a href="/mern-stack/module-3/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Array Query Operators</a><a href="/mern-stack/module-3/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Sorting &amp; Pagination</a><a href="/mern-stack/module-3/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Working with Projections</a><a href="/mern-stack/module-3/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Understanding Indexes</a><a href="/mern-stack/module-3/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Types of Indexes</a><a href="/mern-stack/module-3/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Performance Tools</a><a href="/mern-stack/module-3/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Indexing Best Practices</a><a href="/mern-stack/module-3/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Introduction to Aggregation</a><a href="/mern-stack/module-3/part10.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">10. Core Aggregation Stages</a><a href="/mern-stack/module-3/part11.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">11. Intermediate Aggregation Stages</a><a href="/mern-stack/module-3/part12.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">12. Project – Analytics Dashboard</a><a href="/mern-stack/module-3/part13.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">13. Schema Design Basics</a><a href="/mern-stack/module-3/part14.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">14. Relationship Types</a><a href="/mern-stack/module-3/part15.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">15. Real System Modeling</a><a href="/mern-stack/module-3/part16.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">16. Project – E-Commerce Data Model</a><a href="/mern-stack/module-3/part17.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">17. Setting Up MongoDB Atlas</a><a href="/mern-stack/module-3/part18.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">18. Managing Data in Atlas</a><a href="/mern-stack/module-3/part19.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">19. Security &amp; Access</a><a href="/mern-stack/module-3/part20.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">20. Monitoring &amp; Backups</a><a href="/mern-stack/module-3/part21.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">21. Project – Deploy Your Database on Atlas</a><a href="/mern-stack/module-3/part22.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">22. Movie &amp; OTT Database Project</a><a href="/mern-stack/module-3/part23.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">23. Gaming Leaderboard &amp; Player Stats Project</a><a href="/mern-stack/module-3/part24.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">24. Anime &amp; Cartoon Universe Data Modeling Project</a><a href="/mern-stack/module-3/part25.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">25. Social Media Mini-Database Project</a><a href="/mern-stack/module-3/part26.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">26. Sports Stats &amp; Match Analytics Project</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">This final unit provides a practical implementation of cloud deployment.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">34.1 Create a Cluster</h3>
+<p class="text-base text-slate-700 leading-relaxed">Choose free tier</p>
+<p class="text-base text-slate-700 leading-relaxed">Select region</p>
+<p class="text-base text-slate-700 leading-relaxed">Create database user</p>
+<p class="text-base text-slate-700 leading-relaxed">Whitelist your IP</p>
+<p class="text-base text-slate-700 leading-relaxed">Copy connection string</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">34.2 Migrate Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">Migration methods:</p>
+<p class="text-base text-slate-700 leading-relaxed">Upload JSON files</p>
+<p class="text-base text-slate-700 leading-relaxed">Use Compass import</p>
+<p class="text-base text-slate-700 leading-relaxed">Use mongoimport tool</p>
+<p class="text-base text-slate-700 leading-relaxed">Use mongosh with scripts</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">mongoimport --uri &quot;your-atlas-url&quot; --collection products --file products.json</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">34.3 Manage Cloud Collections</h3>
+<p class="text-base text-slate-700 leading-relaxed">Once data is migrated, manage collections using:</p>
+<p class="text-base text-slate-700 leading-relaxed">Atlas Data Explorer</p>
+<p class="text-base text-slate-700 leading-relaxed">Compass</p>
+<p class="text-base text-slate-700 leading-relaxed">mongosh</p>
+<p class="text-base text-slate-700 leading-relaxed">Application API</p>
+<p class="text-base text-slate-700 leading-relaxed">You can perform:</p>
+<p class="text-base text-slate-700 leading-relaxed">CRUD operations</p>
+<p class="text-base text-slate-700 leading-relaxed">Index creation</p>
+<p class="text-base text-slate-700 leading-relaxed">Aggregations</p>
+<p class="text-base text-slate-700 leading-relaxed">Performance monitoring</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 5 – Mini Assessment</h3></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Short Questions</h4>
+<p class="text-base text-slate-700 leading-relaxed">How do you upload data to an Atlas collection?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is it necessary to whitelist your IP before connecting?</p>
+<p class="text-base text-slate-700 leading-relaxed">Name two tools you can use to manage Atlas data.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Multiple Choice</h4>
+<p class="text-base text-slate-700 leading-relaxed">Which tool can import a JSON file into Atlas?
+a) mongoimport
+b) mongod
+c) compass-view</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-3/part20.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 20</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-3/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 03 Master View</a>
+        <a href="/mern-stack/module-3/part22.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 22 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 03 Part 21
+  </footer>
+  
+</body>
+</html>

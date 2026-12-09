@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 08: LLM Application Development and Prompt Engineering - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-8/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-9/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 09 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 3: Generative AI and Language Model Engineering &amp;bull; Weeks 7–9</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 08: LLM Application Development and Prompt Engineering (25 Topics)</h1>
+      <p class="text-sm text-slate-700">Build reliable applications using commercial and open-weight language models.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Foundation models and model providers</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Proprietary vs open-weight models</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Gemini API</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. OpenRouter API</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. OpenAI-compatible APIs</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Hugging Face ecosystem</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. System and user instructions</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Message history</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Zero-shot and few-shot prompting</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Role-based prompting</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Structured prompting</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Prompt templates</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Task decomposition through prompts</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Structured JSON outputs</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Schema validation</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Temperature, Top-P and Top-K</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Token limits and stop sequences</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Streaming responses</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Prompt versioning</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Model selection and routing</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. API rate limits</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Error handling and fallback models</a><a href="#topic-23" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">23. Token economics and cost calculation</a><a href="#topic-24" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">24. Introduction to multimodal prompting</a><a href="#topic-25" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">25. AI coding assistants and content-generation tools</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 25</span>
+            <a href="/agentic-ai/module-8/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Foundation models and model providers</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Foundation models and model providers governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Foundation models and model providers&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 25</span>
+            <a href="/agentic-ai/module-8/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Proprietary vs open-weight models</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Proprietary vs open-weight models governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Proprietary vs open-weight models&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 25</span>
+            <a href="/agentic-ai/module-8/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Gemini API</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Gemini API governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Gemini API&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 25</span>
+            <a href="/agentic-ai/module-8/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. OpenRouter API</h2>
+          <p class="text-base text-slate-700 leading-relaxed">OpenRouter API governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;OpenRouter API&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 25</span>
+            <a href="/agentic-ai/module-8/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. OpenAI-compatible APIs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">OpenAI-compatible APIs governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;OpenAI-compatible APIs&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 25</span>
+            <a href="/agentic-ai/module-8/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Hugging Face ecosystem</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Hugging Face ecosystem governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Hugging Face ecosystem&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 25</span>
+            <a href="/agentic-ai/module-8/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. System and user instructions</h2>
+          <p class="text-base text-slate-700 leading-relaxed">System and user instructions governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;System and user instructions&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 25</span>
+            <a href="/agentic-ai/module-8/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Message history</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Message history governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Message history&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 25</span>
+            <a href="/agentic-ai/module-8/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Zero-shot and few-shot prompting</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Zero-shot and few-shot prompting governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Zero-shot and few-shot prompting&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 25</span>
+            <a href="/agentic-ai/module-8/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Role-based prompting</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Role-based prompting governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Role-based prompting&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 25</span>
+            <a href="/agentic-ai/module-8/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Structured prompting</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Structured prompting governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Structured prompting&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 25</span>
+            <a href="/agentic-ai/module-8/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Prompt templates</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Prompt templates governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Prompt templates&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 25</span>
+            <a href="/agentic-ai/module-8/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Task decomposition through prompts</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Task decomposition through prompts governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Task decomposition through prompts&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 25</span>
+            <a href="/agentic-ai/module-8/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Structured JSON outputs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Structured JSON outputs governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Structured JSON outputs&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 25</span>
+            <a href="/agentic-ai/module-8/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Schema validation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Schema validation governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Schema validation&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 25</span>
+            <a href="/agentic-ai/module-8/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Temperature, Top-P and Top-K</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Temperature, Top-P and Top-K governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Temperature, Top-P and Top-K&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 25</span>
+            <a href="/agentic-ai/module-8/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Token limits and stop sequences</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Token limits and stop sequences governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Token limits and stop sequences&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 25</span>
+            <a href="/agentic-ai/module-8/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Streaming responses</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Streaming responses governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Streaming responses&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 25</span>
+            <a href="/agentic-ai/module-8/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Prompt versioning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Prompt versioning governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Prompt versioning&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 25</span>
+            <a href="/agentic-ai/module-8/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Model selection and routing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model selection and routing governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Model selection and routing&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 25</span>
+            <a href="/agentic-ai/module-8/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. API rate limits</h2>
+          <p class="text-base text-slate-700 leading-relaxed">API rate limits governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;API rate limits&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 25</span>
+            <a href="/agentic-ai/module-8/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Error handling and fallback models</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Error handling and fallback models governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Error handling and fallback models&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-23" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 23 of 25</span>
+            <a href="/agentic-ai/module-8/part23.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">23. Token economics and cost calculation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Token economics and cost calculation governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Token economics and cost calculation&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-24" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 24 of 25</span>
+            <a href="/agentic-ai/module-8/part24.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">24. Introduction to multimodal prompting</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Introduction to multimodal prompting governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Introduction to multimodal prompting&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-25" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 25 of 25</span>
+            <a href="/agentic-ai/module-8/part25.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">25. AI coding assistants and content-generation tools</h2>
+          <p class="text-base text-slate-700 leading-relaxed">AI coding assistants and content-generation tools governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;AI coding assistants and content-generation tools&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-7/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-9/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 09 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

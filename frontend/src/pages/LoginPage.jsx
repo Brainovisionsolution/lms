@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LogIn,
   Mail,
@@ -8,7 +8,8 @@ import {
   KeyRound,
   Send,
   GraduationCap,
-  CheckCircle2
+  CheckCircle2,
+  Clock
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -26,9 +27,24 @@ export default function LoginPage({ setCurrentPage, onShowToast, initialTab = 's
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [otpBanner, setOtpBanner] = useState(null);
+  const [timeLeftSec, setTimeLeftSec] = useState(0);
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!otpSent || timeLeftSec <= 0) return undefined;
+    const timer = setInterval(() => {
+      setTimeLeftSec((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [otpSent, timeLeftSec]);
+
+  const formatTimer = (sec) => {
+    const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+    const rem = String(sec % 60).padStart(2, '0');
+    return `${mins}:${rem}`;
+  };
 
   const handleStudentLogin = async (e) => {
     e.preventDefault();
@@ -67,8 +83,10 @@ export default function LoginPage({ setCurrentPage, onShowToast, initialTab = 's
     try {
       const res = await sendAdminOtp(adminEmail.trim().toLowerCase());
       setOtpSent(true);
+      setOtpCode('');
       setOtpBanner(res);
-      if (onShowToast) onShowToast('6-digit OTP generated for it@brainovision.in');
+      setTimeLeftSec(res.expiresInSeconds || 120);
+      if (onShowToast) onShowToast('6-digit OTP emailed to it@brainovision.in (valid 2 mins).');
     } catch (err) {
       setError(err.message || 'Unable to send Admin OTP.');
     } finally {
@@ -79,8 +97,11 @@ export default function LoginPage({ setCurrentPage, onShowToast, initialTab = 's
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
     setError('');
+    if (timeLeftSec <= 0) {
+      return setError('This OTP has expired after 2 minutes. Click Resend to get a new OTP.');
+    }
     if (!/^\d{6}$/.test(otpCode.trim())) {
-      return setError('Please enter the 6-digit numeric OTP.');
+      return setError('Please enter the 6-digit numeric OTP from your email.');
     }
 
     setLoading(true);
@@ -279,22 +300,30 @@ export default function LoginPage({ setCurrentPage, onShowToast, initialTab = 's
               ) : (
                 <form onSubmit={handleVerifyOtp} className="space-y-4">
                   {otpBanner && (
-                    <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm space-y-1.5">
-                      <p className="font-bold text-blue-900 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                        {otpBanner.message}
+                    <div className={`p-4 rounded-2xl border text-sm space-y-2 ${
+                      timeLeftSec > 0 ? 'bg-sky-50 border-sky-200' : 'bg-rose-50 border-rose-200'
+                    }`}>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className={`font-bold flex items-center gap-1.5 ${
+                          timeLeftSec > 0 ? 'text-blue-900' : 'text-rose-800'
+                        }`}>
+                          <CheckCircle2 className={`w-4 h-4 ${timeLeftSec > 0 ? 'text-blue-600' : 'text-rose-600'}`} />
+                          {timeLeftSec > 0
+                            ? 'OTP Sent to Email Inbox'
+                            : 'OTP Expired (2-Minute Limit Reached)'}
+                        </p>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-xs font-extrabold ${
+                          timeLeftSec > 0 ? 'bg-blue-600 text-white' : 'bg-rose-600 text-white'
+                        }`}>
+                          <Clock className="w-3.5 h-3.5" />
+                          {formatTimer(timeLeftSec)}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600">
+                        {timeLeftSec > 0
+                          ? `Check ${adminEmail} inbox (and spam folder) and enter the 6-digit OTP before the 2-minute timer expires.`
+                          : 'Your previous OTP is now invalid. Click Resend to receive a fresh 6-digit OTP by email.'}
                       </p>
-                      <p className="text-xs text-slate-600">{otpBanner.deliveryInfo}</p>
-                      {otpBanner.devOtpPreview && (
-                        <div className="mt-2 p-2.5 rounded-xl bg-white border border-dashed border-blue-400 flex items-center justify-between">
-                          <span className="text-xs font-semibold text-slate-600">
-                            Local SMTP Outbox OTP (configure SMTP inside Admin Settings for live Gmail delivery):
-                          </span>
-                          <span className="font-mono text-lg font-extrabold text-blue-700 tracking-widest">
-                            {otpBanner.devOtpPreview}
-                          </span>
-                        </div>
-                      )}
                     </div>
                   )}
 
@@ -306,17 +335,18 @@ export default function LoginPage({ setCurrentPage, onShowToast, initialTab = 's
                       type="text"
                       maxLength={6}
                       value={otpCode}
+                      disabled={timeLeftSec <= 0}
                       onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="••••••"
-                      className="w-full text-center font-mono text-2xl font-extrabold tracking-[0.5em] py-3 rounded-xl border border-sky-300 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-sky-200"
+                      className="w-full text-center font-mono text-2xl font-extrabold tracking-[0.5em] py-3 rounded-xl border border-sky-300 disabled:bg-slate-100 disabled:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-sky-200"
                     />
                   </div>
 
                   <div className="flex gap-3">
                     <button
                       type="submit"
-                      disabled={loading}
-                      className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-700 text-white font-bold text-sm shadow-lg"
+                      disabled={loading || timeLeftSec <= 0}
+                      className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-700 disabled:opacity-50 text-white font-bold text-sm shadow-lg"
                     >
                       {loading ? 'Verifying...' : 'Verify OTP & Enter Dashboard'}
                     </button>
@@ -326,6 +356,8 @@ export default function LoginPage({ setCurrentPage, onShowToast, initialTab = 's
                         setOtpSent(false);
                         setOtpCode('');
                         setOtpBanner(null);
+                        setTimeLeftSec(0);
+                        setError('');
                       }}
                       className="px-4 py-3 rounded-xl border border-sky-200 text-blue-700 font-bold text-sm hover:bg-sky-50"
                     >

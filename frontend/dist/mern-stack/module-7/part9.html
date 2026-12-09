@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 9 - Final Integration Project – React Portfolio Website | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 9 &bull; Final Integration Project – React Portfolio Website</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part8.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 8</a>
+        <a href="/mern-stack/index.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Course Complete &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 9</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 9 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 100%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 9 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Final Integration Project – React Portfolio Website</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">This project is a complete, real-world portfolio website built using modern React practices.
+Students will apply all core concepts learned, including components, props, hooks, routing, API calls, responsive design, and animations.</p>
+<p class="text-base text-slate-700 leading-relaxed">The final output will be a fully functional, clean, responsive portfolio website suitable for personal or professional use.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students will build a portfolio website with the following sections:</p>
+<p class="text-base text-slate-700 leading-relaxed">Hero Section</p>
+<p class="text-base text-slate-700 leading-relaxed">About Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Skills Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Projects Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Contact Section (with form)</p>
+<p class="text-base text-slate-700 leading-relaxed">Each section will be a separate React component.</p>
+<p class="text-base text-slate-700 leading-relaxed">Additionally, the project includes:</p>
+<p class="text-base text-slate-700 leading-relaxed">useState for managing form fields</p>
+<p class="text-base text-slate-700 leading-relaxed">React Router for multi-page navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">Optional API integration for sending contact form data</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive web design</p>
+<p class="text-base text-slate-700 leading-relaxed">Animations using AOS or Framer Motion</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Project Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     ├── Hero.jsx
+│     ├── About.jsx
+│     ├── Skills.jsx
+│     ├── ProjectCard.jsx
+│     └── Contact.jsx
+│
+├── pages/
+│     ├── Home.jsx
+│     └── ProjectsPage.jsx
+│
+├── App.jsx
+└── main.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating Project Components</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Hero Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Hero.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Hero() {
+return (
+&lt;section&gt;
+&lt;h1&gt;Hi, I&#x27;m Praneeth&lt;/h1&gt;
+&lt;p&gt;Frontend Developer | React Developer&lt;/p&gt;
+&lt;/section&gt;
+);
+}
+export default Hero;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. About Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">About.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function About() {
+return (
+&lt;section&gt;
+&lt;h2&gt;About Me&lt;/h2&gt;
+&lt;p&gt;
+I am a React developer passionate about building modern web applications.
+&lt;/p&gt;
+&lt;/section&gt;
+);
+}
+export default About;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Skills Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Skills.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Skills() {
+const skills = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;, &quot;React&quot;, &quot;Node.js&quot;];
+return (
+&lt;section&gt;
+&lt;h2&gt;Skills&lt;/h2&gt;
+&lt;ul&gt;
+{skills.map((skill) =&gt; (
+&lt;li key={skill}&gt;{skill}&lt;/li&gt;
+))}
+&lt;/ul&gt;
+&lt;/section&gt;
+);
+}
+export default Skills;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">D. Project Card Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">ProjectCard.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function ProjectCard({ title, description }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{title}&lt;/h3&gt;
+&lt;p&gt;{description}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default ProjectCard;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">E. Contact Component (with useState form)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Contact.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function Contact() {
+const [name, setName] = useState(&quot;&quot;);
+const [message, setMessage] = useState(&quot;&quot;);
+function handleSubmit(e) {
+e.preventDefault();
+console.log(&quot;Form submitted:&quot;, name, message);
+}
+return (
+&lt;section&gt;
+&lt;h2&gt;Contact&lt;/h2&gt;
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+placeholder=&quot;Enter your name&quot;
+value={name}
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;textarea
+placeholder=&quot;Message&quot;
+value={message}
+onChange={(e) =&gt; setMessage(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Send Message&lt;/button&gt;
+&lt;/form&gt;
+&lt;/section&gt;
+);
+}
+export default Contact;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Creating the Pages</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Home Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Home.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Hero from &quot;../components/Hero&quot;;
+import About from &quot;../components/About&quot;;
+import Skills from &quot;../components/Skills&quot;;
+import Contact from &quot;../components/Contact&quot;;
+function Home() {
+return (
+&lt;div&gt;
+&lt;Hero /&gt;
+&lt;About /&gt;
+&lt;Skills /&gt;
+&lt;Contact /&gt;
+&lt;/div&gt;
+);
+}
+export default Home;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Projects Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">ProjectsPage.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import ProjectCard from &quot;../components/ProjectCard&quot;;
+function ProjectsPage() {
+const projects = [
+{ title: &quot;Portfolio Website&quot;, description: &quot;My personal portfolio&quot; },
+{ title: &quot;Todo App&quot;, description: &quot;A simple React todo application&quot; },
+];
+return (
+&lt;section&gt;
+&lt;h2&gt;My Projects&lt;/h2&gt;
+{projects.map((project, index) =&gt; (
+&lt;ProjectCard
+key={index}
+title={project.title}
+description={project.description}
+/&gt;
+))}
+&lt;/section&gt;
+);
+}
+export default ProjectsPage;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Routing Setup</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import ProjectsPage from &quot;./pages/ProjectsPage&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;nav&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/projects&quot;&gt;Projects&lt;/NavLink&gt;
+&lt;/nav&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+&lt;Route path=&quot;/projects&quot; element={&lt;ProjectsPage /&gt;} /&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Optional: API Call for Contact Form</h3>
+<p class="text-base text-slate-700 leading-relaxed">If integrating backend:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">async function handleSubmit(e) {
+e.preventDefault();
+const response = await fetch(&quot;https://your-backend.com/api/contact&quot;, {
+method: &quot;POST&quot;,
+body: JSON.stringify({ name, message }),
+headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+});
+if (response.ok) {
+console.log(&quot;Message sent&quot;);
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7. Responsive Design with CSS</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students must apply:</p>
+<p class="text-base text-slate-700 leading-relaxed">Flexbox</p>
+<p class="text-base text-slate-700 leading-relaxed">CSS Grid</p>
+<p class="text-base text-slate-700 leading-relaxed">Media queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive units (%, rem, vw, vh)</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example media query:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">@media (max-width: 600px) {
+section {
+padding: 10px;
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">8. Animations (AOS / Framer Motion)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">AOS (Animate On Scroll)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Installation:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install aos</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Usage:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import AOS from &quot;aos&quot;;
+import &quot;aos/dist/aos.css&quot;;
+useEffect(() =&gt; {
+AOS.init();
+}, []);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">In JSX:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;h2 data-aos=&quot;fade-up&quot;&gt;Skills&lt;/h2&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Framer Motion</h4>
+<p class="text-base text-slate-700 leading-relaxed">Installation:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install framer-motion</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { motion } from &quot;framer-motion&quot;;
+&lt;motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }}&gt;
+Welcome
+&lt;/motion.div&gt;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9. What Students Achieve in This Final Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this portfolio website, students master:</p>
+<p class="text-base text-slate-700 leading-relaxed">Component-based UI design</p>
+<p class="text-base text-slate-700 leading-relaxed">Props and reusable components</p>
+<p class="text-base text-slate-700 leading-relaxed">useState for form handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Multi-page routing</p>
+<p class="text-base text-slate-700 leading-relaxed">Optional API integration</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive web layout</p>
+<p class="text-base text-slate-700 leading-relaxed">Animation effects</p>
+<p class="text-base text-slate-700 leading-relaxed">Organizing a real project folder structure</p>
+<p class="text-base text-slate-700 leading-relaxed">This project is suitable as:</p>
+<p class="text-base text-slate-700 leading-relaxed">A resume portfolio</p>
+<p class="text-base text-slate-700 leading-relaxed">Internship showcase</p>
+<p class="text-base text-slate-700 leading-relaxed">Real-world practice for frontend jobs</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part8.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 8</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/index.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Course Complete &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 9
+  </footer>
+  
+</body>
+</html>

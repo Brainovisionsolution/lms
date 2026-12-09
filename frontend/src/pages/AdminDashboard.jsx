@@ -18,17 +18,30 @@ import {
   Edit3,
   Mail,
   LogOut,
-  RefreshCw
+  RefreshCw,
+  Briefcase,
+  Layers,
+  Video,
+  Film,
+  Award,
+  BarChart3,
+  Plug
 } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import AdminQuizzesPanel from '../components/admin/AdminQuizzesPanel';
 import AdminAssignmentsPanel from '../components/admin/AdminAssignmentsPanel';
 import AdminProgramsPanel from '../components/admin/AdminProgramsPanel';
+import AdminAnalyticsPanel from '../components/admin/AdminAnalyticsPanel';
+import AdminInternshipsPanel from '../components/admin/AdminInternshipsPanel';
+import AdminBatchesPanel from '../components/admin/AdminBatchesPanel';
+import AdminLiveClassesPanel from '../components/admin/AdminLiveClassesPanel';
+import AdminRecordingsPanel from '../components/admin/AdminRecordingsPanel';
+import AdminSystemLogsPanel from '../components/admin/AdminSystemLogsPanel';
 
 export default function AdminDashboard({ setCurrentPage, onShowToast }) {
   const { user, programsList, reloadPrograms, logout } = useAuth();
-  const [tab, setTab] = useState('requests'); // overview | requests | students | bulk-csv | programs | quizzes | assignments | settings
+  const [tab, setTab] = useState('overview');
   const [loading, setLoading] = useState(true);
 
   const [overview, setOverview] = useState({ stats: {}, recentRequests: [], recentBatches: [] });
@@ -41,6 +54,14 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
   const [quizzes, setQuizzes] = useState([]);
   const [assignments, setAssignments] = useState([]);
   const [submissions, setSubmissions] = useState([]);
+  const [allPrograms, setAllPrograms] = useState([]);
+  const [internships, setInternships] = useState([]);
+  const [batches, setBatches] = useState([]);
+  const [liveClasses, setLiveClasses] = useState([]);
+  const [recordings, setRecordings] = useState([]);
+  const [courseRequests, setCourseRequests] = useState([]);
+  const [preselectedInternshipId, setPreselectedInternshipId] = useState('');
+  const [preselectedBatchId, setPreselectedBatchId] = useState('');
 
   // Access edit drawer
   const [editStudent, setEditStudent] = useState(null);
@@ -99,22 +120,55 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
     setLoading(true);
     try {
       const { reqFilter: stFilter, searchQ: qVal } = filterRef.current;
-      const [ov, rq, st, qz, asg, sub, cfg] = await Promise.all([
+      const results = await Promise.allSettled([
         apiRequest('/api/admin/overview'),
         apiRequest(`/api/admin/requests?status=${stFilter}&q=${encodeURIComponent(qVal)}`),
         apiRequest('/api/admin/students'),
         apiRequest('/api/admin/quizzes'),
         apiRequest('/api/admin/assignments'),
         apiRequest('/api/admin/submissions'),
-        apiRequest('/api/admin/settings')
+        apiRequest('/api/admin/settings'),
+        apiRequest('/api/programs?includeAll=1'),
+        apiRequest('/api/admin/internships'),
+        apiRequest('/api/admin/batches'),
+        apiRequest('/api/admin/live-classes'),
+        apiRequest('/api/admin/recordings'),
+        apiRequest('/api/admin/course-requests')
       ]);
-      setOverview(ov);
-      setRequests(rq.requests || []);
-      setStudents(st.students || []);
-      setQuizzes(qz.quizzes || []);
-      setAssignments(asg.assignments || []);
-      setSubmissions(sub.submissions || []);
+
+      const pick = (idx, fallback = null) => (results[idx]?.status === 'fulfilled' ? results[idx].value : fallback);
+      const ov = pick(0);
+      const rq = pick(1);
+      const st = pick(2);
+      const qz = pick(3);
+      const asg = pick(4);
+      const sub = pick(5);
+      const cfg = pick(6);
+      const prgAll = pick(7);
+      const intRes = pick(8);
+      const batRes = pick(9);
+      const lcRes = pick(10);
+      const recRes = pick(11);
+      const crRes = pick(12);
+
+      if (ov) setOverview(ov);
+      if (rq) setRequests(rq.requests || []);
+      if (st) setStudents(st.students || []);
+      if (qz) setQuizzes(qz.quizzes || []);
+      if (asg) setAssignments(asg.assignments || []);
+      if (sub) setSubmissions(sub.submissions || []);
+      if (prgAll) setAllPrograms(prgAll.programs || []);
+      if (intRes) setInternships(intRes.internships || []);
+      if (batRes) setBatches(batRes.batches || []);
+      if (lcRes) setLiveClasses(lcRes.liveClasses || []);
+      if (recRes) setRecordings(recRes.recordings || []);
+      if (crRes) setCourseRequests(crRes.courseRequests || []);
       if (cfg?.smtp) setSmtp((prev) => ({ ...prev, ...cfg.smtp, pass: '' }));
+
+      const firstErr = results.find((r) => r.status === 'rejected');
+      if (firstErr && toastRef.current) {
+        toastRef.current(firstErr.reason?.message || 'Some admin modules failed to load.');
+      }
     } catch (err) {
       if (toastRef.current) toastRef.current(err.message);
     } finally {
@@ -285,15 +339,43 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
   };
 
   const stats = overview.stats || {};
-  const navItems = [
-    { id: 'overview', label: 'Analytics Overview', icon: ShieldCheck },
-    { id: 'requests', label: `Access Requests (${stats.pendingRequests || 0})`, icon: Clock },
-    { id: 'students', label: `Students (${stats.totalStudents || 0})`, icon: Users },
-    { id: 'bulk-csv', label: 'CSV Bulk Import (500)', icon: FileSpreadsheet },
-    { id: 'programs', label: `Programs & Modules (${programsList.length})`, icon: BookOpen },
-    { id: 'quizzes', label: `Quizzes (${quizzes.length})`, icon: HelpCircle },
-    { id: 'assignments', label: `Coding & Assignments (${assignments.length})`, icon: Code2 },
-    { id: 'settings', label: 'OTP & Email Settings', icon: Settings }
+  const sidebarSections = [
+    {
+      heading: 'GENERAL',
+      items: [
+        { id: 'overview', label: 'Overview & Analytics', icon: BarChart3 },
+        { id: 'students', label: `Students (${stats.totalStudents || 0})`, icon: Users },
+        { id: 'requests', label: `Registration Requests (${stats.pendingRequests || 0})`, icon: Clock },
+        { id: 'bulk-csv', label: 'Bulk Student Import', icon: FileSpreadsheet }
+      ]
+    },
+    {
+      heading: 'LEARNING MANAGEMENT',
+      items: [
+        { id: 'programs', label: `Courses (${allPrograms.length || programsList.length})`, icon: BookOpen },
+        { id: 'internships', label: `Internships (${internships.length})`, icon: Briefcase },
+        { id: 'batches', label: `Batches (${batches.length})`, icon: Layers },
+        { id: 'live-classes', label: `Live Classes (${liveClasses.length})`, icon: Video },
+        { id: 'recordings', label: `Class Recordings (${recordings.length})`, icon: Film }
+      ]
+    },
+    {
+      heading: 'ASSESSMENTS',
+      items: [
+        { id: 'quizzes', label: `Quizzes (${quizzes.length})`, icon: HelpCircle },
+        { id: 'assignments', label: `Assignments (${assignments.length})`, icon: Code2 },
+        { id: 'certificates', label: 'Certificates', icon: Award }
+      ]
+    },
+    {
+      heading: 'SYSTEM',
+      items: [
+        { id: 'email-logs', label: 'Email Logs', icon: Mail },
+        { id: 'reports', label: 'Reports', icon: FileSpreadsheet },
+        { id: 'integrations', label: 'Integrations', icon: Plug },
+        { id: 'settings', label: 'Settings', icon: Settings }
+      ]
+    }
   ];
 
   return (
@@ -304,31 +386,39 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
           <div className="flex items-center gap-2.5">
             <img src="/brainovision-logo.png" alt="Brainovision" className="h-9 w-auto bg-white rounded-lg p-1" />
             <div>
-              <p className="text-xs uppercase tracking-widest text-sky-100 font-bold">Admin Control Center</p>
-              <p className="text-sm font-extrabold truncate">{user.email}</p>
+              <p className="text-[11px] uppercase tracking-widest text-sky-100 font-bold">BRAINOVISION LMS</p>
+              <p className="text-xs font-semibold text-white/90">Administration Console</p>
+              <p className="text-[11px] text-sky-100 truncate">{user.email}</p>
             </div>
           </div>
         </div>
 
-        <nav className="p-3 space-y-1 flex-1 overflow-x-auto lg:overflow-x-visible flex lg:flex-col gap-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = tab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setTab(item.id)}
-                className={`px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 whitespace-nowrap transition-all text-left ${
-                  active
-                    ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md'
-                    : 'text-slate-700 hover:bg-sky-50 hover:text-blue-700'
-                }`}
-              >
-                <Icon className="w-4 h-4 flex-shrink-0" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+        <nav className="p-3 space-y-4 flex-1 overflow-x-auto lg:overflow-y-auto flex lg:flex-col gap-2">
+          {sidebarSections.map((sec) => (
+            <div key={sec.heading} className="space-y-1 flex lg:flex-col gap-1">
+              <p className="hidden lg:block px-3 pt-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                {sec.heading}
+              </p>
+              {sec.items.map((item) => {
+                const Icon = item.icon;
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setTab(item.id)}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 whitespace-nowrap transition-all text-left ${
+                      active
+                        ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md'
+                        : 'text-slate-700 hover:bg-sky-50 hover:text-blue-700'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 flex-shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div className="p-4 border-t border-sky-100 hidden lg:block">
@@ -361,72 +451,77 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
           </button>
         </div>
 
-        {/* 1. OVERVIEW */}
-        {tab === 'overview' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { label: 'Pending Approval Requests', value: stats.pendingRequests || 0, sub: 'Waiting Room queue' },
-                { label: 'Approved Students', value: stats.approvedStudents || 0, sub: 'Active LMS learners' },
-                { label: 'Programs & Modules', value: `${stats.totalPrograms || 0} / ${stats.totalModules || 0}`, sub: 'Live curriculum' },
-                { label: 'Quizzes & Assignments', value: `${stats.totalQuizzes || 0} / ${stats.totalAssignments || 0}`, sub: `${stats.pendingSubmissions || 0} pending review` }
-              ].map((card, i) => (
-                <div key={i} className="bg-white rounded-2xl border border-sky-200 p-5 shadow-sm">
-                  <p className="text-xs font-bold uppercase text-blue-700">{card.label}</p>
-                  <p className="text-3xl font-extrabold text-slate-900 mt-1">{card.value}</p>
-                  <p className="text-xs text-slate-500 mt-1">{card.sub}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl border border-sky-200 p-5 shadow-sm space-y-3">
-                <h3 className="font-extrabold text-slate-900">Recent Student Requests</h3>
-                {(overview.recentRequests || []).length === 0 ? (
-                  <p className="text-sm text-slate-500">No student registrations yet.</p>
-                ) : (
-                  overview.recentRequests.map((r) => (
-                    <div key={r.id} className="p-3 rounded-xl bg-sky-50/50 border border-sky-100 flex items-center justify-between gap-2 text-sm">
-                      <div>
-                        <p className="font-bold text-slate-900">{r.full_name} ({r.roll_no})</p>
-                        <p className="text-xs text-slate-600">{r.college_name}</p>
-                      </div>
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                        r.approval_status === 'approved' ? 'bg-blue-600 text-white' :
-                        r.approval_status === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-sky-200 text-blue-900'
-                      }`}>
-                        {r.approval_status}
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              <div className="bg-white rounded-2xl border border-sky-200 p-5 shadow-sm space-y-3">
-                <h3 className="font-extrabold text-slate-900">Recent CSV Bulk Import Batches</h3>
-                {(overview.recentBatches || []).length === 0 ? (
-                  <p className="text-sm text-slate-500">No CSV imports uploaded yet.</p>
-                ) : (
-                  overview.recentBatches.map((b) => (
-                    <div key={b.id} className="p-3 rounded-xl bg-sky-50/50 border border-sky-100 flex items-center justify-between text-xs">
-                      <div>
-                        <p className="font-bold text-slate-900 text-sm">{b.filename}</p>
-                        <p className="text-slate-500">Imported by {b.imported_by}</p>
-                      </div>
-                      <span className="font-bold text-blue-700">
-                        +{b.inserted_count} new / {b.updated_count} updated
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
+        {/* 1. OVERVIEW & ANALYTICS / REPORTS */}
+        {(tab === 'overview' || tab === 'reports') && (
+          <AdminAnalyticsPanel
+            programs={allPrograms.length ? allPrograms : programsList}
+            internships={internships}
+            batches={batches}
+            mode={tab === 'reports' ? 'reports' : 'overview'}
+            onToast={onShowToast}
+          />
         )}
 
         {/* 2. ACCESS REQUESTS QUEUE */}
         {tab === 'requests' && (
           <div className="space-y-5">
+            {courseRequests.length > 0 && (
+              <div className="bg-amber-50/70 p-5 rounded-2xl border border-amber-200 shadow-sm space-y-3">
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900">
+                    Locked Course Access Requests ({courseRequests.length})
+                  </h3>
+                  <p className="text-xs text-slate-600">
+                    Approved students requesting Admin unlock for additional locked courses in their dashboard.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  {courseRequests.map((cr) => (
+                    <div key={`${cr.user_id}-${cr.program_id}`} className="bg-white rounded-xl border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-bold text-slate-900 text-sm">{cr.full_name}</span>
+                          <span className="px-2 py-0.5 rounded bg-sky-100 text-blue-800 text-xs font-mono font-bold">{cr.roll_no}</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                            Course: {cr.course_short_name || cr.course_title}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-500 mt-0.5">{cr.email} &bull; {cr.college_name}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={async () => {
+                            await apiRequest('/api/admin/course-requests/grant', {
+                              method: 'POST',
+                              body: JSON.stringify({ userId: cr.user_id, programId: cr.program_id })
+                            });
+                            if (toastRef.current) toastRef.current(`Unlocked ${cr.course_short_name} for ${cr.full_name}`);
+                            await loadAll();
+                          }}
+                          className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Grant Course Access
+                        </button>
+                        <button
+                          onClick={async () => {
+                            await apiRequest('/api/admin/course-requests/decline', {
+                              method: 'POST',
+                              body: JSON.stringify({ userId: cr.user_id, programId: cr.program_id })
+                            });
+                            if (toastRef.current) toastRef.current('Course request declined.');
+                            await loadAll();
+                          }}
+                          className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold"
+                        >
+                          Decline
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="bg-white p-5 rounded-2xl border border-sky-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900">Student LMS Access Requests</h2>
@@ -772,9 +867,105 @@ export default function AdminDashboard({ setCurrentPage, onShowToast }) {
           </div>
         )}
 
-        {tab === 'programs' && <AdminProgramsPanel programs={programsList} onReload={handleProgramsMutated} onToast={onShowToast} />}
+        {tab === 'programs' && (
+          <AdminProgramsPanel
+            programs={allPrograms.length ? allPrograms : programsList}
+            onReload={handleProgramsMutated}
+            onToast={onShowToast}
+          />
+        )}
+        {tab === 'internships' && (
+          <AdminInternshipsPanel
+            internships={internships}
+            programs={allPrograms.length ? allPrograms : programsList}
+            onReload={loadAll}
+            onOpenBatches={(intId) => {
+              setPreselectedInternshipId(String(intId || ''));
+              setTab('batches');
+            }}
+            onToast={onShowToast}
+          />
+        )}
+        {tab === 'batches' && (
+          <AdminBatchesPanel
+            internships={internships}
+            batches={batches}
+            programs={allPrograms.length ? allPrograms : programsList}
+            students={students}
+            preselectedInternshipId={preselectedInternshipId}
+            onReload={loadAll}
+            onOpenScheduleClass={(batchId) => {
+              setPreselectedBatchId(String(batchId || ''));
+              setTab('live-classes');
+            }}
+            onToast={onShowToast}
+          />
+        )}
+        {tab === 'live-classes' && (
+          <AdminLiveClassesPanel
+            liveClasses={liveClasses}
+            internships={internships}
+            batches={batches}
+            preselectedBatchId={preselectedBatchId}
+            onReload={loadAll}
+            onToast={onShowToast}
+          />
+        )}
+        {tab === 'recordings' && (
+          <AdminRecordingsPanel
+            recordings={recordings}
+            internships={internships}
+            batches={batches}
+            liveClasses={liveClasses}
+            onReload={loadAll}
+            onToast={onShowToast}
+          />
+        )}
         {tab === 'quizzes' && <AdminQuizzesPanel quizzes={quizzes} programs={programsList} onReload={loadAll} onToast={onShowToast} />}
         {tab === 'assignments' && <AdminAssignmentsPanel assignments={assignments} submissions={submissions} programs={programsList} onReload={loadAll} onToast={onShowToast} />}
+        {tab === 'certificates' && (
+          <div className="bg-white rounded-2xl border border-sky-200 p-6 shadow-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                  <Award className="w-5 h-5 text-blue-600" />
+                  Issued Certificates Overview
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Students with approved LMS enrollment completion who qualify for verified Brainovision certificates.
+                </p>
+              </div>
+              <span className="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-blue-800">
+                Approved Learners: {students.filter((s) => s.approvalStatus === 'approved').length}
+              </span>
+            </div>
+            <div className="overflow-x-auto border border-sky-100 rounded-xl">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-sky-50 text-xs font-bold uppercase text-blue-900">
+                  <tr>
+                    <th className="py-3 px-4">Student</th>
+                    <th className="py-3 px-4">College / Roll No</th>
+                    <th className="py-3 px-4">Enrolled Courses</th>
+                    <th className="py-3 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-sky-100">
+                  {students.filter((s) => s.approvalStatus === 'approved').slice(0, 50).map((s) => (
+                    <tr key={s.id} className="hover:bg-sky-50/40">
+                      <td className="py-3 px-4 font-bold text-slate-900">{s.fullName}<div className="text-xs font-normal text-slate-500">{s.email}</div></td>
+                      <td className="py-3 px-4 text-slate-600">{s.collegeName || '—'} <div className="text-xs text-slate-400">{s.rollNo}</div></td>
+                      <td className="py-3 px-4 text-xs text-blue-700 font-semibold">{(s.programs || []).map((pid) => programNameMap[pid] || pid).join(', ') || 'None'}</td>
+                      <td className="py-3 px-4"><span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">Eligible / Active</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+        {(tab === 'email-logs' || tab === 'integrations') && (
+          <AdminSystemLogsPanel mode={tab} onToast={onShowToast} />
+        )}
 
         {/* 8. SMTP & OTP EMAIL SETTINGS */}
         {tab === 'settings' && (

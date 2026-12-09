@@ -1,217 +1,146 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/brainovision-logo.png" />
-  <title>Java Full Stack Development | Brainovision LMS</title>
-<script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
-              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
-            }
-          },
-          fontFamily: {
-            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html { font-size: 18px; }
-    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
-    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
-  </style>
+  <title>Java Full Stack Development (58 Video Lessons) | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }</style>
 </head>
-<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
-
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 group">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 py-0.5 border border-sky-200 shadow-sm" />
-        <div class="leading-tight">
-          <div class="text-sm font-semibold text-brand-700 uppercase tracking-wider">Brainovision LMS</div>
-          <div class="text-lg sm:text-xl font-heading font-bold text-slate-900">Java Full Stack</div>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-10 rounded-lg px-1.5 border border-sky-200" />
+        <div>
+          <div class="text-xs font-bold text-blue-700 uppercase">Brainovision LMS</div>
+          <div class="text-lg font-bold text-slate-900">Java Full Stack Development</div>
         </div>
       </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#overview" class="hover:text-brand-700 transition-colors">Overview</a>
-        <a href="#modules" class="hover:text-brand-700 transition-colors">Modules</a>
-        <a href="/" class="hover:text-brand-700 transition-colors">Main LMS</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#modules" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shadow-sm">
-          <span>View Modules</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-        <button id="menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm">
-      <a href="#overview" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Overview</a>
-      <a href="#modules" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Modules</a>
-      <a href="/" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Main LMS</a>
+      <a href="/java-fullstack/module-1/part1.html" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold">Start Session 1 &rarr;</a>
     </div>
   </header>
-
-  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-14">
-
-    <section id="overview" class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-700 rounded-3xl p-8 sm:p-12 text-white shadow-lg">
-      <div class="max-w-6xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-50 text-sm font-medium">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>14-Week Enterprise Track &bull; AICTE Aligned</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-tight">
-          Java Full Stack Development
-        </h1>
-
-        <p class="text-lg sm:text-xl text-sky-50 leading-relaxed max-w-5xl">
-          Build enterprise microservices and full-stack apps using Java 21, Spring Boot 3, Hibernate JPA, Apache Kafka event streams, and React.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-1 text-sm font-medium text-sky-50">
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">7 Core Modules</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">14 Weeks</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">3 Enterprise Apps</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Upcoming Cohort</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#modules" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-brand-50 text-blue-900 font-semibold text-sm transition-colors shadow-sm">
-            <span>Browse Modules</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-          <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-colors">
-            <span>Back to Main LMS</span>
-          </a>
-        </div>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+    <section class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-800 rounded-3xl p-8 sm:p-11 text-white shadow-lg space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">5 Recorded Modules &bull; 58 HD Video Sessions &bull; 14 Weeks</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Java Full Stack Development</h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">Complete enterprise Java curriculum with protected in-portal video classes, Core Java assignments, reference code, and Microservices integration across Core Java, Advanced Java (Servlets/JSP/JDBC), Hibernate ORM, Spring Framework &amp; Spring Boot + React.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/java-fullstack/module-1/part1.html" class="px-6 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm">Start Module 01: Core Java &rarr;</a>
+        <a href="#modules" class="px-6 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-semibold text-sm">Browse All 5 Modules</a>
       </div>
     </section>
-
-    <section id="modules" class="space-y-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-tight">Course Modules</h2>
-        <p class="text-base text-slate-500 mt-1">7 practical modules from Java 21 foundations to microservices, Kafka, and testing.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 01</span>
-              <span class="text-slate-400 font-medium">Java 21</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Java 21, Streams &amp; Concurrency</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Master modern Java syntax, Stream APIs, and virtual threads for high-throughput apps.</p>
+    <section id="modules" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 01 &bull; 18 Videos</span>
+            <span class="text-slate-500 font-semibold">HD Recordings</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 02</span>
-              <span class="text-slate-400 font-medium">Spring Boot</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Spring Boot 3 &amp; Hibernate JPA</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Build REST APIs and connect them cleanly to relational databases using Spring Data JPA.</p>
+          <h3 class="text-base font-bold text-slate-900">Core Java Programming &amp; JDBC</h3>
+          <p class="text-sm text-slate-600">Master Java 21 OOPs, Collections, Exception Handling, Multi-Threading, Strings &amp; JDBC.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+            <a href="/java-fullstack/module-1/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Java Full Stack With DevOps &amp; AI Demo</a><a href="/java-fullstack/module-1/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Session 1 - Java Full Stack Demo</a><a href="/java-fullstack/module-1/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Session 2 - Java basics, Eclipse usage, Data types and Variables</a><a href="/java-fullstack/module-1/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Session 3 - OOPs - Inheritance</a><a href="/java-fullstack/module-1/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Session 4 - OOPs - Polymorphism &amp; Encapsulation</a>
+            <div class="text-xs font-bold text-blue-700 mt-1">+ 13 more video sessions</div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 03</span>
-              <span class="text-slate-400 font-medium">Microservices</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Microservices Architecture</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Split systems into independent services with Spring Cloud routing and resilience patterns.</p>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Complete all 9 Core Java assignments covering Data Types, OOPs, Constructors, Interfaces &amp; Abstract Classes.
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 04</span>
-              <span class="text-slate-400 font-medium">Messaging</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Event Streaming with Apache Kafka</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Connect services asynchronously using Kafka topics, producers, and event consumers.</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/java-fullstack/module-1/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Watch Module &rarr;</a>
+          <a href="/java-fullstack/module-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 18 Videos</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 02 &bull; 10 Videos</span>
+            <span class="text-slate-500 font-semibold">HD Recordings</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 05</span>
-              <span class="text-slate-400 font-medium">Security</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Spring Security, OAuth 2.0 &amp; JWT</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Protect APIs and manage user roles with modern token-based authentication.</p>
+          <h3 class="text-base font-bold text-slate-900">Advanced Java: JDBC, Servlets &amp; JSP</h3>
+          <p class="text-sm text-slate-600">Build dynamic database-driven web applications using JDBC batch processing, Servlets, ServletContext &amp; JSP.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+            <a href="/java-fullstack/module-2/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Session 1 - SQL Queries &amp; JDBC</a><a href="/java-fullstack/module-2/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Session 2 - Servlets Introduction</a><a href="/java-fullstack/module-2/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Session 3 - Servlets Contd &amp; Examples</a><a href="/java-fullstack/module-2/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Session 4 - Html With Servlet and MySQL Communication</a><a href="/java-fullstack/module-2/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Session 5 - ServletConfig &amp; ServletContext</a>
+            <div class="text-xs font-bold text-blue-700 mt-1">+ 5 more video sessions</div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 06</span>
-              <span class="text-slate-400 font-medium">Frontend</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">React &amp; OpenAPI Integration</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Connect reactive web UIs cleanly to documented Spring Boot REST endpoints.</p>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Build a multi-page HTML + Servlet/JSP Student Registration web app connected to MySQL.
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 07</span>
-              <span class="text-slate-400 font-medium">Testing</span>
-            </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">JUnit 5, Mockito &amp; Testcontainers</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Validate business logic and database integrations with reliable automated test suites.</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/java-fullstack/module-2/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Watch Module &rarr;</a>
+          <a href="/java-fullstack/module-2/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 10 Videos</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 03 &bull; 8 Videos</span>
+            <span class="text-slate-500 font-semibold">HD Recordings</span>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
-        </article>
-      </div>
+          <h3 class="text-base font-bold text-slate-900">Hibernate ORM &amp; Query Languages (HQL / HCQL)</h3>
+          <p class="text-sm text-slate-600">Automate relational persistence using Hibernate XML/Annotations, Entity States, Associations &amp; HQL.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+            <a href="/java-fullstack/module-3/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Session 1 - Introduction to Hibernate &amp; Using XML Approach</a><a href="/java-fullstack/module-3/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Session 2 - Hibernate Using Annotations</a><a href="/java-fullstack/module-3/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Session 3 - Hibernate States &amp; Table Per Hierarchy</a><a href="/java-fullstack/module-3/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Session 4 - Table Per Sub Class &amp; Table Per Concrete Class</a><a href="/java-fullstack/module-3/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Session 5 - Hibernate_OneToOne&amp;One_To_Many</a>
+            <div class="text-xs font-bold text-blue-700 mt-1">+ 3 more video sessions</div>
+          </div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Implement Hibernate One-to-Many &amp; Many-to-Many entity models queried via HQL.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/java-fullstack/module-3/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Watch Module &rarr;</a>
+          <a href="/java-fullstack/module-3/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Videos</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 04 &bull; 8 Videos</span>
+            <span class="text-slate-500 font-semibold">HD Recordings</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Spring Framework: IoC, Collections, JDBC &amp; MVC</h3>
+          <p class="text-sm text-slate-600">Master Spring IoC containers, Dependency Injection, Spring JdbcTemplate &amp; Spring MVC architecture.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+            <a href="/java-fullstack/module-4/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Session 1 - Spring Intro</a><a href="/java-fullstack/module-4/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Session 2 - Spring IOC with Primitives</a><a href="/java-fullstack/module-4/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Session 3 - Spring IOC - Using Dependency Object , Collection With String</a><a href="/java-fullstack/module-4/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Session 4 - Spring IOC Using Collection [Non String ]</a><a href="/java-fullstack/module-4/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Session 5 - Spring IOC_with _Map</a>
+            <div class="text-xs font-bold text-blue-700 mt-1">+ 3 more video sessions</div>
+          </div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Wire modular Spring beans with constructor/setter injection and deploy a Spring MVC controller.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/java-fullstack/module-4/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Watch Module &rarr;</a>
+          <a href="/java-fullstack/module-4/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 8 Videos</a>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 05 &bull; 14 Videos</span>
+            <span class="text-slate-500 font-semibold">HD Recordings</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Spring Boot, REST APIs, React/Angular &amp; Microservices</h3>
+          <p class="text-sm text-slate-600">Build production REST APIs with Spring Boot, test in Postman, integrate React/Angular UIs &amp; architect Microservices.</p>
+          <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+            <a href="/java-fullstack/module-5/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Session 1 - Spring Boot Intro</a><a href="/java-fullstack/module-5/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Session 2 - Spring boot intro &amp; Basic</a><a href="/java-fullstack/module-5/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Session 3 - Spring Boot</a><a href="/java-fullstack/module-5/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Session 4 - Spring boot jdbc</a><a href="/java-fullstack/module-5/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Session 5 - Spring Boot Contd &amp; Postman</a>
+            <div class="text-xs font-bold text-blue-700 mt-1">+ 9 more video sessions</div>
+          </div>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+            <strong>Practical:</strong> Integrate a full-stack Spring Boot REST API with a React JS frontend &amp; prepare your resume architecture.
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+          <a href="/java-fullstack/module-5/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Watch Module &rarr;</a>
+          <a href="/java-fullstack/module-5/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 14 Videos</a>
+        </div>
+      </article>
     </section>
-
   </main>
-
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="w-full px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-      <div class="flex items-center gap-2.5">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-7 w-auto object-contain bg-white rounded px-1 py-0.5 border border-sky-200" />
-        <span>Brainovision Solutions India Pvt. Ltd. &bull; Java Full Stack</span>
-      </div>
-      <a href="/" class="hover:text-brand-700 font-medium">Back to Main LMS</a>
-    </div>
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
+    Brainovision Solutions India Pvt. Ltd. &bull; Java Full Stack Development (58 Video Lessons)
   </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-  </script>
 </body>
 </html>

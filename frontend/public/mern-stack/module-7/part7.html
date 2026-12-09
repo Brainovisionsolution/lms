@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 7 - Working with External Libraries | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 7 &bull; Working with External Libraries</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 6</a>
+        <a href="/mern-stack/module-7/part8.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 8 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 7</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 7 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 78%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 7 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Working with External Libraries</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">React allows easy integration of third-party libraries to enhance UI, improve user experience, and speed up development. In this unit, we explore commonly used libraries for notifications, modals, and UI components.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Toast Notifications (react-toastify)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Toast notifications are small popup messages used to show alerts, success messages, or errors without interrupting the user experience.</p>
+<p class="text-base text-slate-700 leading-relaxed">react-toastify is a popular library used for this purpose.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Installing react-toastify</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-toastify</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Basic Setup</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Add ToastContainer in your App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { ToastContainer } from &quot;react-toastify&quot;;
+import &quot;react-toastify/dist/ReactToastify.css&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;ToastContainer /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Show a toast notification</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { toast } from &quot;react-toastify&quot;;
+toast.success(&quot;Registration successful&quot;);
+toast.error(&quot;Something went wrong&quot;);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Where it is used</h3>
+<p class="text-base text-slate-700 leading-relaxed">Form submissions</p>
+<p class="text-base text-slate-700 leading-relaxed">API success/failure</p>
+<p class="text-base text-slate-700 leading-relaxed">Login/logout</p>
+<p class="text-base text-slate-700 leading-relaxed">Warning messages</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Modals (react-modal)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Modals are popup windows used to display:</p>
+<p class="text-base text-slate-700 leading-relaxed">Forms</p>
+<p class="text-base text-slate-700 leading-relaxed">Alerts</p>
+<p class="text-base text-slate-700 leading-relaxed">Confirmations</p>
+<p class="text-base text-slate-700 leading-relaxed">Additional information</p>
+<p class="text-base text-slate-700 leading-relaxed">react-modal is a lightweight modal library that integrates easily with React.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Installing react-modal</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-modal</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Basic Usage</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Create the modal component</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Modal from &quot;react-modal&quot;;
+Modal.setAppElement(&quot;#root&quot;);
+function MyModal({ isOpen, onClose }) {
+return (
+&lt;Modal
+isOpen={isOpen}
+onRequestClose={onClose}
+&gt;
+&lt;h2&gt;Modal Title&lt;/h2&gt;
+&lt;p&gt;This is modal content&lt;/p&gt;
+&lt;button onClick={onClose}&gt;Close&lt;/button&gt;
+&lt;/Modal&gt;
+);
+}
+export default MyModal;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Use the modal</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+import MyModal from &quot;./MyModal&quot;;
+function App() {
+const [open, setOpen] = useState(false);
+return (
+&lt;div&gt;
+&lt;button onClick={() =&gt; setOpen(true)}&gt;Open Modal&lt;/button&gt;
+&lt;MyModal
+isOpen={open}
+onClose={() =&gt; setOpen(false)}
+/&gt;
+&lt;/div&gt;
+);
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Where modals are used</h3>
+<p class="text-base text-slate-700 leading-relaxed">Login/register forms</p>
+<p class="text-base text-slate-700 leading-relaxed">Delete confirmation</p>
+<p class="text-base text-slate-700 leading-relaxed">Editing items</p>
+<p class="text-base text-slate-700 leading-relaxed">Displaying detailed content</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. UI Libraries (Material UI, Chakra UI, ShadCN)</h3>
+<p class="text-base text-slate-700 leading-relaxed">UI libraries provide pre-designed, ready-to-use components like:</p>
+<p class="text-base text-slate-700 leading-relaxed">Buttons</p>
+<p class="text-base text-slate-700 leading-relaxed">Cards</p>
+<p class="text-base text-slate-700 leading-relaxed">Forms</p>
+<p class="text-base text-slate-700 leading-relaxed">Dialogs</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigation bars</p>
+<p class="text-base text-slate-700 leading-relaxed">These libraries help developers build modern, responsive layouts quickly.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Material UI (MUI)</h3>
+<p class="text-base text-slate-700 leading-relaxed">A widely-used UI framework following Google’s Material Design.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install @mui/material @emotion/react @emotion/styled</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Button from &quot;@mui/material/Button&quot;;
+&lt;Button variant=&quot;contained&quot;&gt;Click Me&lt;/Button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Rich component collection</p>
+<p class="text-base text-slate-700 leading-relaxed">Built-in themes</p>
+<p class="text-base text-slate-700 leading-relaxed">Highly customizable</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Chakra UI</h3>
+<p class="text-base text-slate-700 leading-relaxed">A simple, accessible UI library with flexible styling.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install @chakra-ui/react @emotion/react @emotion/styled framer-motion</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Basic Usage:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Button } from &quot;@chakra-ui/react&quot;;
+&lt;Button colorScheme=&quot;blue&quot;&gt;Click Me&lt;/Button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Easy styling</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive props</p>
+<p class="text-base text-slate-700 leading-relaxed">Great accessibility</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. ShadCN UI</h3>
+<p class="text-base text-slate-700 leading-relaxed">A modern UI library combining Radix UI + Tailwind CSS.
+Highly customizable and used in modern SaaS dashboards.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation</h4>
+<p class="text-base text-slate-700 leading-relaxed">ShadCN uses CLI to generate components:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npx shadcn-ui init</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Component Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Button } from &quot;@/components/ui/button&quot;;
+&lt;Button&gt;Click Me&lt;/Button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Very modern and clean UI</p>
+<p class="text-base text-slate-700 leading-relaxed">Fully theme-based</p>
+<p class="text-base text-slate-700 leading-relaxed">Tailwind powered</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example: Using Toast, Modals, and a UI Library Together</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+import { toast, ToastContainer } from &quot;react-toastify&quot;;
+import Modal from &quot;react-modal&quot;;
+import Button from &quot;@mui/material/Button&quot;;
+Modal.setAppElement(&quot;#root&quot;);
+function App() {
+const [open, setOpen] = useState(false);
+function handleSubmit() {
+toast.success(&quot;Action successful&quot;);
+}
+return (
+&lt;div&gt;
+&lt;ToastContainer /&gt;
+&lt;Button variant=&quot;contained&quot; onClick={() =&gt; setOpen(true)}&gt;
+Open Modal
+&lt;/Button&gt;
+&lt;Modal isOpen={open} onRequestClose={() =&gt; setOpen(false)}&gt;
+&lt;h2&gt;Confirm Action&lt;/h2&gt;
+&lt;Button variant=&quot;contained&quot; onClick={handleSubmit}&gt;
+Confirm
+&lt;/Button&gt;
+&lt;Button variant=&quot;text&quot; onClick={() =&gt; setOpen(false)}&gt;
+Cancel
+&lt;/Button&gt;
+&lt;/Modal&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to show toast notifications using react-toastify</p>
+<p class="text-base text-slate-700 leading-relaxed">How to create modals for alerts or forms using react-modal</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use UI libraries to speed up development</p>
+<p class="text-base text-slate-700 leading-relaxed">How external libraries improve real-world React applications</p>
+<p class="text-base text-slate-700 leading-relaxed">How to integrate different libraries in a single project</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part6.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 6</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part8.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 8 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 7
+  </footer>
+  
+</body>
+</html>

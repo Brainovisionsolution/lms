@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 09: Small Language Models, Fine-Tuning and Local AI - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-9/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-10/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 10 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 3: Generative AI and Language Model Engineering &amp;bull; Weeks 7–9</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 09: Small Language Models, Fine-Tuning and Local AI (20 Topics)</h1>
+      <p class="text-sm text-slate-700">Understand how to customize, optimize and run language models independently.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Large Language Models vs Small Language Models</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Model parameter sizes</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Model selection criteria</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Hugging Face Transformers</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Model weights and checkpoints</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Local model inference</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Ollama and llama.cpp</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Dataset preparation for fine-tuning</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Instruction datasets</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Supervised fine-tuning</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Parameter-Efficient Fine-Tuning</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. LoRA and QLoRA</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Quantization: FP16, INT8 and INT4</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Knowledge distillation</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Model pruning concepts</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Fine-tuning vs RAG vs prompt engineering</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. GPU, CPU and memory requirements</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Model evaluation before and after fine-tuning</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Model licensing</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Edge AI and on-device inference</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 20</span>
+            <a href="/agentic-ai/module-9/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Large Language Models vs Small Language Models</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Large Language Models vs Small Language Models empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Large Language Models vs Small Language Models&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Large Language Models vs Small Language Models | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 20</span>
+            <a href="/agentic-ai/module-9/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Model parameter sizes</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model parameter sizes empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Model parameter sizes&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Model parameter sizes | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 20</span>
+            <a href="/agentic-ai/module-9/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Model selection criteria</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model selection criteria governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Model selection criteria&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 20</span>
+            <a href="/agentic-ai/module-9/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Hugging Face Transformers</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Hugging Face Transformers is a critical architectural mechanism inside modern Large Language Models—enabling parallel context processing, deep gradient stability, instruction alignment, or efficient token generation.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Architectural Role:</strong> Hugging Face Transformers works alongside Attention, FFN, Residuals &amp; LayerNorm inside every Transformer block.</li><li><strong>Scaling &amp; Alignment:</strong> Pretraining learns world knowledge; SFT, RLHF &amp; DPO align helpful, truthful assistant replies.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Knowing how Hugging Face Transformers behaves helps engineers debug context limits, latency, and hallucinations cleanly.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+# Scaled score stability demo for Hugging Face Transformers
+d_k = 64
+raw_dot = 24.0
+scaled = raw_dot / math.sqrt(d_k)
+print(&#x27;Hugging Face Transformers&#x27;, &quot;| Raw dot:&quot;, raw_dot, &quot;-&gt; Scaled by sqrt(64):&quot;, round(scaled, 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Hugging Face Transformers | Raw dot: 24.0 -&gt; Scaled by sqrt(64): 3.0</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 20</span>
+            <a href="/agentic-ai/module-9/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Model weights and checkpoints</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model weights and checkpoints empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Model weights and checkpoints&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Model weights and checkpoints | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 20</span>
+            <a href="/agentic-ai/module-9/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Local model inference</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Local model inference empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Local model inference&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Local model inference | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 20</span>
+            <a href="/agentic-ai/module-9/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Ollama and llama.cpp</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Ollama and llama.cpp empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Ollama and llama.cpp&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Ollama and llama.cpp | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 20</span>
+            <a href="/agentic-ai/module-9/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Dataset preparation for fine-tuning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Dataset preparation for fine-tuning empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Dataset preparation for fine-tuning&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Dataset preparation for fine-tuning | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 20</span>
+            <a href="/agentic-ai/module-9/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Instruction datasets</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Instruction datasets empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Instruction datasets&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Instruction datasets | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 20</span>
+            <a href="/agentic-ai/module-9/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Supervised fine-tuning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Supervised fine-tuning defines how statistical models learn generalizable decision boundaries from datasets, validate unseen performance cleanly, and avoid memorizing dataset noise.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Pattern Generalization:</strong> Measure performance strictly on held-out validation/test splits—never trust training accuracy alone!</li><li><strong>Bias vs Variance:</strong> Simple models underfit trends; overly complex models memorize random outliers.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Forms the predictive scoring backbone across spam filtering, churn prediction, and tabular AI in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">y_true = [1, 1, 0, 1, 0, 0]
+y_pred = [1, 1, 0, 0, 0, 1]
+acc = round(sum(a == b for a, b in zip(y_true, y_pred)) / len(y_true), 3)
+print(&#x27;Supervised fine-tuning&#x27;, &quot;-&gt; Held-out Test Accuracy:&quot;, acc)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Supervised fine-tuning -&gt; Held-out Test Accuracy: 0.667</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 20</span>
+            <a href="/agentic-ai/module-9/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Parameter-Efficient Fine-Tuning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Parameter-Efficient Fine-Tuning empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Parameter-Efficient Fine-Tuning&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Parameter-Efficient Fine-Tuning | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 20</span>
+            <a href="/agentic-ai/module-9/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. LoRA and QLoRA</h2>
+          <p class="text-base text-slate-700 leading-relaxed">LoRA (Low-Rank Adaptation) freezes billion-parameter pretrained weights and trains tiny low-rank adapter matrices (&lt;1% of parameters). QLoRA adds 4-bit quantized base weights so 7B–8B LLMs fine-tune on a single GPU!</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Parameter Efficiency:</strong> Trains &lt;1% weights (e.g., rank r=8 or r=16) preserving general knowledge.</li><li><strong>QLoRA NF4 Quantization:</strong> 4-bit NormalFloat base weights shrink 8B model memory from ~16GB down to ~5GB.</li><li><strong>Hot-Swappable Adapters:</strong> Serve one base LLM + tiny 20MB task LoRA adapters per domain cleanly.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">dim, rank = 4096, 16
+full_params = dim * dim
+lora_params = 2 * dim * rank
+print(f&quot;Full: {full_params:,} | LoRA r={rank}: {lora_params:,} ({lora_params/full_params*100:.2f}% weights!)&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Full: 16,777,216 | LoRA r=16: 131,072 (0.78% weights!)</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 20</span>
+            <a href="/agentic-ai/module-9/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Quantization: FP16, INT8 and INT4</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Quantization: FP16, INT8 and INT4 empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Quantization: FP16, INT8 and INT4&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Quantization: FP16, INT8 and INT4 | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 20</span>
+            <a href="/agentic-ai/module-9/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Knowledge distillation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Knowledge distillation empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Knowledge distillation&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Knowledge distillation | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 20</span>
+            <a href="/agentic-ai/module-9/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Model pruning concepts</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model pruning concepts empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Model pruning concepts&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Model pruning concepts | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 20</span>
+            <a href="/agentic-ai/module-9/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Fine-tuning vs RAG vs prompt engineering</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Fine-tuning vs RAG vs prompt engineering empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Fine-tuning vs RAG vs prompt engineering&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Fine-tuning vs RAG vs prompt engineering | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 20</span>
+            <a href="/agentic-ai/module-9/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. GPU, CPU and memory requirements</h2>
+          <p class="text-base text-slate-700 leading-relaxed">GPU, CPU and memory requirements empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;GPU, CPU and memory requirements&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> GPU, CPU and memory requirements | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 20</span>
+            <a href="/agentic-ai/module-9/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Model evaluation before and after fine-tuning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model evaluation before and after fine-tuning empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Model evaluation before and after fine-tuning&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Model evaluation before and after fine-tuning | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 20</span>
+            <a href="/agentic-ai/module-9/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Model licensing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model licensing empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Model licensing&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Model licensing | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 20</span>
+            <a href="/agentic-ai/module-9/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Edge AI and on-device inference</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Edge AI and on-device inference empowers engineers to own, shrink, customize, and execute private language models locally or on low-cost GPUs without permanent vendor lock-in.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Efficiency &amp; Privacy:</strong> Open-weight SLMs (3B–9B) compressed via INT4/GGUF run offline at zero per-token API fees.</li><li><strong>Specialization:</strong> Instruction datasets &amp; LoRA adapters bake custom formats/styles directly into weights.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Crucial for private data deployments, edge AI assistants, and low-latency routing in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">params_billion = 7.0
+vram_fp16 = params_billion * 2
+vram_int4 = params_billion * 0.55
+print(&#x27;Edge AI and on-device inference&#x27;, f&quot;| 7B VRAM -&gt; FP16: {vram_fp16:.1f}GB vs INT4: {vram_int4:.1f}GB&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Edge AI and on-device inference | 7B VRAM -&gt; FP16: 14.0GB vs INT4: 3.9GB</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-8/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-10/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 10 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

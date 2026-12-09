@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 04: Part 3 - API Fundamentals | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 04: Part 3 &bull; API Fundamentals</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-4/part2.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 2</a>
+        <a href="/mern-stack/module-4/part4.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 4 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 04</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 3</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 3 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 33%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 04 &bull; Unit 3 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 3: Backend Engineering (ExpressJS Textbook Parts 1–3) &bull; Weeks 7–8</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">API Fundamentals</h1>
+      <p class="text-sm sm:text-base text-sky-100">Backend Foundations, Node.js &amp; Express.js</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 04</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-4/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to Backend</a><a href="/mern-stack/module-4/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Understanding HTTP</a><a href="/mern-stack/module-4/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">3. API Fundamentals</a><a href="/mern-stack/module-4/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. What is Node.js?</a><a href="/mern-stack/module-4/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Working with npm</a><a href="/mern-stack/module-4/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. JavaScript for Backend</a><a href="/mern-stack/module-4/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Introduction to Express.js</a><a href="/mern-stack/module-4/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Printing Output Using Express</a><a href="/mern-stack/module-4/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Middleware Essentials</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 What is an API?</h4>
+<p class="text-base text-slate-700 leading-relaxed">An API (Application Programming Interface) allows communication between two software systems.
+In backend development, APIs allow frontend applications or external systems to interact with server-side logic and databases.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+A weather application fetches current temperature using a weather API.</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 REST vs RESTful</h4>
+<p class="text-base text-slate-700 leading-relaxed">Both REST and RESTful refer to API design principles, but there is a distinction:</p>
+<p class="text-base text-slate-700 leading-relaxed">REST is the set of guidelines.</p>
+<p class="text-base text-slate-700 leading-relaxed">RESTful refers to APIs that correctly follow these guidelines.</p>
+<p class="text-base text-slate-700 leading-relaxed">A RESTful API:</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses proper HTTP methods</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses clear and meaningful endpoints</p>
+<p class="text-base text-slate-700 leading-relaxed">Is stateless</p>
+<p class="text-base text-slate-700 leading-relaxed">Sends responses in JSON format</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example of RESTful endpoint:
+GET /users/10</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Non-RESTful example:
+GET /getUserDetails?userId=10</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.3 What Makes an API “Good”?</h4>
+<p class="text-base text-slate-700 leading-relaxed">A good API should follow these qualities:</p>
+<p class="text-base text-slate-700 leading-relaxed">Consistency
+All endpoints follow a predictable pattern.</p>
+<p class="text-base text-slate-700 leading-relaxed">Clarity
+Endpoints are meaningful and easy to understand.
+Example: /students instead of /getAllStudentsFromDatabase</p>
+<p class="text-base text-slate-700 leading-relaxed">Proper error handling
+Detailed error messages and correct status codes.</p>
+<p class="text-base text-slate-700 leading-relaxed">Security
+Sensitive data is protected (authentication and validation).</p>
+<p class="text-base text-slate-700 leading-relaxed">Scalability
+API should support increasing traffic and load.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is an API?</p>
+<p class="text-base text-slate-700 leading-relaxed">Explain the difference between REST and RESTful.</p>
+<p class="text-base text-slate-700 leading-relaxed">Provide an example of a RESTful endpoint.</p>
+<p class="text-base text-slate-700 leading-relaxed">List three qualities of a good API.</p>
+<p class="text-base text-slate-700 leading-relaxed">Give one example of how APIs are used in daily life applications.</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-4/part2.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 2</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-4/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 04 Master View</a>
+        <a href="/mern-stack/module-4/part4.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 4 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 04 Part 3
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 23: Part 7 - Embodied AI and physical AI | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <span class="hidden sm:inline">AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 23: Part 7 &bull; Embodied AI and physical AI</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/agentic-ai/module-23/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 6</a>
+        <a href="/agentic-ai/module-23/part8.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 8 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600 flex-wrap">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a><span>/</span>
+        <span>Module 23</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 7</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 7 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 39%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+
+    <!-- TOPIC HERO CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+          Module 23 &bull; Topic 7 of 18
+        </span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 8: Applied AI, Future Technologies and Capstone &amp;bull; Weeks 22–24</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Embodied AI and physical AI</h1>
+      <p class="text-sm sm:text-base text-sky-100">Emerging AI Technologies and Future Intelligence</p>
+    </div>
+
+    <!-- MODULE TOPIC NAVIGATION STRIP -->
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer select-none">
+        Browse All 18 Topics in Module 23 (Currently on Part 7)
+      </summary>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <a href="/agentic-ai/module-23/part1.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">1. Advanced reinforcement learning concepts</a><a href="/agentic-ai/module-23/part2.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">2. Agent learning and continual adaptation</a><a href="/agentic-ai/module-23/part3.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">3. Test-time computation</a><a href="/agentic-ai/module-23/part4.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">4. Reasoning-oriented models</a><a href="/agentic-ai/module-23/part5.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">5. World models</a><a href="/agentic-ai/module-23/part6.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">6. Predictive intelligence</a><a href="/agentic-ai/module-23/part7.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-brand-600 text-white border-brand-600 font-bold">7. Embodied AI and physical AI</a><a href="/agentic-ai/module-23/part8.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">8. Robotics fundamentals</a><a href="/agentic-ai/module-23/part9.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">9. Vision-Language-Action models</a><a href="/agentic-ai/module-23/part10.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">10. Human-robot interaction</a><a href="/agentic-ai/module-23/part11.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">11. Simulation environments and digital twins</a><a href="/agentic-ai/module-23/part12.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">12. Edge intelligence</a><a href="/agentic-ai/module-23/part13.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">13. Neuro-symbolic AI</a><a href="/agentic-ai/module-23/part14.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">14. Autonomous software engineering</a><a href="/agentic-ai/module-23/part15.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">15. Agent ecosystems</a><a href="/agentic-ai/module-23/part16.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">16. Artificial General Intelligence research</a><a href="/agentic-ai/module-23/part17.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">17. AI alignment</a><a href="/agentic-ai/module-23/part18.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">18. AI governance and societal impact</a>
+      </div>
+    </details>
+
+    <!-- CONCEPT & ARCHITECTURE CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Concept &amp; Intuition</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Understanding Embodied AI and physical AI</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">Embodied AI and physical AI represents high-impact applied AI and frontier intelligence—extending assistants across voice, vision, automated event pipelines, physical robotics, and full production capstone delivery.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Cross-Modal Agents</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Combine Whisper speech, VLM visual grounding, document OCR, and n8n triggers cleanly.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Frontier Literacy</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Understand test-time compute, World Models, VLA robotics, and Neuro-Symbolic safeguards.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Agentic AI &amp; Autonomous Workflows</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Prepares graduates cleanly to architect and defend an industry-ready solution in Agentic AI &amp; Autonomous Workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNABLE PYTHON PROGRAM CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Hands-On Code</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python Example &amp; Verified Output</h2>
+        </div>
+        <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">embodied_ai_and_physical_ai.py</span>
+      </div>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>capstone_meta = {&quot;focus&quot;: &#x27;Embodied AI and physical AI&#x27;, &quot;modalities&quot;: [&quot;text&quot;, &quot;vision&quot;, &quot;audio&quot;], &quot;eval_ready&quot;: True}
+print(&quot;System Spec Ready:&quot;, capstone_meta)</pre>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 text-sm font-mono text-slate-800 border-t border-slate-200 whitespace-pre-wrap"><strong>Output:</strong>
+System Spec Ready: {&#x27;focus&#x27;: &#x27;Embodied AI and physical AI&#x27;, &#x27;modalities&#x27;: [&#x27;text&#x27;, &#x27;vision&#x27;, &#x27;audio&#x27;], &#x27;eval_ready&#x27;: True}</div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Integrating multiple input modalities cleanly with clear architecture specs defines next-generation engineering in <code>Embodied AI and physical AI</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKPOINT QUIZ -->
+    <section class="bg-sky-50/60 rounded-2xl p-6 border border-sky-200 space-y-3">
+      <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Quick Check</span>
+      <h3 class="text-base font-bold text-slate-900">What elevates multimodal and capstone AI systems built around Embodied AI and physical AI?</h3>
+      <div class="space-y-2"><button type="button" onclick="checkQuiz(0, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">A. Uniting perception across modalities with reliable tool action, evaluation &amp; security boundaries</button><button type="button" onclick="checkQuiz(1, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">B. Training everything randomly without schemas</button><button type="button" onclick="checkQuiz(2, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">C. Skipping user validation</button></div>
+      <p id="quizFeedback" class="hidden text-sm font-bold pt-1"></p>
+    </section>
+
+    
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/agentic-ai/module-23/part6.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 6</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/module-23/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 23 Master View</a>
+        <a href="/agentic-ai/module-23/part8.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 8 &rarr;</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 23 Part 7
+  </footer>
+
+  <script>
+    function checkQuiz(choice, correct) {
+      const el = document.getElementById('quizFeedback');
+      el.classList.remove('hidden');
+      if (choice === correct) {
+        el.textContent = 'Correct! You nailed this concept.';
+        el.className = 'text-sm font-bold pt-1 text-emerald-700';
+      } else {
+        el.textContent = 'Not quite—review the Concept & Code sections above and try again.';
+        el.className = 'text-sm font-bold pt-1 text-rose-700';
+      }
+    }
+  </script>
+</body>
+</html>

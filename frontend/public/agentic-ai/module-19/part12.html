@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 19: Part 12 - LLM-as-a-judge | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 py-0.5 border border-sky-200" />
+          <span class="hidden sm:inline">AI Generalist Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 19: Part 12 &bull; LLM-as-a-judge</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/agentic-ai/module-19/part11.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 11</a>
+        <a href="/agentic-ai/module-19/part13.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 13 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS -->
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600 flex-wrap">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/agentic-ai/index.html" class="hover:text-brand-700">AI Generalist</a><span>/</span>
+        <span>Module 19</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 12</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 12 of 25</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 48%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ARTICLE -->
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+
+    <!-- TOPIC HERO CARD -->
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">
+          Module 19 &bull; Topic 12 of 25
+        </span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 7: Production AI, Deployment and LLMOps &amp;bull; Weeks 19–21</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">LLM-as-a-judge</h1>
+      <p class="text-sm sm:text-base text-sky-100">AI Evaluation, Testing and Observability</p>
+    </div>
+
+    <!-- MODULE TOPIC NAVIGATION STRIP -->
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer select-none">
+        Browse All 25 Topics in Module 19 (Currently on Part 12)
+      </summary>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <a href="/agentic-ai/module-19/part1.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">1. Why conventional software testing is insufficient for AI</a><a href="/agentic-ai/module-19/part2.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">2. Deterministic vs probabilistic testing</a><a href="/agentic-ai/module-19/part3.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">3. Unit and integration testing</a><a href="/agentic-ai/module-19/part4.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">4. Mocking LLMs and external tools</a><a href="/agentic-ai/module-19/part5.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">5. Evaluation datasets</a><a href="/agentic-ai/module-19/part6.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">6. Golden test cases</a><a href="/agentic-ai/module-19/part7.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">7. Regression testing</a><a href="/agentic-ai/module-19/part8.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">8. Exact-match evaluation</a><a href="/agentic-ai/module-19/part9.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">9. BLEU and ROUGE</a><a href="/agentic-ai/module-19/part10.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">10. BERTScore</a><a href="/agentic-ai/module-19/part11.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">11. Semantic similarity evaluation</a><a href="/agentic-ai/module-19/part12.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-brand-600 text-white border-brand-600 font-bold">12. LLM-as-a-judge</a><a href="/agentic-ai/module-19/part13.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">13. Human evaluation and judge calibration</a><a href="/agentic-ai/module-19/part14.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">14. RAG evaluation</a><a href="/agentic-ai/module-19/part15.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">15. Hallucination detection</a><a href="/agentic-ai/module-19/part16.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">16. Faithfulness and groundedness</a><a href="/agentic-ai/module-19/part17.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">17. Agent task success rate</a><a href="/agentic-ai/module-19/part18.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">18. Tool selection accuracy</a><a href="/agentic-ai/module-19/part19.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">19. Tool execution success rate</a><a href="/agentic-ai/module-19/part20.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">20. Planning quality</a><a href="/agentic-ai/module-19/part21.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">21. Trajectory evaluation</a><a href="/agentic-ai/module-19/part22.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">22. Latency and cost per task</a><a href="/agentic-ai/module-19/part23.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">23. Tracing and observability</a><a href="/agentic-ai/module-19/part24.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">24. LangSmith and OpenTelemetry concepts</a><a href="/agentic-ai/module-19/part25.html" class="px-2.5 py-1 rounded-full border text-xs transition-colors bg-white text-slate-700 border-sky-200 hover:border-blue-500 hover:text-blue-700">25. Production feedback loops</a>
+      </div>
+    </details>
+
+    <!-- CONCEPT & ARCHITECTURE CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Concept &amp; Intuition</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Understanding LLM-as-a-judge</h2>
+      </div>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">LLM-as-a-judge converts experimental AI demos into trustworthy, auditable systems by catching non-deterministic regressions, red-teaming attacks, and data leakage before users ever encounter them.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Measure What Matters</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Track task trajectory success, faithfulness, p95 latency, and cost per resolved ticket.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Defense in Depth</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Combine input/output guardrails, PII scrubbing, least-privilege RBAC, and audit trails.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+          <strong class="text-sm font-bold text-blue-900 block">Agentic AI &amp; Autonomous Workflows</strong>
+          <p class="text-sm text-slate-700 leading-relaxed">Mandatory verification gate before shipping production agents to real colleges or enterprises.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNABLE PYTHON PROGRAM CARD -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+      <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Hands-On Code</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Python Example &amp; Verified Output</h2>
+        </div>
+        <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">llm_as_a_judge.py</span>
+      </div>
+      <div class="rounded-xl border border-slate-200 overflow-hidden">
+        <div class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">
+<pre>eval_record = {&quot;check&quot;: &#x27;LLM-as-a-judge&#x27;, &quot;passed&quot;: True, &quot;p95_ms&quot;: 420, &quot;pii_detected&quot;: False}
+assert eval_record[&quot;passed&quot;] and not eval_record[&quot;pii_detected&quot;]
+print(&quot;Verified production gate:&quot;, eval_record)</pre>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 text-sm font-mono text-slate-800 border-t border-slate-200 whitespace-pre-wrap"><strong>Output:</strong>
+Verified production gate: {&#x27;check&#x27;: &#x27;LLM-as-a-judge&#x27;, &#x27;passed&#x27;: True, &#x27;p95_ms&#x27;: 420, &#x27;pii_detected&#x27;: False}</div>
+        <div class="px-4 py-3 bg-brand-50/50 text-sm text-slate-700 border-t border-slate-200 leading-relaxed">
+          <strong>How It Works:</strong> Automated assertions on security & accuracy turn <code>LLM-as-a-judge</code> into repeatable CI regression gates.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKPOINT QUIZ -->
+    <section class="bg-sky-50/60 rounded-2xl p-6 border border-sky-200 space-y-3">
+      <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Quick Check</span>
+      <h3 class="text-base font-bold text-slate-900">Why do conventional assert a == b unit tests fail as the sole testing method for AI agents?</h3>
+      <div class="space-y-2"><button type="button" onclick="checkQuiz(0, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">A. LLM responses vary probabilistically, requiring golden datasets, trajectory checks &amp; LLM/human evals</button><button type="button" onclick="checkQuiz(1, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">B. Unit tests are illegal in Python</button><button type="button" onclick="checkQuiz(2, 0)" class="quiz-opt text-left w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:border-blue-500 text-sm text-slate-800 font-medium transition-colors">C. AI APIs never return strings</button></div>
+      <p id="quizFeedback" class="hidden text-sm font-bold pt-1"></p>
+    </section>
+
+    
+
+    <!-- BOTTOM STEP NAVIGATION -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/agentic-ai/module-19/part11.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 11</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/agentic-ai/module-19/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 19 Master View</a>
+        <a href="/agentic-ai/module-19/part13.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 13 &rarr;</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; AI Generalist &bull; Module 19 Part 12
+  </footer>
+
+  <script>
+    function checkQuiz(choice, correct) {
+      const el = document.getElementById('quizFeedback');
+      el.classList.remove('hidden');
+      if (choice === correct) {
+        el.textContent = 'Correct! You nailed this concept.';
+        el.className = 'text-sm font-bold pt-1 text-emerald-700';
+      } else {
+        el.textContent = 'Not quite—review the Concept & Code sections above and try again.';
+        el.className = 'text-sm font-bold pt-1 text-rose-700';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 import nodemailer from 'nodemailer';
+import dotenv from 'dotenv';
 import { getPool } from '../config/db.js';
 
 export async function getSmtpConfig() {
+  dotenv.config({ override: true });
   const db = getPool();
   const [rows] = await db.query(
     "SELECT setting_key, setting_value FROM app_settings WHERE setting_key IN ('smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from')"
@@ -20,8 +22,25 @@ export async function getSmtpConfig() {
   };
 }
 
-export async function sendAdminOtpEmail({ toEmail, otpCode, expiresMinutes = 10 }) {
+export async function createSmtpTransporter() {
   const smtp = await getSmtpConfig();
+  if (!smtp.user || !smtp.pass) {
+    return { transporter: null, smtp };
+  }
+  const transporter = nodemailer.createTransport({
+    host: smtp.host,
+    port: smtp.port,
+    secure: smtp.secure,
+    auth: {
+      user: smtp.user,
+      pass: smtp.pass
+    }
+  });
+  return { transporter, smtp };
+}
+
+export async function sendAdminOtpEmail({ toEmail, otpCode, expiresMinutes = 2 }) {
+  const { transporter, smtp } = await createSmtpTransporter();
 
   const htmlBody = `
     <div style="font-family: Cambria, Georgia, serif; max-width: 560px; margin: 0 auto; border: 1px solid #bae6fd; border-radius: 16px; overflow: hidden; background: #ffffff;">
@@ -34,47 +53,25 @@ export async function sendAdminOtpEmail({ toEmail, otpCode, expiresMinutes = 10 
         <div style="text-align: center; padding: 18px; background: #f0f9ff; border: 2px dashed #0ea5e9; border-radius: 12px; margin: 20px 0;">
           <span style="font-family: monospace; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #1d4ed8;">${otpCode}</span>
         </div>
-        <p style="margin: 0; font-size: 14px; color: #475569;">This OTP expires in <strong>${expiresMinutes} minutes</strong> and can be used once. If you did not request this login, ignore this message.</p>
+        <p style="margin: 0; font-size: 14px; color: #475569;">This OTP is valid for <strong>${expiresMinutes} minutes only</strong> and can be used once. If you did not request this login, ignore this message.</p>
       </div>
     </div>
   `;
 
-  if (smtp.user && smtp.pass) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtp.host,
-        port: smtp.port,
-        secure: smtp.secure,
-        auth: {
-          user: smtp.user,
-          pass: smtp.pass
-        }
-      });
-
-      const info = await transporter.sendMail({
-        from: smtp.from,
-        to: toEmail,
-        subject: `Brainovision LMS Admin OTP: ${otpCode}`,
-        text: `Your Brainovision LMS Admin login OTP is ${otpCode}. It expires in ${expiresMinutes} minutes.`,
-        html: htmlBody
-      });
-
-      return {
-        deliveryMode: 'smtp',
-        deliveryInfo: `Dispatched via ${smtp.host} (${info.messageId || 'sent'})`
-      };
-    } catch (smtpErr) {
-      console.warn('[OTP SMTP Warning] Falling back to Dev Outbox because SMTP failed:', smtpErr.message);
-      return {
-        deliveryMode: 'dev_outbox',
-        deliveryInfo: `SMTP attempt failed (${smtpErr.message}). Check Admin Settings -> SMTP to send live emails.`
-      };
-    }
+  if (!transporter) {
+    throw new Error('SMTP credentials are not configured in backend/.env or Admin Settings.');
   }
 
-  console.log(`\n[Brainovision Admin OTP] To: ${toEmail} | OTP: ${otpCode} (Expires in ${expiresMinutes}m)\n`);
+  const info = await transporter.sendMail({
+    from: smtp.from,
+    to: toEmail,
+    subject: `Brainovision LMS Admin OTP: ${otpCode} (Valid 2 mins)`,
+    text: `Your Brainovision LMS Admin login OTP is ${otpCode}. It expires in ${expiresMinutes} minutes.`,
+    html: htmlBody
+  });
+
   return {
-    deliveryMode: 'dev_outbox',
-    deliveryInfo: 'SMTP credentials not set yet in backend/.env or Admin Settings — OTP stored in secure Dev Outbox.'
+    deliveryMode: 'smtp',
+    deliveryInfo: `OTP emailed directly to ${toEmail} (${info.messageId || 'sent'})`
   };
 }

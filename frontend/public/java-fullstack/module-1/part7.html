@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 01: Part 7 - Session 7 - Scanner &amp; Control Statements | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { brand: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1' } } } }
+    }
+  </script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/java-fullstack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+          <span class="hidden sm:inline">Java Full Stack</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 01: Part 7 &bull; Session 7 - Scanner &amp; Control Statements</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/java-fullstack/module-1/part6.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Video 6</a>
+        <a href="/java-fullstack/module-1/part8.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold">Next: Video 8 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/java-fullstack/index.html" class="hover:text-brand-700">Java Full Stack</a><span>/</span>
+        <span>Module 01</span><span>/</span>
+        <span class="text-brand-800 font-bold">Video 7</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Session 7 of 18</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block"><span class="block h-full bg-brand-600" style="width: 39%;"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 01 &bull; Recorded Video 7 of 18</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 1: Core Java Foundations &bull; Weeks 1–4</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Session 7 - Scanner &amp; Control Statements</h1>
+      <p class="text-sm sm:text-base text-sky-100">Core Java Programming &amp; JDBC &mdash; Recorded Class + Notes &amp; Reference Code</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 18 Video Sessions in Module 01</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/java-fullstack/module-1/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Java Full Stack With DevOps &amp; AI Demo</a><a href="/java-fullstack/module-1/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Session 1 - Java Full Stack Demo</a><a href="/java-fullstack/module-1/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Session 2 - Java basics, Eclipse usage, Data types and Variables</a><a href="/java-fullstack/module-1/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Session 3 - OOPs - Inheritance</a><a href="/java-fullstack/module-1/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Session 4 - OOPs - Polymorphism &amp; Encapsulation</a><a href="/java-fullstack/module-1/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Session 5 - Constructors &amp; Final Modifier</a><a href="/java-fullstack/module-1/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">7. Session 7 - Scanner &amp; Control Statements</a><a href="/java-fullstack/module-1/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Session 8 - Control Statements Continution</a><a href="/java-fullstack/module-1/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Session 9 - Interfaces</a><a href="/java-fullstack/module-1/part10.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">10. Session 10 - Exception Handling</a><a href="/java-fullstack/module-1/part11.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">11. Session 11 - Multi Threading</a><a href="/java-fullstack/module-1/part12.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">12. Session 12 - Multi Threading Continution</a><a href="/java-fullstack/module-1/part13.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">13. Session 13 - Collection Framework</a><a href="/java-fullstack/module-1/part14.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">14. Session 14 - Map and its implementation Classes, HashTable, Sorting using Collections</a><a href="/java-fullstack/module-1/part15.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">15. Session 15 - Collections - Cursors</a><a href="/java-fullstack/module-1/part16.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">16. Session 16 - Comparable &amp; Comparator By Madhu Vundavalli</a><a href="/java-fullstack/module-1/part17.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">17. Session 17 - String &amp; Wrapper Classes</a><a href="/java-fullstack/module-1/part18.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">18. Session 18 - Java Database Connectivity [JDBC]</a></div>
+    </details>
+
+    <!-- PROTECTED IN-LMS VIDEO PLAYER (NO EXTERNAL DRIVE LINKS) -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 select-none" oncontextmenu="return false;">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase text-brand-700">Protected HD Class Stream</span>
+          <h2 class="text-lg font-extrabold text-slate-900">Session 7 - Scanner &amp; Control Statements</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          <span>&#128274; LMS Protected Player</span>
+        </span>
+      </div>
+      <div class="relative aspect-video w-full rounded-2xl overflow-hidden border border-sky-200 bg-slate-950 shadow-inner">
+        <div class="absolute top-0 right-0 w-16 h-14 z-10 cursor-default" title="Protected LMS Stream"></div>
+        <iframe src="https://drive.google.com/file/d/1ZJASy1McdmPngFKV8GHZdjx4JCMYQKyl/preview" class="w-full h-full" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Session 7 - Scanner &amp; Control Statements"></iframe>
+      </div>
+    </section>
+
+    <!-- SESSION NOTES & REFERENCE CODE -->
+    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">Session Notes &amp; Java Reference Code</h2>
+      <p class="text-base text-slate-700 leading-relaxed">Learn foundational Java syntax, JDK/JRE/JVM architecture, Eclipse IDE workflows, primitive data types, Scanner input, and control statements.</p>
+      <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">public class HelloLMS {
+  public static void main(String[] args) {
+    System.out.println(&quot;Welcome to Core Java!&quot;);
+  }
+}</pre>
+    </section>
+
+    <section class="bg-sky-50/70 rounded-2xl p-5 border border-sky-200 space-y-3"><div class="space-y-1.5"><strong class="text-sm text-blue-900">Assignments (9 Practice Tasks):</strong><ul class="list-disc pl-5 text-xs space-y-1 columns-1 sm:columns-2"><li><button type="button" onclick="openAssignModal('Ass1.Datatypes and Variables.docx', 'https://drive.google.com/file/d/1JTaFrU80-3r9BAuAkcMSfUK8U-GXkECR/preview')" class="text-left text-blue-700 hover:underline font-medium">Ass1.Datatypes and Variables.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Ass2. Inheritance &amp; Access Modifiers.docx', 'https://drive.google.com/file/d/1YFczGa6SDcSXCyBFJDk-F18vKiXYatqa/preview')" class="text-left text-blue-700 hover:underline font-medium">Ass2. Inheritance &amp; Access Modifiers.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Ass3. Method Overloading &amp; Method Overriding.docx', 'https://drive.google.com/file/d/1L20mIB1JUIQ8y_f5UtminLFCx2AbXZEl/preview')" class="text-left text-blue-700 hover:underline font-medium">Ass3. Method Overloading &amp; Method Overriding.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Ass4. Encapsulation.docx', 'https://drive.google.com/file/d/1JFjUQcr6Yduet6qzgyImmOeiZZgZmfLL/preview')" class="text-left text-blue-700 hover:underline font-medium">Ass4. Encapsulation.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Ass5. Final Modifier.docx', 'https://drive.google.com/file/d/1bNpfOI0uw_ijQqzlfEvND6qG7IY-w3vu/preview')" class="text-left text-blue-700 hover:underline font-medium">Ass5. Final Modifier.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Assignment - Control Statements.docx', 'https://drive.google.com/file/d/1dbkUK5nS53bsPxt3a7Zj4eSpdnK4GVrN/preview')" class="text-left text-blue-700 hover:underline font-medium">Assignment - Control Statements.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Assignment program  interfaces.docx', 'https://drive.google.com/file/d/1jCZ7imGTxqQZVmCPiW6WslXIjk_kx8KE/preview')" class="text-left text-blue-700 hover:underline font-medium">Assignment program  interfaces.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Assignment program  on abstract classes.docx', 'https://drive.google.com/file/d/1M9j3wvQWZze9Iuni2resYEMtd5xpQPMd/preview')" class="text-left text-blue-700 hover:underline font-medium">Assignment program  on abstract classes.docx (Preview in LMS)</button></li><li><button type="button" onclick="openAssignModal('Assignment programs on constructors.docx', 'https://drive.google.com/file/d/1xE1SSVQyOPr6ABbp60T7BzHmqi6rUGcP/preview')" class="text-left text-blue-700 hover:underline font-medium">Assignment programs on constructors.docx (Preview in LMS)</button></li></ul></div></section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/java-fullstack/module-1/part6.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Video 6</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/java-fullstack/module-1/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">All 18 Module Sessions</a>
+        <a href="/java-fullstack/module-1/part8.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Video 8 &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Java Full Stack Development &bull; Module 01 Session 7
+  </footer>
+  
+  <div id="assignModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-sky-200 shadow-2xl w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3 bg-sky-50 border-b border-sky-200 flex items-center justify-between">
+        <strong id="assignModalTitle" class="text-sm font-bold text-blue-900">Assignment</strong>
+        <button type="button" onclick="document.getElementById('assignModal').classList.add('hidden');document.getElementById('assignFrame').src='';" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold">Close</button>
+      </div>
+      <div class="relative flex-1" oncontextmenu="return false;">
+        <div class="absolute top-0 right-0 w-16 h-14 z-10 cursor-default" title="Protected LMS Document View"></div>
+        <iframe id="assignFrame" src="" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openAssignModal(title, url) {
+      document.getElementById('assignModalTitle').textContent = title;
+      document.getElementById('assignFrame').src = url;
+      document.getElementById('assignModal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

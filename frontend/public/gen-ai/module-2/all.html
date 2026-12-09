@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 02: Python Programming for AI Engineering - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/gen-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>Gen AI &amp; LLMs Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/gen-ai/module-2/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/gen-ai/module-3/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 03 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 1: AI, Python &amp; Mathematical Foundations &amp;bull; Weeks 1–3</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 02: Python Programming for AI Engineering (21 Topics)</h1>
+      <p class="text-sm text-slate-700">Learn the programming concepts required to develop AI applications without unnecessary theory.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Python environment setup</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Variables and data types</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Conditional statements and loops</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Lists, tuples, sets and dictionaries</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Functions and lambda functions</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. List and dictionary comprehensions</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Modules and packages</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Object-oriented programming</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Classes, objects and inheritance</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Type hints and dataclasses</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Exception handling</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. File handling</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. JSON and CSV processing</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Environment variables and API keys</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Virtual environments and package management</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. HTTP methods and REST APIs</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Python Requests and HTTPX</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Asynchronous programming</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Pydantic and data validation</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Logging and debugging</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Git and GitHub fundamentals</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 21</span>
+            <a href="/gen-ai/module-2/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Python environment setup</h2>
+          <p class="text-base text-slate-700 leading-relaxed">A clean Python environment (Python 3.10+, VS Code, terminal CLI, and isolated project directories) ensures consistent execution across laptops, servers, and cloud containers.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Python Version:</strong> Use Python 3.10–3.12 so FastAPI, Pydantic v2, PyTorch, and LangGraph work seamlessly.</li><li><strong>Interpreter Check:</strong> Always verify which Python executable is active using python --version and sys.executable.</li><li><strong>Code Editor:</strong> Configure VS Code with the official Microsoft Python extension for linting and debugging.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import sys
+import platform
+
+print(&quot;Python Version:&quot;, sys.version.split()[0])
+print(&quot;OS Platform:&quot;, platform.system())
+print(&quot;Environment ready for AI engineering:&quot;, sys.version_info &gt;= (3, 9))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Python Version: 3.12.10
+OS Platform: Windows
+Environment ready for AI engineering: True</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 21</span>
+            <a href="/gen-ai/module-2/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Variables and data types</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Variables are named labels pointing to values stored in memory. Core built-in types in Python—int, float, str, bool, and None—represent counts, model probabilities, prompts, flags, and missing values.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>int &amp; float:</strong> Whole numbers (max_tokens = 500) vs decimals (temperature = 0.7).</li><li><strong>str:</strong> Immutable sequences of characters holding system prompts, JSON text, or file paths.</li><li><strong>bool &amp; None:</strong> True/False logic switches and None representing missing/uninitialized fields.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">model_name: str = &quot;gemini-2.5-flash&quot;   # str
+max_tokens: int = 1024                 # int
+temperature: float = 0.2               # float
+stream_enabled: bool = True            # bool
+fallback_model = None                  # NoneType
+
+print(type(model_name).__name__, type(max_tokens).__name__, type(temperature).__name__, type(stream_enabled).__name__)
+print(f&quot;Config -&gt; {model_name} | temp={temperature} | stream={stream_enabled}&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> str int float bool
+Config -&gt; gemini-2.5-flash | temp=0.2 | stream=True</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 21</span>
+            <a href="/gen-ai/module-2/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Conditional statements and loops</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Conditionals (if / elif / else) let programs branch based on rules or API results, while loops (for / while) repeat operations across token lists, batch rows, or bounded agent retry cycles.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>if / elif / else:</strong> Routes logic cleanly: e.g., accept answer if confidence &gt;= 0.8 else trigger web search.</li><li><strong>for Loops:</strong> Iterate deterministically over datasets, document chunks, or tool schemas.</li><li><strong>while Loops + Bounds:</strong> Power agent ReAct loops—ALWAYS include a max_steps counter to avoid infinite loops!</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">scores = [0.92, 0.45, 0.81]
+for idx, conf in enumerate(scores, 1):
+    if conf &gt;= 0.80:
+        decision = &quot;ACCEPT&quot;
+    elif conf &gt;= 0.50:
+        decision = &quot;REVIEW&quot;
+    else:
+        decision = &quot;RETRY_SEARCH&quot;
+    print(f&quot;Doc {idx} ({conf}): {decision}&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Doc 1 (0.92): ACCEPT
+Doc 2 (0.45): RETRY_SEARCH
+Doc 3 (0.81): ACCEPT</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 21</span>
+            <a href="/gen-ai/module-2/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Lists, tuples, sets and dictionaries</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Python&#x27;s four built-in collections organize all AI data: ordered mutable Lists (message histories), fixed immutable Tuples (coordinates/embeddings), unique unordered Sets (stopwords/IDs), and key-value Dictionaries (JSON configs &amp; tool payloads).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>list []:</strong> Ordered &amp; changeable: chat messages = [{&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: &#x27;Hi&#x27;}].</li><li><strong>tuple ():</strong> Ordered &amp; immutable: fixed matrix shapes (128, 768).</li><li><strong>set {}:</strong> Unique membership in O(1) fast lookup: stopwords = {&#x27;the&#x27;, &#x27;is&#x27;, &#x27;an&#x27;}.</li><li><strong>dict {k: v}:</strong> Key-value mapping identical to JSON objects returned by REST APIs.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">messages = [&quot;Hi&quot;, &quot;Explain RAG&quot;]               # list
+shape = (2, 768)                               # tuple (immutable)
+unique_tags = {&quot;ai&quot;, &quot;python&quot;, &quot;ai&quot;}           # set deduplicates
+agent_cfg = {&quot;model&quot;: &quot;gemini&quot;, &quot;temp&quot;: 0.2}   # dict
+
+messages.append(&quot;With code&quot;)
+print(&quot;List len:&quot;, len(messages), &quot;| Tuple:&quot;, shape)
+print(&quot;Set:&quot;, sorted(unique_tags), &quot;| Dict model:&quot;, agent_cfg[&quot;model&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> List len: 3 | Tuple: (2, 768)
+Set: [&#x27;ai&#x27;, &#x27;python&#x27;] | Dict model: gemini</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 21</span>
+            <a href="/gen-ai/module-2/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Functions and lambda functions</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Functions (def) package reusable logic with clear inputs and return values so code is never duplicated. Lambda expressions create concise single-line anonymous functions often passed into sorted(), map(), or filters.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>def Functions:</strong> Encapsulate reusable actions such as prompt formatting, retry handlers, or agent tools.</li><li><strong>Default Arguments:</strong> Provide sensible defaults like temperature=0.2 while allowing caller overrides.</li><li><strong>lambda x: ...:</strong> Short inline sorting keys such as sorting retrieved docs by similarity score.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">def estimate_tokens(text: str, ratio: float = 1.3) -&gt; int:
+    return round(len(text.split()) * ratio)
+
+docs = [(&quot;doc_a&quot;, 0.72), (&quot;doc_b&quot;, 0.94), (&quot;doc_c&quot;, 0.81)]
+ranked = sorted(docs, key=lambda item: item[1], reverse=True)
+
+print(&quot;Estimated tokens:&quot;, estimate_tokens(&quot;Build reliable AI agents cleanly&quot;))
+print(&quot;Top ranked doc:&quot;, ranked[0])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Estimated tokens: 6
+Top ranked doc: (&#x27;doc_b&#x27;, 0.94)</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 21</span>
+            <a href="/gen-ai/module-2/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. List and dictionary comprehensions</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Comprehensions build transformed or filtered lists and dictionaries in a single clean, readable Pythonic expression—dramatically faster and neater than verbose multi-line append loops.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>List Comprehension:</strong> [clean(w) for w in words if w not in stopwords] — staple of NLP &amp; chunking.</li><li><strong>Dict Comprehension:</strong> {k: round(v, 2) for k, v in scores.items() if v &gt; 0.5}.</li><li><strong>Readability Rule:</strong> Keep comprehensions to 1–2 simple clauses; use a regular loop for nested logic.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">raw_chunks = [&quot;  Intro to AI  &quot;, &quot;&quot;, &quot;RAG Pipeline&quot;, &quot;  Vector DB  &quot;]
+clean_chunks = [c.strip().lower() for c in raw_chunks if c.strip()]
+chunk_lengths = {c: len(c) for c in clean_chunks}
+
+print(&quot;Cleaned:&quot;, clean_chunks)
+print(&quot;Length map:&quot;, chunk_lengths)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Cleaned: [&#x27;intro to ai&#x27;, &#x27;rag pipeline&#x27;, &#x27;vector db&#x27;]
+Length map: {&#x27;intro to ai&#x27;: 11, &#x27;rag pipeline&#x27;: 12, &#x27;vector db&#x27;: 9}</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 21</span>
+            <a href="/gen-ai/module-2/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Modules and packages</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Modules are individual .py files holding reusable functions/classes, while packages are folders of modules (often with __init__.py). Clean modular imports keep AI backends maintainable as agents grow.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Built-in Standard Library:</strong> json, math, os, re, pathlib, logging, sqlite3 ship ready inside Python.</li><li><strong>Third-Party Packages:</strong> Installed via pip: numpy, pandas, fastapi, pydantic, langchain.</li><li><strong>Local Project Modules:</strong> Clean separation: tools/search.py, agents/planner.py, utils/config.py.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math as m
+from collections import Counter
+
+tokens = [&quot;agent&quot;, &quot;tool&quot;, &quot;agent&quot;, &quot;memory&quot;]
+freq = Counter(tokens)
+print(&quot;Sqrt(16):&quot;, m.sqrt(16), &quot;| Counts:&quot;, dict(freq))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Sqrt(16): 4.0 | Counts: {&#x27;agent&#x27;: 2, &#x27;tool&#x27;: 1, &#x27;memory&#x27;: 1}</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 21</span>
+            <a href="/gen-ai/module-2/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Object-oriented programming</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Object-Oriented Programming (OOP) bundles related data (attributes) and behavior (methods) into clean blueprints so complex AI components like VectorStores, Tools, and Agents manage their own internal state.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Encapsulation:</strong> Keep private state (like an API client or memory buffer) inside an object cleanly.</li><li><strong>Modularity:</strong> Build pluggable interfaces (e.g., BaseLLM implemented by GeminiClient &amp; OllamaClient).</li><li><strong>Reusability:</strong> Instantiate multiple independent agent objects without global variable conflicts.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">class MemoryBuffer:
+    def __init__(self, limit: int = 3):
+        self.limit = limit
+        self.items = []
+
+    def add(self, msg: str):
+        self.items = (self.items + [msg])[-self.limit:]
+
+buf = MemoryBuffer(limit=2)
+for m in [&quot;Hi&quot;, &quot;Show syllabus&quot;, &quot;Start Python&quot;]:
+    buf.add(m)
+print(&quot;Bounded buffer:&quot;, buf.items)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Bounded buffer: [&#x27;Show syllabus&#x27;, &#x27;Start Python&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 21</span>
+            <a href="/gen-ai/module-2/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Classes, objects and inheritance</h2>
+          <p class="text-base text-slate-700 leading-relaxed">A Class is the blueprint; an Object is a live instance created from that blueprint. Inheritance lets specialized subclasses (e.g., SearchTool, SQLTool) share a common BaseTool contract and override execute().</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>__init__(self, ...):</strong> Constructor initializing per-instance properties like name or timeout.</li><li><strong>Inheritance:</strong> class Child(Parent) reuses shared retries/logging while specializing execute().</li><li><strong>Polymorphism:</strong> Agent dispatchers call tool.run(args) identically across all tool subclasses.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">class BaseTool:
+    def __init__(self, name: str):
+        self.name = name
+    def run(self, query: str) -&gt; str:
+        raise NotImplementedError
+
+class CalculatorTool(BaseTool):
+    def run(self, query: str) -&gt; str:
+        return f&quot;[{self.name}] -&gt; {eval(query)}&quot;
+
+tool = CalculatorTool(&quot;math_calc&quot;)
+print(tool.run(&quot;12 * 5 + 4&quot;))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> [math_calc] -&gt; 64</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 21</span>
+            <a href="/gen-ai/module-2/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Type hints and dataclasses</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Type hints (def f(x: int) -&gt; str) document expected types for editors and validators, while @dataclass eliminates repetitive __init__ and __repr__ boilerplate for structured state containers.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Type Annotations:</strong> Catch mismatched argument types early before APIs or LangGraph state fail.</li><li><strong>@dataclass:</strong> Auto-generates __init__, equality checks, and clean printing for agent states.</li><li><strong>Optional &amp; Union:</strong> str | None cleanly documents nullable tool responses.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">from dataclasses import dataclass
+
+@dataclass
+class AgentResult:
+    answer: str
+    steps: int
+    confidence: float = 0.95
+
+res = AgentResult(answer=&quot;RAG uses vector search.&quot;, steps=2)
+print(res)
+print(&quot;Answer:&quot;, res.answer)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> AgentResult(answer=&#x27;RAG uses vector search.&#x27;, steps=2, confidence=0.95)
+Answer: RAG uses vector search.</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 21</span>
+            <a href="/gen-ai/module-2/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Exception handling</h2>
+          <p class="text-base text-slate-700 leading-relaxed">External APIs drop connections, LLMs occasionally output invalid JSON, and users upload corrupt files. try / except / finally blocks gracefully catch failures so AI agents recover or retry instead of crashing.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Catch Specific Exceptions:</strong> Use except (json.JSONDecodeError, ValueError) rather than silent bare except:</li><li><strong>else &amp; finally:</strong> Cleanup resources cleanly (close files or DB connections) in finally.</li><li><strong>Graceful Agent Recovery:</strong> Return structured error hints so an agent fixes bad arguments and retries.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import json
+
+def safe_parse_tool_json(raw: str) -&gt; dict:
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as err:
+        return {&quot;error&quot;: f&quot;Invalid JSON: {err.msg}&quot;, &quot;retry&quot;: True}
+
+print(safe_parse_tool_json(&#x27;{&quot;tool&quot;: &quot;search&quot;}&#x27;))
+print(safe_parse_tool_json(&#x27;{bad json}&#x27;))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> {&#x27;tool&#x27;: &#x27;search&#x27;}
+{&#x27;error&#x27;: &#x27;Invalid JSON: Expecting property name enclosed in double quotes&#x27;, &#x27;retry&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 21</span>
+            <a href="/gen-ai/module-2/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. File handling</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Python reads and writes local logs, prompts, datasets, and downloaded artifacts safely using context managers (with open(...) as f:) which guarantee files close cleanly even if errors happen.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Context Manager (with):</strong> Automatically closes file descriptors cleanly when the block exits.</li><li><strong>Encoding UTF-8:</strong> Always specify encoding=&#x27;utf-8&#x27; so international text &amp; emojis don&#x27;t crash on Windows!</li><li><strong>pathlib.Path:</strong> Modern cross-platform OS path handling across Windows, Linux &amp; Docker.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">from pathlib import Path
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / &quot;prompt.txt&quot;
+    p.write_text(&quot;System: Be concise and accurate.&quot;, encoding=&quot;utf-8&quot;)
+    loaded = p.read_text(encoding=&quot;utf-8&quot;)
+    print(&quot;Saved bytes:&quot;, p.stat().st_size, &quot;| Content:&quot;, loaded)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Saved bytes: 32 | Content: System: Be concise and accurate.</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 21</span>
+            <a href="/gen-ai/module-2/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. JSON and CSV processing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">JSON is the universal format for LLM API payloads and structured outputs, while CSV stores flat tabular spreadsheets for analytics and evaluation test suites.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>json.loads / json.dumps:</strong> Convert between JSON text strings and Python dicts/lists smoothly.</li><li><strong>csv.DictReader / DictWriter:</strong> Access CSV columns safely by header name rather than brittle column numbers.</li><li><strong>JSONL (JSON Lines):</strong> One JSON object per line—standard format for SFT/LoRA fine-tuning &amp; streaming logs.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import csv, io, json
+
+csv_data = &quot;student,score\nAnanya,96\nKarthik,91&quot;
+rows = list(csv.DictReader(io.StringIO(csv_data)))
+payload = json.dumps({&quot;count&quot;: len(rows), &quot;top&quot;: rows[0][&quot;student&quot;]})
+print(&quot;JSON summary:&quot;, payload)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> JSON summary: {&quot;count&quot;: 2, &quot;top&quot;: &quot;Ananya&quot;}</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 21</span>
+            <a href="/gen-ai/module-2/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Environment variables and API keys</h2>
+          <p class="text-base text-slate-700 leading-relaxed">API keys (GEMINI_API_KEY, OPENAI_API_KEY, DB passwords) must NEVER be committed to code or Git. Storing secrets inside environment variables (.env) keeps code portable across dev, staging, and cloud servers.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>.env + .gitignore:</strong> Always list .env inside .gitignore and ship a dummy .env.example template instead.</li><li><strong>os.getenv(&#x27;KEY&#x27;):</strong> Reads secrets from OS environment cleanly without failing silently on defaults.</li><li><strong>Fail Fast Validation:</strong> Verify required keys exist at startup before serving traffic.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import os
+
+os.environ.setdefault(&quot;DEMO_PROVIDER&quot;, &quot;gemini&quot;)
+provider = os.getenv(&quot;DEMO_PROVIDER&quot;)
+api_key = os.getenv(&quot;GEMINI_API_KEY&quot;)
+
+print(&quot;Provider:&quot;, provider, &quot;| Key configured:&quot;, bool(api_key))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Provider: gemini | Key configured: False</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 21</span>
+            <a href="/gen-ai/module-2/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Virtual environments and package management</h2>
+          <p class="text-base text-slate-700 leading-relaxed">A virtual environment (.venv) isolates project dependencies so Project A running LangChain 0.3 never collides with Project B running an older library version. Modern tooling includes pip, requirements.txt, and fast uv.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>python -m venv .venv:</strong> Creates an isolated Python interpreter folder strictly for one repo.</li><li><strong>pip freeze &gt; requirements.txt:</strong> Pins exact dependency versions for reproducible Docker builds.</li><li><strong>uv / poetry:</strong> Ultra-fast modern dependency resolvers gaining massive industry adoption.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">requirements = [&quot;fastapi==0.115.0&quot;, &quot;pydantic&gt;=2.9&quot;, &quot;httpx&gt;=0.27&quot;]
+print(&quot;Pinned deps count:&quot;, len(requirements))
+print(&quot;Command: python -m venv .venv &amp;&amp; pip install -r requirements.txt&quot;)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Pinned deps count: 3
+Command: python -m venv .venv &amp;&amp; pip install -r requirements.txt</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 21</span>
+            <a href="/gen-ai/module-2/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. HTTP methods and REST APIs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">HTTP REST APIs power communication between frontends, AI backends, and model providers using verbs (GET, POST, PUT, DELETE), JSON bodies, auth headers, and status codes (200 OK, 401 Unauthorized, 429 Rate Limit, 500 Server Error).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>GET vs POST:</strong> GET retrieves records safely; POST sends prompts/inputs to generate AI responses or create state.</li><li><strong>Bearer Auth Header:</strong> Authorization: Bearer &lt;token&gt; authenticates API requests cleanly.</li><li><strong>Status Codes:</strong> 2xx Success, 4xx Client/Auth/Rate Error, 5xx Server Error triggering retries.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">def classify_status(code: int) -&gt; str:
+    if 200 &lt;= code &lt; 300: return &quot;SUCCESS&quot;
+    if code == 429: return &quot;RATE_LIMITED_RETRY&quot;
+    if 400 &lt;= code &lt; 500: return &quot;CLIENT_OR_AUTH_ERROR&quot;
+    return &quot;SERVER_FALLBACK&quot;
+
+for s in [200, 401, 429, 503]:
+    print(s, &quot;-&gt;&quot;, classify_status(s))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> 200 -&gt; SUCCESS
+401 -&gt; CLIENT_OR_AUTH_ERROR
+429 -&gt; RATE_LIMITED_RETRY
+503 -&gt; SERVER_FALLBACK</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 21</span>
+            <a href="/gen-ai/module-2/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Python Requests and HTTPX</h2>
+          <p class="text-base text-slate-700 leading-relaxed">requests is Python&#x27;s classic synchronous HTTP client for simple scripts, while httpx provides the same friendly API PLUS native async/await support, HTTP/2, and timeouts ideal for FastAPI and multi-tool AI agents.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>requests.post(..., timeout=15):</strong> Great for quick blocking scripts—always set timeout so hung servers don&#x27;t freeze forever!</li><li><strong>httpx.AsyncClient:</strong> Lets an agent fire 5 API calls concurrently inside asyncio.</li><li><strong>raise_for_status():</strong> Raises an immediate clean exception on 4xx/5xx responses.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">request_spec = {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;url&quot;: &quot;https://api.example.com/v1/chat&quot;,
+    &quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer ***&quot;},
+    &quot;timeout_sec&quot;: 15,
+}
+print(&quot;Prepared HTTPX spec:&quot;, request_spec[&quot;method&quot;], request_spec[&quot;url&quot;], &quot;timeout=&quot;, request_spec[&quot;timeout_sec&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Prepared HTTPX spec: POST https://api.example.com/v1/chat timeout= 15</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 21</span>
+            <a href="/gen-ai/module-2/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Asynchronous programming</h2>
+          <p class="text-base text-slate-700 leading-relaxed">I/O operations (waiting for LLM responses, vector search, SQL queries) waste CPU time if done one-by-one. Python&#x27;s async/await with asyncio runs dozens of I/O tasks concurrently on a single thread!</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>async def &amp; await:</strong> Marks coroutines that pause cleanly while waiting for network I/O.</li><li><strong>asyncio.gather():</strong> Fires 3 tool calls simultaneously: total wait = max(latencies) instead of sum!</li><li><strong>Streaming Fit:</strong> Essential for token-by-token LLM streaming over SSE and WebSockets.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import inspect
+
+async def fetch_source(name: str) -&gt; str:
+    return f&quot;{name}:done&quot;
+
+coro = fetch_source(&quot;VectorDB&quot;)
+print(&quot;Is coroutine?&quot;, inspect.iscoroutine(coro))
+try:
+    coro.send(None)
+except StopIteration as e:
+    print(&quot;Parallel-ready async result:&quot;, e.value)
+# In production apps: results = await asyncio.gather(fetch_source(&quot;A&quot;), fetch_source(&quot;B&quot;))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Is coroutine? True
+Parallel-ready async result: VectorDB:done</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 21</span>
+            <a href="/gen-ai/module-2/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Pydantic and data validation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Pydantic defines strongly typed data models that automatically parse, coerce, and validate messy user inputs and unreliable LLM JSON outputs cleanly at runtime.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>BaseModel Schemas:</strong> Rejects missing keys, wrong types, or invalid numeric ranges immediately.</li><li><strong>FastAPI Integration:</strong> Powers automatic request validation and OpenAPI/Swagger docs.</li><li><strong>Structured LLM Outputs:</strong> Pass Pydantic schema to Gemini/OpenAI structured output endpoints cleanly.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">def validate_agent_plan(data: dict) -&gt; dict:
+    assert isinstance(data.get(&quot;goal&quot;), str) and len(data[&quot;goal&quot;]) &gt; 2
+    steps = int(data.get(&quot;max_steps&quot;, 5))
+    assert 1 &lt;= steps &lt;= 20
+    return {&quot;goal&quot;: data[&quot;goal&quot;], &quot;max_steps&quot;: steps}
+
+print(&quot;Validated:&quot;, validate_agent_plan({&quot;goal&quot;: &quot;Summarize PDF&quot;, &quot;max_steps&quot;: &quot;4&quot;}))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Validated: {&#x27;goal&#x27;: &#x27;Summarize PDF&#x27;, &#x27;max_steps&#x27;: 4}</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 21</span>
+            <a href="/gen-ai/module-2/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Logging and debugging</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Production AI apps rely on structured logging (INFO, WARNING, ERROR levels with timestamps) and reproducible debugging traces—replacing scattered print() calls cleanly.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Log Levels:</strong> DEBUG (dev variables), INFO (requests/steps), WARNING (retries), ERROR (failures).</li><li><strong>Never Log Secrets:</strong> Mask API keys and sensitive user PII before writing logs!</li><li><strong>Trace IDs:</strong> Tag every agent loop with a request_id to inspect full execution timelines.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import logging
+
+logging.basicConfig(level=logging.INFO, format=&quot;[%(levelname)s] %(message)s&quot;)
+def mask_key(k: str) -&gt; str: return k[:4] + &quot;***&quot; + k[-2:]
+
+print(&quot;Masked secret safe to log:&quot;, mask_key(&quot;AIzaSyDemoKey99&quot;))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Masked secret safe to log: AIza***99</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 21</span>
+            <a href="/gen-ai/module-2/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Git and GitHub fundamentals</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Git tracks every code, prompt, and schema change safely in local history (init, add, commit, branch, merge), while GitHub hosts shared repositories, Pull Requests, and automated CI/CD workflows.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Flow:</strong> git status -&gt; git add . -&gt; git commit -m &#x27;msg&#x27; -&gt; git push origin main.</li><li><strong>Feature Branches:</strong> Build new tools or prompts on branches so main stays deployable.</li><li><strong>.gitignore:</strong> Excludes .venv/, __pycache__/, node_modules/, and .env secrets cleanly.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">git_workflow = [&quot;1. git checkout -b feat/rag&quot;, &quot;2. edit + pytest&quot;, &quot;3. git add . &amp;&amp; git commit -m &#x27;Add RAG retriever&#x27;&quot;, &quot;4. git push &amp; open PR&quot;]
+print(&quot; -&gt; &quot;.join(git_workflow))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> 1. git checkout -b feat/rag -&gt; 2. edit + pytest -&gt; 3. git add . &amp;&amp; git commit -m &#x27;Add RAG retriever&#x27; -&gt; 4. git push &amp; open PR</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/gen-ai/module-1/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/gen-ai/module-3/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 03 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Part 8 - Project – Interactive Counter &amp; Form | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 06: Part 8 &bull; Project – Interactive Counter &amp; Form</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-6/part7.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 7</a>
+        <a href="/mern-stack/module-7/part1.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Module 07 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 06</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 8</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 8 of 8</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 100%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 06 &bull; Unit 8 of 8</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Frontend Engineering (ReactJS Textbook Parts 1–2) &bull; Weeks 11–12</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Project – Interactive Counter &amp; Form</h1>
+      <p class="text-sm sm:text-base text-sky-100">React.js Foundations, JSX, Components &amp; Hooks</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 8 Units in Module 06</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-6/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to React</a><a href="/mern-stack/module-6/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. JSX &amp; Rendering</a><a href="/mern-stack/module-6/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Components</a><a href="/mern-stack/module-6/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Basic React UI</a><a href="/mern-stack/module-6/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. useState Hook</a><a href="/mern-stack/module-6/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. useEffect Hook</a><a href="/mern-stack/module-6/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Handling Events &amp; Forms</a><a href="/mern-stack/module-6/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">8. Project – Interactive Counter &amp; Form</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">This project combines two core React concepts:</p>
+<p class="text-base text-slate-700 leading-relaxed">Managing state for a counter</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling form inputs with validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Students will build both features inside React using function components and hooks.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Part A: Counter App (Increment / Decrement)</h3>
+<p class="text-base text-slate-700 leading-relaxed">This part teaches:</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating state</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling button click events</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Counter.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function Counter() {
+const [count, setCount] = useState(0);
+return (
+&lt;div&gt;
+&lt;h2&gt;Counter App&lt;/h2&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev + 1)}&gt;
+Increase
+&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev - 1)}&gt;
+Decrease
+&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(0)}&gt;
+Reset
+&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default Counter;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Covered</h4>
+<p class="text-base text-slate-700 leading-relaxed">useState hook</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state safely with previous value</p>
+<p class="text-base text-slate-700 leading-relaxed">UI re-rendering</p>
+<p class="text-base text-slate-700 leading-relaxed">Event handling using onClick</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Project Part B: User Registration Form with Validation</h3>
+<p class="text-base text-slate-700 leading-relaxed">This part teaches:</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled components</p>
+<p class="text-base text-slate-700 leading-relaxed">Form submission handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: RegistrationForm.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function RegistrationForm() {
+const [name, setName] = useState(&quot;&quot;);
+const [email, setEmail] = useState(&quot;&quot;);
+const [error, setError] = useState(&quot;&quot;);
+function handleSubmit(e) {
+e.preventDefault();
+if (name.trim() === &quot;&quot;) {
+setError(&quot;Name is required&quot;);
+return;
+}
+if (!email.includes(&quot;@&quot;)) {
+setError(&quot;Enter a valid email&quot;);
+return;
+}
+setError(&quot;&quot;);
+console.log(&quot;Form submitted:&quot;, name, email);
+}
+return (
+&lt;div&gt;
+&lt;h2&gt;User Registration Form&lt;/h2&gt;
+{error &amp;&amp; &lt;p style={{ color: &quot;red&quot; }}&gt;{error}&lt;/p&gt;}
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+placeholder=&quot;Enter name&quot;
+value={name}
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;input
+type=&quot;email&quot;
+placeholder=&quot;Enter email&quot;
+value={email}
+onChange={(e) =&gt; setEmail(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;Entered Name: {name}&lt;/p&gt;
+&lt;p&gt;Entered Email: {email}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default RegistrationForm;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Covered</h4>
+<p class="text-base text-slate-700 leading-relaxed">Controlled inputs (value + onChange)</p>
+<p class="text-base text-slate-700 leading-relaxed">Form validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Error handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Preventing page reload with e.preventDefault</p>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Integrating Both Components in App.jsx</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Counter from &quot;./components/Counter&quot;;
+import RegistrationForm from &quot;./components/RegistrationForm&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;Counter /&gt;
+&lt;hr /&gt;
+&lt;RegistrationForm /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. What Students Learn in This Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this project, students gain practical experience with:</p>
+<p class="text-base text-slate-700 leading-relaxed">useState</p>
+<p class="text-base text-slate-700 leading-relaxed">Event handling (onClick, onChange, onSubmit)</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled form inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Component structuring</p>
+<p class="text-base text-slate-700 leading-relaxed">Combining multiple components into one project</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-6/part7.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 7</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 06 Master View</a>
+        <a href="/mern-stack/module-7/part1.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Module 07 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 06 Part 8
+  </footer>
+  
+</body>
+</html>

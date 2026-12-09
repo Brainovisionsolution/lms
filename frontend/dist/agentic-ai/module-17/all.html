@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 17: Multi-Agent Systems and Agent Orchestration - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-17/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-18/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 18 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 6: Advanced Agents, Frameworks and Interoperability &amp;bull; Weeks 16–18</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 17: Multi-Agent Systems and Agent Orchestration (22 Topics)</h1>
+      <p class="text-sm text-slate-700">Build systems where multiple specialized agents collaborate to achieve complex objectives.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Single-agent vs multi-agent systems</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. When multi-agent systems are necessary</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Centralized and decentralized orchestration</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Supervisor-worker architecture</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Hierarchical agents</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Specialized role-based agents</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Agent delegation</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Agent handoffs</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Agent communication</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Shared and isolated memory</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Shared state management</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Sequential and parallel execution</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Dynamic task allocation</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Agent collaboration</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Critic and reviewer agents</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Consensus mechanisms</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Conflict resolution</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Multi-agent failure handling</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Deadlocks and infinite loops</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Distributed execution fundamentals</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Cost and latency optimization</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Multi-agent evaluation</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 22</span>
+            <a href="/agentic-ai/module-17/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Single-agent vs multi-agent systems</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Single-agent vs multi-agent systems bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Single-agent vs multi-agent systems&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Single-agent vs multi-agent systems -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 22</span>
+            <a href="/agentic-ai/module-17/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. When multi-agent systems are necessary</h2>
+          <p class="text-base text-slate-700 leading-relaxed">When multi-agent systems are necessary bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;When multi-agent systems are necessary&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> When multi-agent systems are necessary -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 22</span>
+            <a href="/agentic-ai/module-17/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Centralized and decentralized orchestration</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Centralized and decentralized orchestration scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Centralized and decentralized orchestration&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Centralized and decentralized orchestration&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 22</span>
+            <a href="/agentic-ai/module-17/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Supervisor-worker architecture</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Supervisor-worker architecture scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Supervisor-worker architecture&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Supervisor-worker architecture&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 22</span>
+            <a href="/agentic-ai/module-17/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Hierarchical agents</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Hierarchical agents bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Hierarchical agents&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Hierarchical agents -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 22</span>
+            <a href="/agentic-ai/module-17/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Specialized role-based agents</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Specialized role-based agents governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Specialized role-based agents&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 22</span>
+            <a href="/agentic-ai/module-17/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Agent delegation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Agent delegation bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Agent delegation&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Agent delegation -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 22</span>
+            <a href="/agentic-ai/module-17/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Agent handoffs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Agent handoffs bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Agent handoffs&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Agent handoffs -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 22</span>
+            <a href="/agentic-ai/module-17/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Agent communication</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Agent communication bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Agent communication&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Agent communication -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 22</span>
+            <a href="/agentic-ai/module-17/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Shared and isolated memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Shared and isolated memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Shared and isolated memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Shared and isolated memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 22</span>
+            <a href="/agentic-ai/module-17/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Shared state management</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Shared state management scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Shared state management&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Shared state management&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 22</span>
+            <a href="/agentic-ai/module-17/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Sequential and parallel execution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Sequential and parallel execution is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Sequential and parallel execution.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Sequential and parallel execution seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Sequential and parallel execution&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Sequential and parallel execution in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 22</span>
+            <a href="/agentic-ai/module-17/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Dynamic task allocation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Dynamic task allocation is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Dynamic task allocation.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Dynamic task allocation seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Dynamic task allocation&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Dynamic task allocation in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 22</span>
+            <a href="/agentic-ai/module-17/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Agent collaboration</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Agent collaboration bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Agent collaboration&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Agent collaboration -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 22</span>
+            <a href="/agentic-ai/module-17/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Critic and reviewer agents</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Critic and reviewer agents bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Critic and reviewer agents&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Critic and reviewer agents -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 22</span>
+            <a href="/agentic-ai/module-17/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Consensus mechanisms</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Consensus mechanisms scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Consensus mechanisms&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Consensus mechanisms&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 22</span>
+            <a href="/agentic-ai/module-17/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Conflict resolution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Conflict resolution scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Conflict resolution&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Conflict resolution&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 22</span>
+            <a href="/agentic-ai/module-17/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Multi-agent failure handling</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Multi-agent failure handling bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Multi-agent failure handling&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Multi-agent failure handling -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 22</span>
+            <a href="/agentic-ai/module-17/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Deadlocks and infinite loops</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Deadlocks and infinite loops scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Deadlocks and infinite loops&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Deadlocks and infinite loops&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 22</span>
+            <a href="/agentic-ai/module-17/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Distributed execution fundamentals</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Distributed execution fundamentals scales intelligence beyond a single isolated prompt—coordinating specialist agents (A2A) or connecting cleanly to standardized tools, resources, browsers, and desktop UIs (MCP &amp; Computer Use).</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Standardized Interoperability:</strong> MCP unifies Agent-to-Tool servers (&#x27;USB-C for AI&#x27;); A2A unifies Agent-to-Agent delegation.</li><li><strong>Multi-Agent Hygiene:</strong> Limit recursion depth, avoid circular handoffs, and pair workers with a Critic reviewer.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Enables end-to-end digital assistants like JARVIS operating across SaaS, browsers &amp; terminals safely.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">envelope = {&quot;protocol&quot;: &quot;MCP/A2A&quot;, &quot;capability&quot;: &#x27;Distributed execution fundamentals&#x27;, &quot;sandboxed&quot;: True}
+print(&quot;Initialized interoperability contract -&gt;&quot;, envelope)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Initialized interoperability contract -&gt; {&#x27;protocol&#x27;: &#x27;MCP/A2A&#x27;, &#x27;capability&#x27;: &#x27;Distributed execution fundamentals&#x27;, &#x27;sandboxed&#x27;: True}</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 22</span>
+            <a href="/agentic-ai/module-17/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Cost and latency optimization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Cost and latency optimization is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Cost and latency optimization.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Cost and latency optimization seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Cost and latency optimization&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Cost and latency optimization in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 22</span>
+            <a href="/agentic-ai/module-17/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Multi-agent evaluation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Multi-agent evaluation bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Multi-agent evaluation&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Multi-agent evaluation -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-16/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-18/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 18 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

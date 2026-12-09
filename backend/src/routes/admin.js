@@ -180,6 +180,65 @@ router.post('/requests/:id/reject', async (req, res) => {
   }
 });
 
+// GET /api/admin/course-requests — Pending unlock requests from approved students for locked courses
+router.get('/course-requests', async (_req, res) => {
+  try {
+    const db = getPool();
+    const [rows] = await db.query(
+      `SELECT e.id AS enrollment_id, e.user_id, e.program_id, e.granted_at AS requested_at,
+              u.full_name, u.email, u.roll_no, u.college_name,
+              p.short_name AS course_short_name, p.title AS course_title
+       FROM enrollments e
+       JOIN users u ON e.user_id = u.id
+       JOIN programs p ON e.program_id = p.id
+       WHERE e.status = 'requested'
+       ORDER BY e.granted_at DESC`
+    );
+    res.json({ courseRequests: rows });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to load course access requests.' });
+  }
+});
+
+// POST /api/admin/course-requests/grant — Admin grants unlocked access for a requested course
+router.post('/course-requests/grant', async (req, res) => {
+  try {
+    const { userId, programId } = req.body || {};
+    if (!userId || !programId) return res.status(400).json({ error: 'userId and programId are required.' });
+    const db = getPool();
+    await db.query(
+      `INSERT INTO enrollments (user_id, program_id, status, completed_modules_json, progress_pct, granted_at)
+       VALUES (?, ?, 'active', '[]', 0, NOW())
+       ON DUPLICATE KEY UPDATE status = 'active', granted_at = NOW()`,
+      [Number(userId), programId]
+    );
+    await db.query(
+      `INSERT INTO notifications (user_id, title, message, type)
+       VALUES (?, 'Course Access Granted', ?, 'course')`,
+      [Number(userId), `Admin has unlocked "${programId}" for you! Open Enrolled Courses to start learning.`]
+    );
+    res.json({ message: 'Course access unlocked for student.' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to grant course access.' });
+  }
+});
+
+// POST /api/admin/course-requests/decline — Admin declines course unlock request
+router.post('/course-requests/decline', async (req, res) => {
+  try {
+    const { userId, programId } = req.body || {};
+    if (!userId || !programId) return res.status(400).json({ error: 'userId and programId are required.' });
+    const db = getPool();
+    await db.query(
+      "UPDATE enrollments SET status = 'revoked' WHERE user_id = ? AND program_id = ? AND status = 'requested'",
+      [Number(userId), programId]
+    );
+    res.json({ message: 'Course access request declined.' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to decline course request.' });
+  }
+});
+
 // POST /api/admin/requests/bulk-action
 router.post('/requests/bulk-action', async (req, res) => {
   try {

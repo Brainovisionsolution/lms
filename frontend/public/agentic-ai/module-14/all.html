@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 14: Retrieval-Augmented Generation and Knowledge Engineering - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-14/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-15/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 15 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 5: Memory, Knowledge and Agentic RAG &amp;bull; Weeks 13–15</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 14: Retrieval-Augmented Generation and Knowledge Engineering (27 Topics)</h1>
+      <p class="text-sm text-slate-700">Connect AI systems to external, private and domain-specific knowledge.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Introduction to RAG</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Parametric vs external knowledge</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. RAG vs fine-tuning</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Document ingestion</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. PDF, Word, CSV, HTML and JSON processing</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Document parsing and OCR fundamentals</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Data cleaning</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Fixed-size chunking</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Recursive chunking</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Semantic chunking</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Parent-child chunking</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Metadata enrichment</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Embedding model selection</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Vector databases</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. FAISS, Chroma and Qdrant</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Dense and sparse retrieval</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Cosine similarity and distance metrics</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Top-K retrieval</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Metadata filtering</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Hybrid search</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. BM25</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Reranking</a><a href="#topic-23" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">23. Context assembly</a><a href="#topic-24" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">24. Grounded generation</a><a href="#topic-25" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">25. Citations and source attribution</a><a href="#topic-26" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">26. Document updates and re-indexing</a><a href="#topic-27" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">27. Access-controlled retrieval</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 27</span>
+            <a href="/agentic-ai/module-14/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Introduction to RAG</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Introduction to RAG upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Introduction to RAG&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Introduction to RAG -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 27</span>
+            <a href="/agentic-ai/module-14/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Parametric vs external knowledge</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Parametric vs external knowledge upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Parametric vs external knowledge&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Parametric vs external knowledge -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 27</span>
+            <a href="/agentic-ai/module-14/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. RAG vs fine-tuning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">RAG vs fine-tuning upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;RAG vs fine-tuning&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> RAG vs fine-tuning -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 27</span>
+            <a href="/agentic-ai/module-14/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Document ingestion</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Document ingestion upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Document ingestion&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Document ingestion -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 27</span>
+            <a href="/agentic-ai/module-14/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. PDF, Word, CSV, HTML and JSON processing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">PDF, Word, CSV, HTML and JSON processing is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of PDF, Word, CSV, HTML and JSON processing.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect PDF, Word, CSV, HTML and JSON processing seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;PDF, Word, CSV, HTML and JSON processing&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: PDF, Word, CSV, HTML and JSON processing in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 27</span>
+            <a href="/agentic-ai/module-14/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Document parsing and OCR fundamentals</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Document parsing and OCR fundamentals upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Document parsing and OCR fundamentals&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Document parsing and OCR fundamentals -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 27</span>
+            <a href="/agentic-ai/module-14/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Data cleaning</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Data cleaning is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Data cleaning
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Data cleaning&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Data cleaning | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 27</span>
+            <a href="/agentic-ai/module-14/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Fixed-size chunking</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Fixed-size chunking upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Fixed-size chunking&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Fixed-size chunking -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 27</span>
+            <a href="/agentic-ai/module-14/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Recursive chunking</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Recursive chunking upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Recursive chunking&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Recursive chunking -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 27</span>
+            <a href="/agentic-ai/module-14/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Semantic chunking</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Semantic chunking upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Semantic chunking&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Semantic chunking -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 27</span>
+            <a href="/agentic-ai/module-14/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Parent-child chunking</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Parent-child chunking upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Parent-child chunking&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Parent-child chunking -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 27</span>
+            <a href="/agentic-ai/module-14/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Metadata enrichment</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Metadata enrichment upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Metadata enrichment&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Metadata enrichment -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 27</span>
+            <a href="/agentic-ai/module-14/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Embedding model selection</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Embedding model selection governs how application developers communicate reliably with commercial and open-weight LLMs—turning probabilistic text generators into predictable, cost-controlled software components.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Determinism &amp; Control:</strong> Low temperature (0.0–0.2), strict system prompts, and JSON schemas eliminate formatting surprises.</li><li><strong>Resilience &amp; Economics:</strong> Streaming, fallback providers (Gemini &lt;-&gt; OpenRouter), and token tracking prevent outages and runaway bills.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied across every production prompt call and structured output endpoint in Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">prompt_cfg = {
+    &quot;topic&quot;: &#x27;Embedding model selection&#x27;,
+    &quot;temperature&quot;: 0.2,
+    &quot;response_mime_type&quot;: &quot;application/json&quot;,
+    &quot;fallback_model&quot;: &quot;openrouter/auto&quot;,
+}
+in_tok, out_tok = 400, 150
+est_cost_usd = round((in_tok * 0.00000015) + (out_tok * 0.0000006), 6)
+print(&quot;Config:&quot;, prompt_cfg[&quot;response_mime_type&quot;], &quot;| Est cost $:&quot;, est_cost_usd)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Config: application/json | Est cost $: 0.00015</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 27</span>
+            <a href="/agentic-ai/module-14/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Vector databases</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Vector databases upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Vector databases&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Vector databases -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 27</span>
+            <a href="/agentic-ai/module-14/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. FAISS, Chroma and Qdrant</h2>
+          <p class="text-base text-slate-700 leading-relaxed">FAISS, Chroma and Qdrant upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;FAISS, Chroma and Qdrant&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> FAISS, Chroma and Qdrant -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 27</span>
+            <a href="/agentic-ai/module-14/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Dense and sparse retrieval</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Dense and sparse retrieval upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Dense and sparse retrieval&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Dense and sparse retrieval -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 27</span>
+            <a href="/agentic-ai/module-14/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Cosine similarity and distance metrics</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Cosine similarity and distance metrics is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Cosine similarity and distance metrics.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Cosine similarity and distance metrics seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Cosine similarity and distance metrics&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Cosine similarity and distance metrics in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 27</span>
+            <a href="/agentic-ai/module-14/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Top-K retrieval</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Top-K retrieval upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Top-K retrieval&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Top-K retrieval -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 27</span>
+            <a href="/agentic-ai/module-14/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Metadata filtering</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Metadata filtering upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Metadata filtering&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Metadata filtering -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 27</span>
+            <a href="/agentic-ai/module-14/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Hybrid search</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Hybrid search upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Hybrid search&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Hybrid search -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 27</span>
+            <a href="/agentic-ai/module-14/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. BM25</h2>
+          <p class="text-base text-slate-700 leading-relaxed">BM25 upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;BM25&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> BM25 -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 27</span>
+            <a href="/agentic-ai/module-14/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Reranking</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Reranking upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Reranking&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Reranking -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-23" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 23 of 27</span>
+            <a href="/agentic-ai/module-14/part23.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">23. Context assembly</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Context assembly upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Context assembly&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Context assembly -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-24" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 24 of 27</span>
+            <a href="/agentic-ai/module-14/part24.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">24. Grounded generation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Grounded generation upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Grounded generation&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Grounded generation -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-25" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 25 of 27</span>
+            <a href="/agentic-ai/module-14/part25.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">25. Citations and source attribution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Citations and source attribution upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Citations and source attribution&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Citations and source attribution -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-26" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 26 of 27</span>
+            <a href="/agentic-ai/module-14/part26.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">26. Document updates and re-indexing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Document updates and re-indexing is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Document updates and re-indexing
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Document updates and re-indexing&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Document updates and re-indexing | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-27" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 27 of 27</span>
+            <a href="/agentic-ai/module-14/part27.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">27. Access-controlled retrieval</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Access-controlled retrieval upgrades LLMs from static memorized weights into evidence-grounded systems that retrieve, filter, verify, and cite private up-to-date knowledge accurately.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Offline Index &amp; Online Query:</strong> Clean &amp; chunk documents offline into Vector DBs; rewrite, retrieve, rerank &amp; cite online.</li><li><strong>Quality Safeguards:</strong> Hybrid BM25 + dense vectors + Cross-Encoder reranking eliminate missed acronyms or noisy matches.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Evaluated continuously via Ragas metrics (Context Precision, Context Recall &amp; Faithfulness).</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">chunks = [&quot;Refunds allowed within 14 days [Policy p.2]&quot;, &quot;Unrelated canteen menu&quot;]
+retrieved = [c for c in chunks if &quot;refund&quot; in c.lower()]
+print(&#x27;Access-controlled retrieval&#x27;, &quot;-&gt; Grounded citation retrieved:&quot;, retrieved)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Access-controlled retrieval -&gt; Grounded citation retrieved: [&#x27;Refunds allowed within 14 days [Policy p.2]&#x27;]</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-13/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-15/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 15 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

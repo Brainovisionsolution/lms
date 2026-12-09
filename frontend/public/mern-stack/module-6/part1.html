@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Part 1 - Introduction to React | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 06: Part 1 &bull; Introduction to React</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-5/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Module 05</a>
+        <a href="/mern-stack/module-6/part2.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 2 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 06</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 1</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 1 of 8</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 12%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 06 &bull; Unit 1 of 8</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Frontend Engineering (ReactJS Textbook Parts 1–2) &bull; Weeks 11–12</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Introduction to React</h1>
+      <p class="text-sm sm:text-base text-sky-100">React.js Foundations, JSX, Components &amp; Hooks</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 8 Units in Module 06</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-6/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">1. Introduction to React</a><a href="/mern-stack/module-6/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. JSX &amp; Rendering</a><a href="/mern-stack/module-6/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Components</a><a href="/mern-stack/module-6/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Basic React UI</a><a href="/mern-stack/module-6/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. useState Hook</a><a href="/mern-stack/module-6/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. useEffect Hook</a><a href="/mern-stack/module-6/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Handling Events &amp; Forms</a><a href="/mern-stack/module-6/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Interactive Counter &amp; Form</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is React?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React is a JavaScript library used to build user interfaces, especially for web applications.
+It focuses mainly on the &quot;view&quot; layer of an application, meaning it helps developers design how the UI looks and behaves.</p>
+<p class="text-base text-slate-700 leading-relaxed">React allows developers to build reusable UI components.
+Instead of writing large HTML files, React splits the UI into small, independent, reusable pieces called components.</p>
+<p class="text-base text-slate-700 leading-relaxed">Key idea:
+React makes UI development faster, modular, and easier to maintain.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Why React is used?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React is widely used in modern web development because it provides:</p>
+<p class="text-base text-slate-700 leading-relaxed">Reusable Components
+Build UI parts once and reuse them everywhere.</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster Performance
+Thanks to the Virtual DOM.</p>
+<p class="text-base text-slate-700 leading-relaxed">Strong Community Support
+React is maintained by Meta and used by major companies.</p>
+<p class="text-base text-slate-700 leading-relaxed">Efficient Updates
+React updates only what changes, not the entire page.</p>
+<p class="text-base text-slate-700 leading-relaxed">Easier to Manage State
+State helps manage data inside the application.</p>
+<p class="text-base text-slate-700 leading-relaxed">Support for Large Applications
+React scales easily with routing, API integration, and component architecture.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. SPA (Single Page Application) Concept</h3>
+<p class="text-base text-slate-700 leading-relaxed">A Single Page Application loads a single HTML page once.
+After that, when the user navigates, only specific parts of the page update using JavaScript.</p>
+<p class="text-base text-slate-700 leading-relaxed">The page does not reload completely.
+React handles page changes internally.</p>
+<p class="text-base text-slate-700 leading-relaxed">Advantages of SPA:</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster page transitions</p>
+<p class="text-base text-slate-700 leading-relaxed">Better user experience</p>
+<p class="text-base text-slate-700 leading-relaxed">No full-page reload</p>
+<p class="text-base text-slate-700 leading-relaxed">Smoother navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple SPA flow example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">Home → About → Contact</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">A normal website reloads the entire page each time.
+A React SPA loads once and updates only the content section.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Virtual DOM vs Real DOM</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Real DOM</h4>
+<p class="text-base text-slate-700 leading-relaxed">The Real DOM (Document Object Model) is the actual structure of the web page.
+Updating the real DOM is slow because even small changes can cause the browser to re-render large parts of the page.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Virtual DOM</h4>
+<p class="text-base text-slate-700 leading-relaxed">The Virtual DOM is a lightweight copy of the Real DOM created by React.</p>
+<p class="text-base text-slate-700 leading-relaxed">How it works:</p>
+<p class="text-base text-slate-700 leading-relaxed">You update the UI using React.</p>
+<p class="text-base text-slate-700 leading-relaxed">React updates the Virtual DOM first.</p>
+<p class="text-base text-slate-700 leading-relaxed">React compares the Virtual DOM with the previous version (diffing).</p>
+<p class="text-base text-slate-700 leading-relaxed">Only the changed parts are updated in the Real DOM.</p>
+<p class="text-base text-slate-700 leading-relaxed">This improves speed and performance.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+If only one button changes color, React updates just that button, not the whole page.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Components-Based Architecture</h3>
+<p class="text-base text-slate-700 leading-relaxed">React applications are built using components.
+A component is a small, independent piece of UI.</p>
+<p class="text-base text-slate-700 leading-relaxed">Components can be:</p>
+<p class="text-base text-slate-700 leading-relaxed">A header</p>
+<p class="text-base text-slate-700 leading-relaxed">A footer</p>
+<p class="text-base text-slate-700 leading-relaxed">A button</p>
+<p class="text-base text-slate-700 leading-relaxed">A card</p>
+<p class="text-base text-slate-700 leading-relaxed">A full page section</p>
+<p class="text-base text-slate-700 leading-relaxed">Components make development easier because:</p>
+<p class="text-base text-slate-700 leading-relaxed">They can be reused</p>
+<p class="text-base text-slate-700 leading-relaxed">They are easy to maintain</p>
+<p class="text-base text-slate-700 leading-relaxed">They keep code clean and organized</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple component example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Welcome() {
+return &lt;h1&gt;Welcome to React&lt;/h1&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This component can be reused anywhere in the application.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Create React App vs Vite</h3>
+<p class="text-base text-slate-700 leading-relaxed">React applications can be created using tools like:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. Create React App (CRA)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Older tool officially supported by Facebook</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy for beginners</p>
+<p class="text-base text-slate-700 leading-relaxed">Slower startup and build times</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses Webpack internally</p>
+<p class="text-base text-slate-700 leading-relaxed">Command to create a project:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npx create-react-app myapp</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Vite</h4>
+<p class="text-base text-slate-700 leading-relaxed">Modern, fast build tool</p>
+<p class="text-base text-slate-700 leading-relaxed">Very fast startup</p>
+<p class="text-base text-slate-700 leading-relaxed">Better developer experience</p>
+<p class="text-base text-slate-700 leading-relaxed">Supports React projects easily</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses ESBuild and Rollup</p>
+<p class="text-base text-slate-700 leading-relaxed">Command to create a project:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm create vite@latest</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Conclusion:
+Vite is recommended for modern React development.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7. Folder Structure Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">A typical React project (Vite or CRA) has this structure:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">myapp/
+├── node_modules/
+├── public/
+├── src/
+│    ├── components/
+│    ├── App.jsx
+│    ├── main.jsx
+│    ├── index.css
+├── package.json
+├── vite.config.js</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Important folders/files:</h4>
+<p class="text-base text-slate-700 leading-relaxed">src/
+Main working folder where all React code is written.</p>
+<p class="text-base text-slate-700 leading-relaxed">components/
+Contains reusable components.</p>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx
+Main application component.</p>
+<p class="text-base text-slate-700 leading-relaxed">main.jsx
+Entry point that renders the application to the DOM.</p>
+<p class="text-base text-slate-700 leading-relaxed">package.json
+Contains project details and dependencies.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">Below is a simple example demonstrating:</p>
+<p class="text-base text-slate-700 leading-relaxed">Components</p>
+<p class="text-base text-slate-700 leading-relaxed">JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Rendering</p>
+<p class="text-base text-slate-700 leading-relaxed">Props</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic folder structure</p>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx and components</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     └── Message.jsx
+├── App.jsx
+├── main.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Message Component (Message.jsx)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Message(props) {
+return &lt;p&gt;Hello, {props.name}&lt;/p&gt;;
+}
+export default Message;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App Component (App.jsx)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Message from &quot;./components/Message&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;h1&gt;React Basics Example&lt;/h1&gt;
+&lt;Message name=&quot;Praneeth&quot; /&gt;
+&lt;Message name=&quot;Student&quot; /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">main.jsx (Entry Point)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import React from &#x27;react&#x27;;
+import ReactDOM from &#x27;react-dom/client&#x27;;
+import App from &#x27;./App&#x27;;
+ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(
+&lt;App /&gt;
+);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">React application structure</p>
+<p class="text-base text-slate-700 leading-relaxed">JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Component creation</p>
+<p class="text-base text-slate-700 leading-relaxed">Passing props</p>
+<p class="text-base text-slate-700 leading-relaxed">Rendering components into the DOM</p>
+<p class="text-base text-slate-700 leading-relaxed">Small SPA layout</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-5/part1.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Module 05</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 06 Master View</a>
+        <a href="/mern-stack/module-6/part2.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 2 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 06 Part 1
+  </footer>
+  
+</body>
+</html>

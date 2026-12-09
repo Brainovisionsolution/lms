@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 4 - Project – Mini Blog App | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 4 &bull; Project – Mini Blog App</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part3.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 3</a>
+        <a href="/mern-stack/module-7/part5.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 5 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 4</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 4 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 44%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 4 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Project – Mini Blog App</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">In this project, students will build a functional mini blog application using React Router and API integration.
+The app will contain three pages:</p>
+<p class="text-base text-slate-700 leading-relaxed">Home Page</p>
+<p class="text-base text-slate-700 leading-relaxed">Posts Page</p>
+<p class="text-base text-slate-700 leading-relaxed">Post Details Page (Dynamic Route)</p>
+<p class="text-base text-slate-700 leading-relaxed">Students will learn how to fetch posts from an API, navigate between pages, and display data using reusable components.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── pages/
+│     ├── Home.jsx
+│     ├── Posts.jsx
+│     └── PostDetails.jsx
+├── components/
+│     └── PostCard.jsx
+└── App.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. API Used</h3>
+<p class="text-base text-slate-700 leading-relaxed">We will use a free testing API for blog posts:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">https://jsonplaceholder.typicode.com/posts</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns 100 dummy posts.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating the Pages</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Home Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Home.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Home() {
+return &lt;h1&gt;Welcome to the Mini Blog App&lt;/h1&gt;;
+}
+export default Home;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Posts Page (Fetch + List of Posts)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Posts.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useEffect, useState } from &quot;react&quot;;
+import { Link } from &quot;react-router-dom&quot;;
+function Posts() {
+const [posts, setPosts] = useState([]);
+const [loading, setLoading] = useState(true);
+useEffect(() =&gt; {
+fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;)
+.then(res =&gt; res.json())
+.then(data =&gt; {
+setPosts(data);
+setLoading(false);
+});
+}, []);
+if (loading) return &lt;p&gt;Loading posts...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;All Posts&lt;/h2&gt;
+{posts.slice(0, 10).map((post) =&gt; (
+&lt;div key={post.id}&gt;
+&lt;Link to={`/posts/${post.id}`}&gt;
+&lt;h3&gt;{post.title}&lt;/h3&gt;
+&lt;/Link&gt;
+&lt;p&gt;{post.body.substring(0, 60)}...&lt;/p&gt;
+&lt;hr /&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Posts;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Used:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Fetch API</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state</p>
+<p class="text-base text-slate-700 leading-relaxed">Listing items with map()</p>
+<p class="text-base text-slate-700 leading-relaxed">Link for navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">Displaying limited number of posts</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Post Details Page (Dynamic Route)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: PostDetails.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+import { useEffect, useState } from &quot;react&quot;;
+function PostDetails() {
+const { id } = useParams();
+const [post, setPost] = useState(null);
+useEffect(() =&gt; {
+fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+.then(res =&gt; res.json())
+.then(data =&gt; setPost(data));
+}, [id]);
+if (!post) return &lt;p&gt;Loading post...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;{post.title}&lt;/h2&gt;
+&lt;p&gt;{post.body}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Post ID:&lt;/strong&gt; {id}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default PostDetails;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Used:</h4>
+<p class="text-base text-slate-700 leading-relaxed">useParams (dynamic route parameter)</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetch post details</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading fallback</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Reusable Component (Optional)</h3>
+<p class="text-base text-slate-700 leading-relaxed">If you want reusable cards:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: PostCard.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function PostCard({ id, title, body }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{title}&lt;/h3&gt;
+&lt;p&gt;{body.substring(0, 60)}...&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default PostCard;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">You can replace the card section in Posts.jsx using this component.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. App Routing Setup</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import Posts from &quot;./pages/Posts&quot;;
+import PostDetails from &quot;./pages/PostDetails&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/posts&quot;&gt;Posts&lt;/NavLink&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+&lt;Route path=&quot;/posts&quot; element={&lt;Posts /&gt;} /&gt;
+&lt;Route path=&quot;/posts/:id&quot; element={&lt;PostDetails /&gt;} /&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. What Students Learn in This Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this Mini Blog App, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use React Router for navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">How to fetch and display API data</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use dynamic routes (/posts/:id)</p>
+<p class="text-base text-slate-700 leading-relaxed">How to pass data between pages using URL params</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure components in a real-world project</p>
+<p class="text-base text-slate-700 leading-relaxed">How to build reusable UI components</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part3.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 3</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part5.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 5 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 4
+  </footer>
+  
+</body>
+</html>

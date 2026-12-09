@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: React Router, API Integration, Context &amp; Portfolio Capstone - Complete Textbook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, h4, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/mern-stack/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm"><img src="/brainovision-logo.png" alt="Brainovision" class="h-8 rounded border border-sky-200 px-1" /><span>MERN Stack Home</span></a>
+      <a href="/mern-stack/module-7/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">Part 1 View &rarr;</a>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 07: React Router, API Integration, Context &amp; Portfolio Capstone (9 Units)</h1>
+      <div class="flex flex-wrap gap-1.5"><a href="#unit-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">1. React Router</a><a href="#unit-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">2. Fetching Data from APIs</a><a href="#unit-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">3. State Management Basics</a><a href="#unit-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">4. Project – Mini Blog App</a><a href="#unit-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">5. Performance Optimization</a><a href="#unit-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">6. Custom Hooks</a><a href="#unit-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">7. Working with External Libraries</a><a href="#unit-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">8. Project – Advanced Dashboard</a><a href="#unit-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">9. Final Integration Project – React Portfolio Website</a></div>
+    </div>
+    
+      <article id="unit-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 9</span>
+          <a href="/mern-stack/module-7/part1.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">1. React Router</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is Routing?</h3>
+<p class="text-base text-slate-700 leading-relaxed">Routing is the process of navigating between different pages or views in a web application.</p>
+<p class="text-base text-slate-700 leading-relaxed">In traditional websites:</p>
+<p class="text-base text-slate-700 leading-relaxed">Each navigation loads a completely new HTML page.</p>
+<p class="text-base text-slate-700 leading-relaxed">In React (a Single Page Application):</p>
+<p class="text-base text-slate-700 leading-relaxed">Only specific components change</p>
+<p class="text-base text-slate-700 leading-relaxed">The page does not reload</p>
+<p class="text-base text-slate-700 leading-relaxed">Routing is handled inside the browser using JavaScript</p>
+<p class="text-base text-slate-700 leading-relaxed">React Router allows:</p>
+<p class="text-base text-slate-700 leading-relaxed">Switching between pages</p>
+<p class="text-base text-slate-700 leading-relaxed">Passing URL params</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating nested pages</p>
+<p class="text-base text-slate-700 leading-relaxed">Protecting routes</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Installing React Router</h3>
+<p class="text-base text-slate-700 leading-relaxed">React Router is not included by default. You must install it.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation (React Router v6)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-router-dom</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">After installation, routing features become available inside your project.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. BrowserRouter, Routes, Route</h3>
+<p class="text-base text-slate-700 leading-relaxed">React Router uses specific components for routing.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">BrowserRouter</h4>
+<p class="text-base text-slate-700 leading-relaxed">Wraps the entire application</p>
+<p class="text-base text-slate-700 leading-relaxed">Enables routing features</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Routes</h4>
+<p class="text-base text-slate-700 leading-relaxed">A container that holds all routing rules</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Route</h4>
+<p class="text-base text-slate-700 leading-relaxed">Defines the path and the component to show</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Basic Routing Example</h4>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import About from &quot;./pages/About&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;}/&gt;
+&lt;Route path=&quot;/about&quot; element={&lt;About /&gt;}/&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This creates two routes:</p>
+<p class="text-base text-slate-700 leading-relaxed">/ → Home page</p>
+<p class="text-base text-slate-700 leading-relaxed">/about → About page</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Link vs NavLink</h3>
+<p class="text-base text-slate-700 leading-relaxed">To move between pages, React Router uses Link or NavLink.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Link</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used for normal navigation.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Link to=&quot;/about&quot;&gt;Go to About&lt;/Link&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">NavLink</h4>
+<p class="text-base text-slate-700 leading-relaxed">Similar to Link, but adds an active class automatically for styling.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;NavLink to=&quot;/about&quot;&gt;About&lt;/NavLink&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">It helps highlight the current active page.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Dynamic Routes (/users/:id)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Dynamic routes allow parameters inside the URL.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">/users/10
+/users/25
+/users/100</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Route definition:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Route path=&quot;/users/:id&quot; element={&lt;UserDetails /&gt;}/&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Inside the component, access the parameter using useParams:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+function UserDetails() {
+const { id } = useParams();
+return &lt;h2&gt;User ID: {id}&lt;/h2&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This allows one component to handle many URLs.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Nested Routes</h3>
+<p class="text-base text-slate-700 leading-relaxed">Nested routes allow routes inside another route.
+Useful for dashboards, profile pages, admin layouts, etc.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Route path=&quot;/dashboard&quot; element={&lt;Dashboard /&gt;}&gt;
+&lt;Route path=&quot;profile&quot; element={&lt;Profile /&gt;} /&gt;
+&lt;Route path=&quot;settings&quot; element={&lt;Settings /&gt;} /&gt;
+&lt;/Route&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">URL paths become:</p>
+<p class="text-base text-slate-700 leading-relaxed">/dashboard/profile</p>
+<p class="text-base text-slate-700 leading-relaxed">/dashboard/settings</p>
+<p class="text-base text-slate-700 leading-relaxed">Inside the parent component (Dashboard), you must include &lt;Outlet /&gt;:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Outlet } from &quot;react-router-dom&quot;;
+function Dashboard() {
+return (
+&lt;div&gt;
+&lt;h1&gt;Dashboard&lt;/h1&gt;
+&lt;Outlet /&gt;
+&lt;/div&gt;
+);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Outlet displays the child page under the main layout.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example: Complete Routing Setup</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example includes:</p>
+<p class="text-base text-slate-700 leading-relaxed">BrowserRouter</p>
+<p class="text-base text-slate-700 leading-relaxed">Routes</p>
+<p class="text-base text-slate-700 leading-relaxed">Link &amp; NavLink</p>
+<p class="text-base text-slate-700 leading-relaxed">Dynamic routes</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested routes</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── pages/
+│     ├── Home.jsx
+│     ├── About.jsx
+│     ├── Users.jsx
+│     └── UserDetails.jsx
+├── layout/
+│     └── Dashboard.jsx
+└── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Home.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Home() {
+return &lt;h1&gt;Home Page&lt;/h1&gt;;
+}
+export default Home;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">About.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function About() {
+return &lt;h1&gt;About Page&lt;/h1&gt;;
+}
+export default About;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Users.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Link } from &quot;react-router-dom&quot;;
+function Users() {
+const userIds = [1, 2, 3];
+return (
+&lt;div&gt;
+&lt;h1&gt;Users&lt;/h1&gt;
+{userIds.map(id =&gt; (
+&lt;Link key={id} to={`/users/${id}`}&gt;
+User {id}
+&lt;/Link&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Users;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserDetails.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+function UserDetails() {
+const { id } = useParams();
+return &lt;h2&gt;User ID: {id}&lt;/h2&gt;;
+}
+export default UserDetails;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Dashboard.jsx (Nested Routes)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Outlet, NavLink } from &quot;react-router-dom&quot;;
+function Dashboard() {
+return (
+&lt;div&gt;
+&lt;h1&gt;Dashboard&lt;/h1&gt;
+&lt;NavLink to=&quot;profile&quot;&gt;Profile&lt;/NavLink&gt;
+&lt;NavLink to=&quot;settings&quot;&gt;Settings&lt;/NavLink&gt;
+&lt;Outlet /&gt;
+&lt;/div&gt;
+);
+}
+export default Dashboard;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import About from &quot;./pages/About&quot;;
+import Users from &quot;./pages/Users&quot;;
+import UserDetails from &quot;./pages/UserDetails&quot;;
+import Dashboard from &quot;./layout/Dashboard&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/about&quot;&gt;About&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/users&quot;&gt;Users&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/dashboard&quot;&gt;Dashboard&lt;/NavLink&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;}/&gt;
+&lt;Route path=&quot;/about&quot; element={&lt;About /&gt;}/&gt;
+&lt;Route path=&quot;/users&quot; element={&lt;Users /&gt;}/&gt;
+&lt;Route path=&quot;/users/:id&quot; element={&lt;UserDetails /&gt;}/&gt;
+&lt;Route path=&quot;/dashboard&quot; element={&lt;Dashboard /&gt;}&gt;
+&lt;Route path=&quot;profile&quot; element={&lt;h2&gt;Profile Page&lt;/h2&gt;} /&gt;
+&lt;Route path=&quot;settings&quot; element={&lt;h2&gt;Settings Page&lt;/h2&gt;} /&gt;
+&lt;/Route&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">How routing works in React</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating pages using Route</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigating using Link and NavLink</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling dynamic URLs</p>
+<p class="text-base text-slate-700 leading-relaxed">Using nested routes for layout-based pages</p>
+      </article>
+      <article id="unit-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 9</span>
+          <a href="/mern-stack/module-7/part2.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">2. Fetching Data from APIs</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Fetch API in React</h3>
+<p class="text-base text-slate-700 leading-relaxed">The Fetch API is a built-in browser method for making HTTP requests (GET, POST, etc.).</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">fetch(&quot;https://api.example.com/data&quot;)
+.then(res =&gt; res.json())
+.then(data =&gt; console.log(data));</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">In React, API calls are usually placed inside useEffect so the request runs when the component loads.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example inside a component:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+fetch(&quot;https://api.example.com/data&quot;)
+.then(res =&gt; res.json())
+.then(data =&gt; setItems(data));
+}, []);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Axios Introduction</h3>
+<p class="text-base text-slate-700 leading-relaxed">Axios is a popular external library used for HTTP requests.</p>
+<p class="text-base text-slate-700 leading-relaxed">Advantages:</p>
+<p class="text-base text-slate-700 leading-relaxed">Cleaner syntax</p>
+<p class="text-base text-slate-700 leading-relaxed">Automatic JSON handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Better error messages</p>
+<p class="text-base text-slate-700 leading-relaxed">Supports interceptors</p>
+<p class="text-base text-slate-700 leading-relaxed">Installation:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install axios</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Basic Axios GET request:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import axios from &quot;axios&quot;;
+axios.get(&quot;https://api.example.com/data&quot;)
+.then(res =&gt; console.log(res.data));</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Loading &amp; Error Handling</h3>
+<p class="text-base text-slate-700 leading-relaxed">When fetching data, you must handle:</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state</p>
+<p class="text-base text-slate-700 leading-relaxed">Errors (network or server issues)</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [loading, setLoading] = useState(true);
+const [error, setError] = useState(&quot;&quot;);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">During API call:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">setLoading(true);
+fetch(url)
+.then(res =&gt; res.json())
+.then(data =&gt; {
+setLoading(false);
+setItems(data);
+})
+.catch(() =&gt; {
+setLoading(false);
+setError(&quot;Failed to load data&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">In the UI:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+if (error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Displaying Data Using map()</h3>
+<p class="text-base text-slate-700 leading-relaxed">Once data is fetched, we display it using map().</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;ul&gt;
+{items.map(item =&gt; (
+&lt;li key={item.id}&gt;{item.title}&lt;/li&gt;
+))}
+&lt;/ul&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Each item must have a unique key for efficient rendering.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. useEffect + API Calls</h3>
+<p class="text-base text-slate-700 leading-relaxed">API calls are usually placed inside useEffect so they run:</p>
+<p class="text-base text-slate-700 leading-relaxed">Only once on page load</p>
+<p class="text-base text-slate-700 leading-relaxed">Or when a dependency changes</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+fetchData();
+}, []);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This ensures the API is not called repeatedly on every re-render.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts (Fetch + Axios + Loading + Error + map + useEffect)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Below is a complete example using Fetch (you can replace it with Axios if needed).</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Posts.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useEffect, useState } from &quot;react&quot;;
+import axios from &quot;axios&quot;;
+function Posts() {
+const [posts, setPosts] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState(&quot;&quot;);
+async function fetchPosts() {
+try {
+setLoading(true);
+const response = await axios.get(&quot;https://jsonplaceholder.typicode.com/posts&quot;);
+setPosts(response.data);
+setLoading(false);
+} catch (err) {
+setError(&quot;Failed to fetch posts&quot;);
+setLoading(false);
+}
+}
+useEffect(() =&gt; {
+fetchPosts();
+}, []);
+if (loading) return &lt;p&gt;Loading posts...&lt;/p&gt;;
+if (error) return &lt;p&gt;{error}&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Posts List&lt;/h2&gt;
+{posts.slice(0, 5).map(post =&gt; (
+&lt;div key={post.id}&gt;
+&lt;h3&gt;{post.title}&lt;/h3&gt;
+&lt;p&gt;{post.body}&lt;/p&gt;
+&lt;hr /&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Posts;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example demonstrates</h4>
+<p class="text-base text-slate-700 leading-relaxed">Fetching data from an API using Axios</p>
+<p class="text-base text-slate-700 leading-relaxed">Displaying loading and error states</p>
+<p class="text-base text-slate-700 leading-relaxed">Using map() to list fetched data</p>
+<p class="text-base text-slate-700 leading-relaxed">Using useEffect to run API call on mount</p>
+<p class="text-base text-slate-700 leading-relaxed">Clean UI layout of data</p>
+      </article>
+      <article id="unit-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 9</span>
+          <a href="/mern-stack/module-7/part3.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">3. State Management Basics</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Prop Drilling Problem</h3>
+<p class="text-base text-slate-700 leading-relaxed">Prop drilling happens when data is passed from a top-level component to many nested child components that do not directly need the data.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example problem:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Parent → Child A → Child B → Child C
+Only Child C needs the data, but all components in the chain must pass it down.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example of prop drilling:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function App() {
+return &lt;Parent name=&quot;Praneeth&quot; /&gt;;
+}
+function Parent({ name }) {
+return &lt;ChildA name={name} /&gt;;
+}
+function ChildA({ name }) {
+return &lt;ChildB name={name} /&gt;;
+}
+function ChildB({ name }) {
+return &lt;ChildC name={name} /&gt;;
+}
+function ChildC({ name }) {
+return &lt;p&gt;User: {name}&lt;/p&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This becomes difficult to manage in larger applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. useContext (Context API)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Context API solves the prop drilling problem.</p>
+<p class="text-base text-slate-700 leading-relaxed">It allows:</p>
+<p class="text-base text-slate-700 leading-relaxed">Sharing data across multiple components</p>
+<p class="text-base text-slate-700 leading-relaxed">Without passing props manually</p>
+<p class="text-base text-slate-700 leading-relaxed">Accessing values directly anywhere in the component tree</p>
+<p class="text-base text-slate-700 leading-relaxed">Components can access global values using:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const value = useContext(MyContext);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Context API consists of:</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating a context</p>
+<p class="text-base text-slate-700 leading-relaxed">Providing the context value</p>
+<p class="text-base text-slate-700 leading-relaxed">Consuming the value inside any component</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating and Using Global Context</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Create Context</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { createContext } from &quot;react&quot;;
+export const UserContext = createContext();</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Create a Provider Component</h4>
+<p class="text-base text-slate-700 leading-relaxed">A Provider wraps the components that need access to the shared value.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function UserProvider({ children }) {
+const user = { name: &quot;Praneeth&quot;, role: &quot;Developer&quot; };
+return (
+&lt;UserContext.Provider value={user}&gt;
+{children}
+&lt;/UserContext.Provider&gt;
+);
+}
+export default UserProvider;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 3: Wrap App with Provider</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import UserProvider from &quot;./UserProvider&quot;;
+function App() {
+return (
+&lt;UserProvider&gt;
+&lt;Home /&gt;
+&lt;/UserProvider&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 4: Use Context in Any Component</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useContext } from &quot;react&quot;;
+import { UserContext } from &quot;./UserProvider&quot;;
+function Home() {
+const user = useContext(UserContext);
+return (
+&lt;div&gt;
+&lt;h2&gt;User Info&lt;/h2&gt;
+&lt;p&gt;Name: {user.name}&lt;/p&gt;
+&lt;p&gt;Role: {user.role}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default Home;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts (Prop Drilling → Context API Solution)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── context/
+│     └── UserContext.jsx
+├── components/
+│     ├── Dashboard.jsx
+│     └── Profile.jsx
+└── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. UserContext.jsx (Global Context)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { createContext, useState } from &quot;react&quot;;
+export const UserContext = createContext();
+function UserProvider({ children }) {
+const [user] = useState({
+name: &quot;Praneeth&quot;,
+email: &quot;praneeth@example.com&quot;
+});
+return (
+&lt;UserContext.Provider value={user}&gt;
+{children}
+&lt;/UserContext.Provider&gt;
+);
+}
+export default UserProvider;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Dashboard.jsx (Parent Component)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Profile from &quot;./Profile&quot;;
+function Dashboard() {
+return (
+&lt;div&gt;
+&lt;h1&gt;Dashboard&lt;/h1&gt;
+&lt;Profile /&gt;
+&lt;/div&gt;
+);
+}
+export default Dashboard;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. Profile.jsx (Accessing Global Context)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useContext } from &quot;react&quot;;
+import { UserContext } from &quot;../context/UserContext&quot;;
+function Profile() {
+const user = useContext(UserContext);
+return (
+&lt;div&gt;
+&lt;h2&gt;Profile Section&lt;/h2&gt;
+&lt;p&gt;Name: {user.name}&lt;/p&gt;
+&lt;p&gt;Email: {user.email}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default Profile;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4. App.jsx (Wrap Everything in Provider)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Dashboard from &quot;./components/Dashboard&quot;;
+import UserProvider from &quot;./context/UserContext&quot;;
+function App() {
+return (
+&lt;UserProvider&gt;
+&lt;Dashboard /&gt;
+&lt;/UserProvider&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this unit, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">The prop drilling problem and why it becomes difficult to maintain</p>
+<p class="text-base text-slate-700 leading-relaxed">How useContext eliminates unnecessary prop passing</p>
+<p class="text-base text-slate-700 leading-relaxed">How to build global state using Context API</p>
+<p class="text-base text-slate-700 leading-relaxed">How to provide and consume global context across components</p>
+      </article>
+      <article id="unit-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 9</span>
+          <a href="/mern-stack/module-7/part4.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">4. Project – Mini Blog App</h2>
+        <p class="text-base text-slate-700 leading-relaxed">In this project, students will build a functional mini blog application using React Router and API integration.
+The app will contain three pages:</p>
+<p class="text-base text-slate-700 leading-relaxed">Home Page</p>
+<p class="text-base text-slate-700 leading-relaxed">Posts Page</p>
+<p class="text-base text-slate-700 leading-relaxed">Post Details Page (Dynamic Route)</p>
+<p class="text-base text-slate-700 leading-relaxed">Students will learn how to fetch posts from an API, navigate between pages, and display data using reusable components.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── pages/
+│     ├── Home.jsx
+│     ├── Posts.jsx
+│     └── PostDetails.jsx
+├── components/
+│     └── PostCard.jsx
+└── App.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. API Used</h3>
+<p class="text-base text-slate-700 leading-relaxed">We will use a free testing API for blog posts:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">https://jsonplaceholder.typicode.com/posts</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns 100 dummy posts.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating the Pages</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Home Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Home.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Home() {
+return &lt;h1&gt;Welcome to the Mini Blog App&lt;/h1&gt;;
+}
+export default Home;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Posts Page (Fetch + List of Posts)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Posts.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useEffect, useState } from &quot;react&quot;;
+import { Link } from &quot;react-router-dom&quot;;
+function Posts() {
+const [posts, setPosts] = useState([]);
+const [loading, setLoading] = useState(true);
+useEffect(() =&gt; {
+fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;)
+.then(res =&gt; res.json())
+.then(data =&gt; {
+setPosts(data);
+setLoading(false);
+});
+}, []);
+if (loading) return &lt;p&gt;Loading posts...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;All Posts&lt;/h2&gt;
+{posts.slice(0, 10).map((post) =&gt; (
+&lt;div key={post.id}&gt;
+&lt;Link to={`/posts/${post.id}`}&gt;
+&lt;h3&gt;{post.title}&lt;/h3&gt;
+&lt;/Link&gt;
+&lt;p&gt;{post.body.substring(0, 60)}...&lt;/p&gt;
+&lt;hr /&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Posts;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Used:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Fetch API</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state</p>
+<p class="text-base text-slate-700 leading-relaxed">Listing items with map()</p>
+<p class="text-base text-slate-700 leading-relaxed">Link for navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">Displaying limited number of posts</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Post Details Page (Dynamic Route)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: PostDetails.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+import { useEffect, useState } from &quot;react&quot;;
+function PostDetails() {
+const { id } = useParams();
+const [post, setPost] = useState(null);
+useEffect(() =&gt; {
+fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+.then(res =&gt; res.json())
+.then(data =&gt; setPost(data));
+}, [id]);
+if (!post) return &lt;p&gt;Loading post...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;{post.title}&lt;/h2&gt;
+&lt;p&gt;{post.body}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Post ID:&lt;/strong&gt; {id}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default PostDetails;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Used:</h4>
+<p class="text-base text-slate-700 leading-relaxed">useParams (dynamic route parameter)</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetch post details</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading fallback</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Reusable Component (Optional)</h3>
+<p class="text-base text-slate-700 leading-relaxed">If you want reusable cards:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: PostCard.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function PostCard({ id, title, body }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{title}&lt;/h3&gt;
+&lt;p&gt;{body.substring(0, 60)}...&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default PostCard;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">You can replace the card section in Posts.jsx using this component.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. App Routing Setup</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import Posts from &quot;./pages/Posts&quot;;
+import PostDetails from &quot;./pages/PostDetails&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/posts&quot;&gt;Posts&lt;/NavLink&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+&lt;Route path=&quot;/posts&quot; element={&lt;Posts /&gt;} /&gt;
+&lt;Route path=&quot;/posts/:id&quot; element={&lt;PostDetails /&gt;} /&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. What Students Learn in This Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this Mini Blog App, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use React Router for navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">How to fetch and display API data</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use dynamic routes (/posts/:id)</p>
+<p class="text-base text-slate-700 leading-relaxed">How to pass data between pages using URL params</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure components in a real-world project</p>
+<p class="text-base text-slate-700 leading-relaxed">How to build reusable UI components</p>
+      </article>
+      <article id="unit-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 9</span>
+          <a href="/mern-stack/module-7/part5.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">5. Performance Optimization</h2>
+        <p class="text-base text-slate-700 leading-relaxed">React provides several tools to optimize performance, reduce unnecessary re-renders, and improve speed. This unit introduces four major optimization techniques used in real-world applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. React.memo</h3>
+<p class="text-base text-slate-700 leading-relaxed">React.memo is used to prevent a component from re-rendering if its props have not changed.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">When to use:</h4>
+<p class="text-base text-slate-700 leading-relaxed">The component receives props</p>
+<p class="text-base text-slate-700 leading-relaxed">The component re-renders too often</p>
+<p class="text-base text-slate-700 leading-relaxed">The component is expensive to re-render</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Basic example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import React from &quot;react&quot;;
+const Profile = React.memo(function Profile({ name }) {
+return &lt;p&gt;Name: {name}&lt;/p&gt;;
+});
+export default Profile;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React.memo checks if props changed.</p>
+<p class="text-base text-slate-700 leading-relaxed">If same, it skips re-render</p>
+<p class="text-base text-slate-700 leading-relaxed">If changed, re-renders normally</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. useCallback</h3>
+<p class="text-base text-slate-700 leading-relaxed">useCallback memoizes a function so it is not recreated on every render.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Why need this?</h4>
+<p class="text-base text-slate-700 leading-relaxed">When passing functions to child components, React creates new function references each render.
+This can cause unnecessary re-renders.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const memoizedFunction = useCallback(() =&gt; {
+// function logic
+}, [dependencies]);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Simple example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const handleClick = useCallback(() =&gt; {
+console.log(&quot;Clicked&quot;);
+}, []);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This ensures the function reference stays the same until dependencies change.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. useMemo</h3>
+<p class="text-base text-slate-700 leading-relaxed">useMemo memoizes expensive computations.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">When to use:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Heavy calculations</p>
+<p class="text-base text-slate-700 leading-relaxed">Filtering large arrays</p>
+<p class="text-base text-slate-700 leading-relaxed">Expensive loops</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Syntax:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const result = useMemo(() =&gt; {
+return expensiveCalculation(value);
+}, [value]);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React only recalculates when dependencies change.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Lazy Loading &amp; Suspense</h3>
+<p class="text-base text-slate-700 leading-relaxed">Lazy loading helps load components only when needed, reducing initial load time.</p>
+<p class="text-base text-slate-700 leading-relaxed">React uses:</p>
+<p class="text-base text-slate-700 leading-relaxed">React.lazy() to load components lazily</p>
+<p class="text-base text-slate-700 leading-relaxed">Suspense to show fallback while loading</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Suspense, lazy } from &quot;react&quot;;
+const Dashboard = lazy(() =&gt; import(&quot;./Dashboard&quot;));
+function App() {
+return (
+&lt;Suspense fallback={&lt;p&gt;Loading...&lt;/p&gt;}&gt;
+&lt;Dashboard /&gt;
+&lt;/Suspense&gt;
+);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This delays loading of the Dashboard component until it is actually needed.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Combined Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example demonstrates:</p>
+<p class="text-base text-slate-700 leading-relaxed">React.memo</p>
+<p class="text-base text-slate-700 leading-relaxed">useCallback</p>
+<p class="text-base text-slate-700 leading-relaxed">useMemo</p>
+<p class="text-base text-slate-700 leading-relaxed">Lazy Loading + Suspense</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     ├── Button.jsx
+│     └── UserList.jsx
+└── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Button.jsx (uses React.memo)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import React from &quot;react&quot;;
+const Button = React.memo(function Button({ onClick, children }) {
+return &lt;button onClick={onClick}&gt;{children}&lt;/button&gt;;
+});
+export default Button;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserList.jsx (useMemo for filtering)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useMemo } from &quot;react&quot;;
+function UserList({ users, search }) {
+const filteredUsers = useMemo(() =&gt; {
+return users.filter((u) =&gt;
+u.toLowerCase().includes(search.toLowerCase())
+);
+}, [users, search]);
+return (
+&lt;ul&gt;
+{filteredUsers.map((name) =&gt; (
+&lt;li key={name}&gt;{name}&lt;/li&gt;
+))}
+&lt;/ul&gt;
+);
+}
+export default UserList;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App.jsx (useCallback + lazy loading + Suspense)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState, useCallback, lazy, Suspense } from &quot;react&quot;;
+import Button from &quot;./components/Button&quot;;
+const UserList = lazy(() =&gt; import(&quot;./components/UserList&quot;));
+function App() {
+const [count, setCount] = useState(0);
+const [search, setSearch] = useState(&quot;&quot;);
+const users = [&quot;Arjun&quot;, &quot;Meera&quot;, &quot;Karan&quot;, &quot;Sai&quot;];
+const increase = useCallback(() =&gt; {
+setCount((prev) =&gt; prev + 1);
+}, []);
+return (
+&lt;div&gt;
+&lt;h1&gt;Performance Optimization Example&lt;/h1&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;Button onClick={increase}&gt;Increase&lt;/Button&gt;
+&lt;br /&gt;&lt;br /&gt;
+&lt;input
+type=&quot;text&quot;
+placeholder=&quot;Search users&quot;
+value={search}
+onChange={(e) =&gt; setSearch(e.target.value)}
+/&gt;
+&lt;Suspense fallback={&lt;p&gt;Loading users...&lt;/p&gt;}&gt;
+&lt;UserList users={users} search={search} /&gt;
+&lt;/Suspense&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How React.memo prevents unnecessary re-renders</p>
+<p class="text-base text-slate-700 leading-relaxed">How useCallback stops recreating functions each render</p>
+<p class="text-base text-slate-700 leading-relaxed">How useMemo avoids expensive recalculations</p>
+<p class="text-base text-slate-700 leading-relaxed">How lazy loading reduces initial bundle size</p>
+<p class="text-base text-slate-700 leading-relaxed">How to combine all optimizations in a real component</p>
+      </article>
+      <article id="unit-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 9</span>
+          <a href="/mern-stack/module-7/part6.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">6. Custom Hooks</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Why Custom Hooks?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React provides built-in hooks like useState, useEffect, and useContext.
+However, sometimes multiple components need the same logic.</p>
+<p class="text-base text-slate-700 leading-relaxed">For example:</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetching data from APIs</p>
+<p class="text-base text-slate-700 leading-relaxed">Form handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Toggling values</p>
+<p class="text-base text-slate-700 leading-relaxed">Managing timers</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling localStorage</p>
+<p class="text-base text-slate-700 leading-relaxed">If this logic is repeated inside many components, the code becomes:</p>
+<p class="text-base text-slate-700 leading-relaxed">Hard to maintain</p>
+<p class="text-base text-slate-700 leading-relaxed">Hard to test</p>
+<p class="text-base text-slate-700 leading-relaxed">Repetitive</p>
+<p class="text-base text-slate-700 leading-relaxed">Custom hooks solve this problem by allowing you to extract reusable logic into a separate function.</p>
+<p class="text-base text-slate-700 leading-relaxed">A custom hook:</p>
+<p class="text-base text-slate-700 leading-relaxed">Is a JavaScript function</p>
+<p class="text-base text-slate-700 leading-relaxed">Starts with the word “use”</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses built-in React hooks inside it</p>
+<p class="text-base text-slate-700 leading-relaxed">Returns values or functions to components</p>
+<p class="text-base text-slate-700 leading-relaxed">Helps reuse stateful logic across components</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Creating Your Own Hooks</h3>
+<p class="text-base text-slate-700 leading-relaxed">A custom hook must:</p>
+<p class="text-base text-slate-700 leading-relaxed">Start with the name useSomething</p>
+<p class="text-base text-slate-700 leading-relaxed">Return data, state, or functions</p>
+<p class="text-base text-slate-700 leading-relaxed">Use React hooks inside its body (useState, useEffect, etc.)</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Simple Example: A toggle hook</h4>
+<p class="text-base text-slate-700 leading-relaxed">useToggle.js</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function useToggle(initialValue = false) {
+const [value, setValue] = useState(initialValue);
+function toggle() {
+setValue(prev =&gt; !prev);
+}
+return [value, toggle];
+}
+export default useToggle;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Now this logic can be reused in any component.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Reusing Logic Between Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">Custom hooks help share logic without repeating code.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using the toggle hook in two different components:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Component A:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useToggle from &quot;./useToggle&quot;;
+function Menu() {
+const [open, toggleOpen] = useToggle(false);
+return (
+&lt;div&gt;
+&lt;button onClick={toggleOpen}&gt;Toggle Menu&lt;/button&gt;
+{open &amp;&amp; &lt;p&gt;Menu is open&lt;/p&gt;}
+&lt;/div&gt;
+);
+}
+export default Menu;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Component B:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useToggle from &quot;./useToggle&quot;;
+function FAQItem() {
+const [expanded, toggleExpand] = useToggle(false);
+return (
+&lt;div&gt;
+&lt;button onClick={toggleExpand}&gt;Show Answer&lt;/button&gt;
+{expanded &amp;&amp; &lt;p&gt;This is the answer.&lt;/p&gt;}
+&lt;/div&gt;
+);
+}
+export default FAQItem;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Both components reuse the exact same toggle logic without duplicating it.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example: Custom Hook for Fetching API Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example shows how a custom hook can be used to reuse data fetching logic across multiple pages.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. useFetch.js (custom hook)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState, useEffect } from &quot;react&quot;;
+function useFetch(url) {
+const [data, setData] = useState(null);
+const [loading, setLoading] = useState(true);
+useEffect(() =&gt; {
+setLoading(true);
+fetch(url)
+.then(res =&gt; res.json())
+.then(result =&gt; {
+setData(result);
+setLoading(false);
+});
+}, [url]);
+return { data, loading };
+}
+export default useFetch;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Posts.jsx (using the custom hook)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useFetch from &quot;../hooks/useFetch&quot;;
+function Posts() {
+const { data: posts, loading } = useFetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;);
+if (loading) return &lt;p&gt;Loading posts...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Posts&lt;/h2&gt;
+{posts.slice(0, 5).map(post =&gt; (
+&lt;p key={post.id}&gt;{post.title}&lt;/p&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Posts;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. Users.jsx (reusing the same hook)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useFetch from &quot;../hooks/useFetch&quot;;
+function Users() {
+const { data: users, loading } = useFetch(&quot;https://jsonplaceholder.typicode.com/users&quot;);
+if (loading) return &lt;p&gt;Loading users...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Users&lt;/h2&gt;
+{users.map(user =&gt; (
+&lt;p key={user.id}&gt;{user.name}&lt;/p&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Users;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this unit, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">Why custom hooks are necessary</p>
+<p class="text-base text-slate-700 leading-relaxed">How to extract reusable logic</p>
+<p class="text-base text-slate-700 leading-relaxed">How to create and export custom hooks</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use custom hooks in multiple components</p>
+<p class="text-base text-slate-700 leading-relaxed">How to avoid duplicated code</p>
+<p class="text-base text-slate-700 leading-relaxed">How hooks improve scalability and maintainability</p>
+      </article>
+      <article id="unit-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 9</span>
+          <a href="/mern-stack/module-7/part7.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">7. Working with External Libraries</h2>
+        <p class="text-base text-slate-700 leading-relaxed">React allows easy integration of third-party libraries to enhance UI, improve user experience, and speed up development. In this unit, we explore commonly used libraries for notifications, modals, and UI components.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Toast Notifications (react-toastify)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Toast notifications are small popup messages used to show alerts, success messages, or errors without interrupting the user experience.</p>
+<p class="text-base text-slate-700 leading-relaxed">react-toastify is a popular library used for this purpose.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Installing react-toastify</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-toastify</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Basic Setup</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Add ToastContainer in your App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { ToastContainer } from &quot;react-toastify&quot;;
+import &quot;react-toastify/dist/ReactToastify.css&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;ToastContainer /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Show a toast notification</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { toast } from &quot;react-toastify&quot;;
+toast.success(&quot;Registration successful&quot;);
+toast.error(&quot;Something went wrong&quot;);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Where it is used</h3>
+<p class="text-base text-slate-700 leading-relaxed">Form submissions</p>
+<p class="text-base text-slate-700 leading-relaxed">API success/failure</p>
+<p class="text-base text-slate-700 leading-relaxed">Login/logout</p>
+<p class="text-base text-slate-700 leading-relaxed">Warning messages</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Modals (react-modal)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Modals are popup windows used to display:</p>
+<p class="text-base text-slate-700 leading-relaxed">Forms</p>
+<p class="text-base text-slate-700 leading-relaxed">Alerts</p>
+<p class="text-base text-slate-700 leading-relaxed">Confirmations</p>
+<p class="text-base text-slate-700 leading-relaxed">Additional information</p>
+<p class="text-base text-slate-700 leading-relaxed">react-modal is a lightweight modal library that integrates easily with React.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Installing react-modal</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-modal</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Basic Usage</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Create the modal component</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Modal from &quot;react-modal&quot;;
+Modal.setAppElement(&quot;#root&quot;);
+function MyModal({ isOpen, onClose }) {
+return (
+&lt;Modal
+isOpen={isOpen}
+onRequestClose={onClose}
+&gt;
+&lt;h2&gt;Modal Title&lt;/h2&gt;
+&lt;p&gt;This is modal content&lt;/p&gt;
+&lt;button onClick={onClose}&gt;Close&lt;/button&gt;
+&lt;/Modal&gt;
+);
+}
+export default MyModal;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Use the modal</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+import MyModal from &quot;./MyModal&quot;;
+function App() {
+const [open, setOpen] = useState(false);
+return (
+&lt;div&gt;
+&lt;button onClick={() =&gt; setOpen(true)}&gt;Open Modal&lt;/button&gt;
+&lt;MyModal
+isOpen={open}
+onClose={() =&gt; setOpen(false)}
+/&gt;
+&lt;/div&gt;
+);
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Where modals are used</h3>
+<p class="text-base text-slate-700 leading-relaxed">Login/register forms</p>
+<p class="text-base text-slate-700 leading-relaxed">Delete confirmation</p>
+<p class="text-base text-slate-700 leading-relaxed">Editing items</p>
+<p class="text-base text-slate-700 leading-relaxed">Displaying detailed content</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. UI Libraries (Material UI, Chakra UI, ShadCN)</h3>
+<p class="text-base text-slate-700 leading-relaxed">UI libraries provide pre-designed, ready-to-use components like:</p>
+<p class="text-base text-slate-700 leading-relaxed">Buttons</p>
+<p class="text-base text-slate-700 leading-relaxed">Cards</p>
+<p class="text-base text-slate-700 leading-relaxed">Forms</p>
+<p class="text-base text-slate-700 leading-relaxed">Dialogs</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigation bars</p>
+<p class="text-base text-slate-700 leading-relaxed">These libraries help developers build modern, responsive layouts quickly.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Material UI (MUI)</h3>
+<p class="text-base text-slate-700 leading-relaxed">A widely-used UI framework following Google’s Material Design.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install @mui/material @emotion/react @emotion/styled</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Button from &quot;@mui/material/Button&quot;;
+&lt;Button variant=&quot;contained&quot;&gt;Click Me&lt;/Button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Rich component collection</p>
+<p class="text-base text-slate-700 leading-relaxed">Built-in themes</p>
+<p class="text-base text-slate-700 leading-relaxed">Highly customizable</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Chakra UI</h3>
+<p class="text-base text-slate-700 leading-relaxed">A simple, accessible UI library with flexible styling.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install @chakra-ui/react @emotion/react @emotion/styled framer-motion</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Basic Usage:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Button } from &quot;@chakra-ui/react&quot;;
+&lt;Button colorScheme=&quot;blue&quot;&gt;Click Me&lt;/Button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Easy styling</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive props</p>
+<p class="text-base text-slate-700 leading-relaxed">Great accessibility</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. ShadCN UI</h3>
+<p class="text-base text-slate-700 leading-relaxed">A modern UI library combining Radix UI + Tailwind CSS.
+Highly customizable and used in modern SaaS dashboards.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Installation</h4>
+<p class="text-base text-slate-700 leading-relaxed">ShadCN uses CLI to generate components:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npx shadcn-ui init</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Component Example:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { Button } from &quot;@/components/ui/button&quot;;
+&lt;Button&gt;Click Me&lt;/Button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Key Features:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Very modern and clean UI</p>
+<p class="text-base text-slate-700 leading-relaxed">Fully theme-based</p>
+<p class="text-base text-slate-700 leading-relaxed">Tailwind powered</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example: Using Toast, Modals, and a UI Library Together</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+import { toast, ToastContainer } from &quot;react-toastify&quot;;
+import Modal from &quot;react-modal&quot;;
+import Button from &quot;@mui/material/Button&quot;;
+Modal.setAppElement(&quot;#root&quot;);
+function App() {
+const [open, setOpen] = useState(false);
+function handleSubmit() {
+toast.success(&quot;Action successful&quot;);
+}
+return (
+&lt;div&gt;
+&lt;ToastContainer /&gt;
+&lt;Button variant=&quot;contained&quot; onClick={() =&gt; setOpen(true)}&gt;
+Open Modal
+&lt;/Button&gt;
+&lt;Modal isOpen={open} onRequestClose={() =&gt; setOpen(false)}&gt;
+&lt;h2&gt;Confirm Action&lt;/h2&gt;
+&lt;Button variant=&quot;contained&quot; onClick={handleSubmit}&gt;
+Confirm
+&lt;/Button&gt;
+&lt;Button variant=&quot;text&quot; onClick={() =&gt; setOpen(false)}&gt;
+Cancel
+&lt;/Button&gt;
+&lt;/Modal&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to show toast notifications using react-toastify</p>
+<p class="text-base text-slate-700 leading-relaxed">How to create modals for alerts or forms using react-modal</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use UI libraries to speed up development</p>
+<p class="text-base text-slate-700 leading-relaxed">How external libraries improve real-world React applications</p>
+<p class="text-base text-slate-700 leading-relaxed">How to integrate different libraries in a single project</p>
+      </article>
+      <article id="unit-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 9</span>
+          <a href="/mern-stack/module-7/part8.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">8. Project – Advanced Dashboard</h2>
+        <p class="text-base text-slate-700 leading-relaxed">In this project, students will build a small Dashboard Application using advanced React concepts:</p>
+<p class="text-base text-slate-700 leading-relaxed">Routing for pages</p>
+<p class="text-base text-slate-700 leading-relaxed">Global Context Provider for shared data</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetching and displaying API data</p>
+<p class="text-base text-slate-700 leading-relaxed">Toast notifications</p>
+<p class="text-base text-slate-700 leading-relaxed">Modal popup for actions</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state handling</p>
+<p class="text-base text-slate-700 leading-relaxed">This project simulates a realistic dashboard similar to admin panels used in real applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── context/
+│     └── AppContext.jsx
+├── pages/
+│     ├── DashboardHome.jsx
+│     ├── Users.jsx
+│     └── UserDetails.jsx
+├── components/
+│     └── ConfirmModal.jsx
+├── App.jsx
+└── main.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Step 1: Creating Global Context</h3>
+<p class="text-base text-slate-700 leading-relaxed">Global context stores shared data like users, theme, or authentication.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: AppContext.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { createContext, useState } from &quot;react&quot;;
+export const AppContext = createContext();
+function AppProvider({ children }) {
+const [theme, setTheme] = useState(&quot;light&quot;);
+return (
+&lt;AppContext.Provider value={{ theme, setTheme }}&gt;
+{children}
+&lt;/AppContext.Provider&gt;
+);
+}
+export default AppProvider;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Step 2: Creating Dashboard Pages</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Dashboard Home Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: DashboardHome.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function DashboardHome() {
+return &lt;h1&gt;Dashboard Overview&lt;/h1&gt;;
+}
+export default DashboardHome;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Users Page (Fetch + Display Data + Loading)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Users.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useEffect, useState } from &quot;react&quot;;
+import { Link } from &quot;react-router-dom&quot;;
+function Users() {
+const [users, setUsers] = useState([]);
+const [loading, setLoading] = useState(true);
+useEffect(() =&gt; {
+fetch(&quot;https://jsonplaceholder.typicode.com/users&quot;)
+.then(res =&gt; res.json())
+.then(data =&gt; {
+setUsers(data);
+setLoading(false);
+});
+}, []);
+if (loading) return &lt;p&gt;Loading users...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Users List&lt;/h2&gt;
+{users.map((user) =&gt; (
+&lt;div key={user.id}&gt;
+&lt;Link to={`/users/${user.id}`}&gt;{user.name}&lt;/Link&gt;
+&lt;hr /&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Users;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This page shows:</p>
+<p class="text-base text-slate-700 leading-relaxed">API fetch</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigation using Link</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. User Details Page (Dynamic Route)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: UserDetails.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+import { useEffect, useState } from &quot;react&quot;;
+function UserDetails() {
+const { id } = useParams();
+const [user, setUser] = useState(null);
+useEffect(() =&gt; {
+fetch(`https://jsonplaceholder.typicode.com/users/${id}`)
+.then(res =&gt; res.json())
+.then(data =&gt; setUser(data));
+}, [id]);
+if (!user) return &lt;p&gt;Loading user...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;{user.name}&lt;/h2&gt;
+&lt;p&gt;Email: {user.email}&lt;/p&gt;
+&lt;p&gt;Phone: {user.phone}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default UserDetails;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Step 3: Toast Notifications</h3>
+<p class="text-base text-slate-700 leading-relaxed">Install react-toastify:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-toastify</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Add ToastContainer in App.jsx.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example use:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { toast } from &quot;react-toastify&quot;;
+toast.success(&quot;Action completed&quot;);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Step 4: Modal Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: ConfirmModal.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Modal from &quot;react-modal&quot;;
+Modal.setAppElement(&quot;#root&quot;);
+function ConfirmModal({ isOpen, onConfirm, onClose }) {
+return (
+&lt;Modal isOpen={isOpen} onRequestClose={onClose}&gt;
+&lt;h2&gt;Confirm Action&lt;/h2&gt;
+&lt;button onClick={onConfirm}&gt;Confirm&lt;/button&gt;
+&lt;button onClick={onClose}&gt;Cancel&lt;/button&gt;
+&lt;/Modal&gt;
+);
+}
+export default ConfirmModal;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Used for delete confirmation or important actions.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Step 5: Full App Routing + Context + Toast + Modal Integration</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import { ToastContainer, toast } from &quot;react-toastify&quot;;
+import { useState } from &quot;react&quot;;
+import AppProvider from &quot;./context/AppContext&quot;;
+import DashboardHome from &quot;./pages/DashboardHome&quot;;
+import Users from &quot;./pages/Users&quot;;
+import UserDetails from &quot;./pages/UserDetails&quot;;
+import ConfirmModal from &quot;./components/ConfirmModal&quot;;
+function App() {
+const [open, setOpen] = useState(false);
+function handleDelete() {
+toast.success(&quot;User deleted successfully&quot;);
+setOpen(false);
+}
+return (
+&lt;AppProvider&gt;
+&lt;BrowserRouter&gt;
+&lt;ToastContainer /&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/users&quot;&gt;Users&lt;/NavLink&gt;
+&lt;button onClick={() =&gt; setOpen(true)}&gt;Open Confirm Modal&lt;/button&gt;
+&lt;ConfirmModal
+isOpen={open}
+onConfirm={handleDelete}
+onClose={() =&gt; setOpen(false)}
+/&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;DashboardHome /&gt;} /&gt;
+&lt;Route path=&quot;/users&quot; element={&lt;Users /&gt;} /&gt;
+&lt;Route path=&quot;/users/:id&quot; element={&lt;UserDetails /&gt;} /&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+&lt;/AppProvider&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7. What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">This advanced project teaches students:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure a real dashboard application</p>
+<p class="text-base text-slate-700 leading-relaxed">How to manage global data using Context API</p>
+<p class="text-base text-slate-700 leading-relaxed">How to fetch and display API data</p>
+<p class="text-base text-slate-700 leading-relaxed">How to implement toast notifications for user feedback</p>
+<p class="text-base text-slate-700 leading-relaxed">How to integrate modals for important actions</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use loading states for smooth UX</p>
+<p class="text-base text-slate-700 leading-relaxed">How routing connects all parts of the dashboard</p>
+<p class="text-base text-slate-700 leading-relaxed">This unit represents real-world project skills used in admin panels, dashboards, and production-level React applications.</p>
+      </article>
+      <article id="unit-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 9</span>
+          <a href="/mern-stack/module-7/part9.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">9. Final Integration Project – React Portfolio Website</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This project is a complete, real-world portfolio website built using modern React practices.
+Students will apply all core concepts learned, including components, props, hooks, routing, API calls, responsive design, and animations.</p>
+<p class="text-base text-slate-700 leading-relaxed">The final output will be a fully functional, clean, responsive portfolio website suitable for personal or professional use.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students will build a portfolio website with the following sections:</p>
+<p class="text-base text-slate-700 leading-relaxed">Hero Section</p>
+<p class="text-base text-slate-700 leading-relaxed">About Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Skills Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Projects Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Contact Section (with form)</p>
+<p class="text-base text-slate-700 leading-relaxed">Each section will be a separate React component.</p>
+<p class="text-base text-slate-700 leading-relaxed">Additionally, the project includes:</p>
+<p class="text-base text-slate-700 leading-relaxed">useState for managing form fields</p>
+<p class="text-base text-slate-700 leading-relaxed">React Router for multi-page navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">Optional API integration for sending contact form data</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive web design</p>
+<p class="text-base text-slate-700 leading-relaxed">Animations using AOS or Framer Motion</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Project Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     ├── Hero.jsx
+│     ├── About.jsx
+│     ├── Skills.jsx
+│     ├── ProjectCard.jsx
+│     └── Contact.jsx
+│
+├── pages/
+│     ├── Home.jsx
+│     └── ProjectsPage.jsx
+│
+├── App.jsx
+└── main.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating Project Components</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Hero Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Hero.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Hero() {
+return (
+&lt;section&gt;
+&lt;h1&gt;Hi, I&#x27;m Praneeth&lt;/h1&gt;
+&lt;p&gt;Frontend Developer | React Developer&lt;/p&gt;
+&lt;/section&gt;
+);
+}
+export default Hero;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. About Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">About.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function About() {
+return (
+&lt;section&gt;
+&lt;h2&gt;About Me&lt;/h2&gt;
+&lt;p&gt;
+I am a React developer passionate about building modern web applications.
+&lt;/p&gt;
+&lt;/section&gt;
+);
+}
+export default About;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Skills Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Skills.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Skills() {
+const skills = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;, &quot;React&quot;, &quot;Node.js&quot;];
+return (
+&lt;section&gt;
+&lt;h2&gt;Skills&lt;/h2&gt;
+&lt;ul&gt;
+{skills.map((skill) =&gt; (
+&lt;li key={skill}&gt;{skill}&lt;/li&gt;
+))}
+&lt;/ul&gt;
+&lt;/section&gt;
+);
+}
+export default Skills;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">D. Project Card Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">ProjectCard.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function ProjectCard({ title, description }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{title}&lt;/h3&gt;
+&lt;p&gt;{description}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default ProjectCard;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">E. Contact Component (with useState form)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Contact.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function Contact() {
+const [name, setName] = useState(&quot;&quot;);
+const [message, setMessage] = useState(&quot;&quot;);
+function handleSubmit(e) {
+e.preventDefault();
+console.log(&quot;Form submitted:&quot;, name, message);
+}
+return (
+&lt;section&gt;
+&lt;h2&gt;Contact&lt;/h2&gt;
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+placeholder=&quot;Enter your name&quot;
+value={name}
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;textarea
+placeholder=&quot;Message&quot;
+value={message}
+onChange={(e) =&gt; setMessage(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Send Message&lt;/button&gt;
+&lt;/form&gt;
+&lt;/section&gt;
+);
+}
+export default Contact;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Creating the Pages</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Home Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Home.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Hero from &quot;../components/Hero&quot;;
+import About from &quot;../components/About&quot;;
+import Skills from &quot;../components/Skills&quot;;
+import Contact from &quot;../components/Contact&quot;;
+function Home() {
+return (
+&lt;div&gt;
+&lt;Hero /&gt;
+&lt;About /&gt;
+&lt;Skills /&gt;
+&lt;Contact /&gt;
+&lt;/div&gt;
+);
+}
+export default Home;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Projects Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">ProjectsPage.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import ProjectCard from &quot;../components/ProjectCard&quot;;
+function ProjectsPage() {
+const projects = [
+{ title: &quot;Portfolio Website&quot;, description: &quot;My personal portfolio&quot; },
+{ title: &quot;Todo App&quot;, description: &quot;A simple React todo application&quot; },
+];
+return (
+&lt;section&gt;
+&lt;h2&gt;My Projects&lt;/h2&gt;
+{projects.map((project, index) =&gt; (
+&lt;ProjectCard
+key={index}
+title={project.title}
+description={project.description}
+/&gt;
+))}
+&lt;/section&gt;
+);
+}
+export default ProjectsPage;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Routing Setup</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import Home from &quot;./pages/Home&quot;;
+import ProjectsPage from &quot;./pages/ProjectsPage&quot;;
+function App() {
+return (
+&lt;BrowserRouter&gt;
+&lt;nav&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/projects&quot;&gt;Projects&lt;/NavLink&gt;
+&lt;/nav&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+&lt;Route path=&quot;/projects&quot; element={&lt;ProjectsPage /&gt;} /&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Optional: API Call for Contact Form</h3>
+<p class="text-base text-slate-700 leading-relaxed">If integrating backend:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">async function handleSubmit(e) {
+e.preventDefault();
+const response = await fetch(&quot;https://your-backend.com/api/contact&quot;, {
+method: &quot;POST&quot;,
+body: JSON.stringify({ name, message }),
+headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+});
+if (response.ok) {
+console.log(&quot;Message sent&quot;);
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7. Responsive Design with CSS</h3>
+<p class="text-base text-slate-700 leading-relaxed">Students must apply:</p>
+<p class="text-base text-slate-700 leading-relaxed">Flexbox</p>
+<p class="text-base text-slate-700 leading-relaxed">CSS Grid</p>
+<p class="text-base text-slate-700 leading-relaxed">Media queries</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive units (%, rem, vw, vh)</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example media query:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">@media (max-width: 600px) {
+section {
+padding: 10px;
+}
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">8. Animations (AOS / Framer Motion)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">AOS (Animate On Scroll)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Installation:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install aos</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Usage:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import AOS from &quot;aos&quot;;
+import &quot;aos/dist/aos.css&quot;;
+useEffect(() =&gt; {
+AOS.init();
+}, []);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">In JSX:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;h2 data-aos=&quot;fade-up&quot;&gt;Skills&lt;/h2&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Framer Motion</h4>
+<p class="text-base text-slate-700 leading-relaxed">Installation:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install framer-motion</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { motion } from &quot;framer-motion&quot;;
+&lt;motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }}&gt;
+Welcome
+&lt;/motion.div&gt;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">9. What Students Achieve in This Final Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this portfolio website, students master:</p>
+<p class="text-base text-slate-700 leading-relaxed">Component-based UI design</p>
+<p class="text-base text-slate-700 leading-relaxed">Props and reusable components</p>
+<p class="text-base text-slate-700 leading-relaxed">useState for form handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Multi-page routing</p>
+<p class="text-base text-slate-700 leading-relaxed">Optional API integration</p>
+<p class="text-base text-slate-700 leading-relaxed">Responsive web layout</p>
+<p class="text-base text-slate-700 leading-relaxed">Animation effects</p>
+<p class="text-base text-slate-700 leading-relaxed">Organizing a real project folder structure</p>
+<p class="text-base text-slate-700 leading-relaxed">This project is suitable as:</p>
+<p class="text-base text-slate-700 leading-relaxed">A resume portfolio</p>
+<p class="text-base text-slate-700 leading-relaxed">Internship showcase</p>
+<p class="text-base text-slate-700 leading-relaxed">Real-world practice for frontend jobs</p>
+      </article>
+  </main>
+  
+</body>
+</html>

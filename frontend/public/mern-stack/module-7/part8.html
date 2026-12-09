@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 8 - Project – Advanced Dashboard | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 8 &bull; Project – Advanced Dashboard</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part7.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 7</a>
+        <a href="/mern-stack/module-7/part9.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 9 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 8</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 8 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 89%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 8 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Project – Advanced Dashboard</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">In this project, students will build a small Dashboard Application using advanced React concepts:</p>
+<p class="text-base text-slate-700 leading-relaxed">Routing for pages</p>
+<p class="text-base text-slate-700 leading-relaxed">Global Context Provider for shared data</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetching and displaying API data</p>
+<p class="text-base text-slate-700 leading-relaxed">Toast notifications</p>
+<p class="text-base text-slate-700 leading-relaxed">Modal popup for actions</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state handling</p>
+<p class="text-base text-slate-700 leading-relaxed">This project simulates a realistic dashboard similar to admin panels used in real applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── context/
+│     └── AppContext.jsx
+├── pages/
+│     ├── DashboardHome.jsx
+│     ├── Users.jsx
+│     └── UserDetails.jsx
+├── components/
+│     └── ConfirmModal.jsx
+├── App.jsx
+└── main.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Step 1: Creating Global Context</h3>
+<p class="text-base text-slate-700 leading-relaxed">Global context stores shared data like users, theme, or authentication.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: AppContext.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { createContext, useState } from &quot;react&quot;;
+export const AppContext = createContext();
+function AppProvider({ children }) {
+const [theme, setTheme] = useState(&quot;light&quot;);
+return (
+&lt;AppContext.Provider value={{ theme, setTheme }}&gt;
+{children}
+&lt;/AppContext.Provider&gt;
+);
+}
+export default AppProvider;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Step 2: Creating Dashboard Pages</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Dashboard Home Page</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: DashboardHome.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function DashboardHome() {
+return &lt;h1&gt;Dashboard Overview&lt;/h1&gt;;
+}
+export default DashboardHome;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Users Page (Fetch + Display Data + Loading)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Users.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useEffect, useState } from &quot;react&quot;;
+import { Link } from &quot;react-router-dom&quot;;
+function Users() {
+const [users, setUsers] = useState([]);
+const [loading, setLoading] = useState(true);
+useEffect(() =&gt; {
+fetch(&quot;https://jsonplaceholder.typicode.com/users&quot;)
+.then(res =&gt; res.json())
+.then(data =&gt; {
+setUsers(data);
+setLoading(false);
+});
+}, []);
+if (loading) return &lt;p&gt;Loading users...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Users List&lt;/h2&gt;
+{users.map((user) =&gt; (
+&lt;div key={user.id}&gt;
+&lt;Link to={`/users/${user.id}`}&gt;{user.name}&lt;/Link&gt;
+&lt;hr /&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Users;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This page shows:</p>
+<p class="text-base text-slate-700 leading-relaxed">API fetch</p>
+<p class="text-base text-slate-700 leading-relaxed">Loading state</p>
+<p class="text-base text-slate-700 leading-relaxed">Navigation using Link</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. User Details Page (Dynamic Route)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: UserDetails.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useParams } from &quot;react-router-dom&quot;;
+import { useEffect, useState } from &quot;react&quot;;
+function UserDetails() {
+const { id } = useParams();
+const [user, setUser] = useState(null);
+useEffect(() =&gt; {
+fetch(`https://jsonplaceholder.typicode.com/users/${id}`)
+.then(res =&gt; res.json())
+.then(data =&gt; setUser(data));
+}, [id]);
+if (!user) return &lt;p&gt;Loading user...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;{user.name}&lt;/h2&gt;
+&lt;p&gt;Email: {user.email}&lt;/p&gt;
+&lt;p&gt;Phone: {user.phone}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default UserDetails;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Step 3: Toast Notifications</h3>
+<p class="text-base text-slate-700 leading-relaxed">Install react-toastify:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install react-toastify</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Add ToastContainer in App.jsx.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example use:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { toast } from &quot;react-toastify&quot;;
+toast.success(&quot;Action completed&quot;);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Step 4: Modal Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: ConfirmModal.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Modal from &quot;react-modal&quot;;
+Modal.setAppElement(&quot;#root&quot;);
+function ConfirmModal({ isOpen, onConfirm, onClose }) {
+return (
+&lt;Modal isOpen={isOpen} onRequestClose={onClose}&gt;
+&lt;h2&gt;Confirm Action&lt;/h2&gt;
+&lt;button onClick={onConfirm}&gt;Confirm&lt;/button&gt;
+&lt;button onClick={onClose}&gt;Cancel&lt;/button&gt;
+&lt;/Modal&gt;
+);
+}
+export default ConfirmModal;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Used for delete confirmation or important actions.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Step 5: Full App Routing + Context + Toast + Modal Integration</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { BrowserRouter, Routes, Route, NavLink } from &quot;react-router-dom&quot;;
+import { ToastContainer, toast } from &quot;react-toastify&quot;;
+import { useState } from &quot;react&quot;;
+import AppProvider from &quot;./context/AppContext&quot;;
+import DashboardHome from &quot;./pages/DashboardHome&quot;;
+import Users from &quot;./pages/Users&quot;;
+import UserDetails from &quot;./pages/UserDetails&quot;;
+import ConfirmModal from &quot;./components/ConfirmModal&quot;;
+function App() {
+const [open, setOpen] = useState(false);
+function handleDelete() {
+toast.success(&quot;User deleted successfully&quot;);
+setOpen(false);
+}
+return (
+&lt;AppProvider&gt;
+&lt;BrowserRouter&gt;
+&lt;ToastContainer /&gt;
+&lt;NavLink to=&quot;/&quot;&gt;Home&lt;/NavLink&gt;
+&lt;NavLink to=&quot;/users&quot;&gt;Users&lt;/NavLink&gt;
+&lt;button onClick={() =&gt; setOpen(true)}&gt;Open Confirm Modal&lt;/button&gt;
+&lt;ConfirmModal
+isOpen={open}
+onConfirm={handleDelete}
+onClose={() =&gt; setOpen(false)}
+/&gt;
+&lt;Routes&gt;
+&lt;Route path=&quot;/&quot; element={&lt;DashboardHome /&gt;} /&gt;
+&lt;Route path=&quot;/users&quot; element={&lt;Users /&gt;} /&gt;
+&lt;Route path=&quot;/users/:id&quot; element={&lt;UserDetails /&gt;} /&gt;
+&lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+&lt;/AppProvider&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7. What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">This advanced project teaches students:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure a real dashboard application</p>
+<p class="text-base text-slate-700 leading-relaxed">How to manage global data using Context API</p>
+<p class="text-base text-slate-700 leading-relaxed">How to fetch and display API data</p>
+<p class="text-base text-slate-700 leading-relaxed">How to implement toast notifications for user feedback</p>
+<p class="text-base text-slate-700 leading-relaxed">How to integrate modals for important actions</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use loading states for smooth UX</p>
+<p class="text-base text-slate-700 leading-relaxed">How routing connects all parts of the dashboard</p>
+<p class="text-base text-slate-700 leading-relaxed">This unit represents real-world project skills used in admin panels, dashboards, and production-level React applications.</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part7.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 7</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part9.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 9 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 8
+  </footer>
+  
+</body>
+</html>

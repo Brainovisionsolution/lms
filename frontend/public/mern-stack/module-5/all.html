@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 05: Express Routing, MongoDB CRUD &amp; Postman Testing - Complete Textbook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, h4, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/mern-stack/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm"><img src="/brainovision-logo.png" alt="Brainovision" class="h-8 rounded border border-sky-200 px-1" /><span>MERN Stack Home</span></a>
+      <a href="/mern-stack/module-5/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">Part 1 View &rarr;</a>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 3: Full Backend APIs (ExpressJS Textbook Parts 4–6) &bull; Weeks 9–10</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 05: Express Routing, MongoDB CRUD &amp; Postman Testing (13 Units)</h1>
+      <div class="flex flex-wrap gap-1.5"><a href="#unit-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">1. GET Requests</a><a href="#unit-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">2. POST Requests</a><a href="#unit-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">3. Route Parameters</a><a href="#unit-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">4. Building Mini APIs</a><a href="#unit-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">5. Project Setup</a><a href="#unit-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">6. MongoDB Integration</a><a href="#unit-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">7. Controllers &amp; Routes</a><a href="#unit-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">8. CRUD Operations</a><a href="#unit-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">9. Completing the Project</a><a href="#unit-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">10. Introduction to Postman</a><a href="#unit-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">11. Testing CRUD APIs</a><a href="#unit-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">12. Environment Variables</a><a href="#unit-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">13. Final API Testing</a></div>
+    </div>
+    
+      <article id="unit-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 13</span>
+          <a href="/mern-stack/module-5/part1.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">1. GET Requests</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.1 app.get() Explained</h4>
+<p class="text-base text-slate-700 leading-relaxed">The app.get() method is used to define routes that respond to HTTP GET requests.
+GET requests are typically used to retrieve data from the server.</p>
+<p class="text-base text-slate-700 leading-relaxed">Syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/route&quot;, (req, res) =&gt; {
+res.send(&quot;Response message&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">When a client visits the route (e.g., /students), the server responds with the message defined inside res.send() or res.json().</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.2 Sending Messages &amp; JSON Data</h4>
+<p class="text-base text-slate-700 leading-relaxed">Express allows two primary types of responses:</p>
+<p class="text-base text-slate-700 leading-relaxed">1. Text Response</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/welcome&quot;, (req, res) =&gt; {
+res.send(&quot;Welcome to the Backend Development Course&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">2. JSON Response</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/info&quot;, (req, res) =&gt; {
+res.json({
+course: &quot;Backend Development&quot;,
+technology: &quot;Express.js&quot;
+});
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Text responses are used for simple messages.
+JSON responses are used when sending structured data.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of app.get()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write an app.get() route that returns “Hello Developer”.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the difference between res.send() and res.json()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Which type of request retrieves data from the server?</p>
+<p class="text-base text-slate-700 leading-relaxed">Provide an example of a URL that might use a GET request.</p>
+      </article>
+      <article id="unit-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 13</span>
+          <a href="/mern-stack/module-5/part2.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">2. POST Requests</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.1 app.post()</h4>
+<p class="text-base text-slate-700 leading-relaxed">The app.post() method handles CREATE operations.
+POST requests are used when the client sends new data to the server.</p>
+<p class="text-base text-slate-700 leading-relaxed">Syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.post(&quot;/route&quot;, (req, res) =&gt; {
+res.send(&quot;Data received&quot;);
+});</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.2 Receiving Body Data</h4>
+<p class="text-base text-slate-700 leading-relaxed">When clients send data using POST requests, the data is found in req.body.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example JSON body sent by the client:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;John&quot;,
+&quot;email&quot;: &quot;john@mail.com&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Inside the route:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.post(&quot;/user&quot;, (req, res) =&gt; {
+console.log(req.body);
+res.send(&quot;User data received&quot;);
+});</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.3 Using express.json()</h4>
+<p class="text-base text-slate-700 leading-relaxed">To read body data, Express requires the express.json() middleware.</p>
+<p class="text-base text-slate-700 leading-relaxed">Add this line at the top of your server:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.use(express.json());</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Without this middleware, req.body will always be empty because Express won’t parse incoming JSON data by default.</p>
+<p class="text-base text-slate-700 leading-relaxed">Complete example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.use(express.json());
+app.post(&quot;/user&quot;, (req, res) =&gt; {
+res.json({ received: req.body });
+});</pre></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of app.post()?</p>
+<p class="text-base text-slate-700 leading-relaxed">Where does Express store incoming POST data?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is express.json() required?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a POST route that accepts a user&#x27;s name and returns it.</p>
+<p class="text-base text-slate-700 leading-relaxed">What will happen if you send JSON without express.json() enabled?</p>
+      </article>
+      <article id="unit-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 13</span>
+          <a href="/mern-stack/module-5/part3.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">3. Route Parameters</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 req.params</h4>
+<p class="text-base text-slate-700 leading-relaxed">Route parameters are dynamic values inside the URL.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example route:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/students/:id&quot;, (req, res) =&gt; {
+res.send(`Student ID: ${req.params.id}`);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If the user visits /students/20,
+Output:
+Student ID: 20</p>
+<p class="text-base text-slate-700 leading-relaxed">Route parameters are used for resources like:</p>
+<p class="text-base text-slate-700 leading-relaxed">/users/:id</p>
+<p class="text-base text-slate-700 leading-relaxed">/products/:productId</p>
+<p class="text-base text-slate-700 leading-relaxed">/orders/:orderId</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 req.query</h4>
+<p class="text-base text-slate-700 leading-relaxed">Query parameters are used for sending additional data in the URL using ?key=value.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">/search?course=node&amp;level=beginner</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Route:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/search&quot;, (req, res) =&gt; {
+res.json(req.query);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Response:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;course&quot;: &quot;node&quot;,
+&quot;level&quot;: &quot;beginner&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Query parameters are used for filters, searching, pagination, and sorting.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.3 req.body</h4>
+<p class="text-base text-slate-700 leading-relaxed">req.body holds the data sent through the body of POST, PUT, or PATCH requests.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.post(&quot;/register&quot;, (req, res) =&gt; {
+res.json({
+name: req.body.name,
+email: req.body.email
+});
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">req.body requires express.json() to work.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is the difference between route parameters and query parameters?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a route that accepts a product ID as a parameter.</p>
+<p class="text-base text-slate-700 leading-relaxed">What type of data is stored in req.query?</p>
+<p class="text-base text-slate-700 leading-relaxed">Where is req.body used?</p>
+<p class="text-base text-slate-700 leading-relaxed">What middleware is required to read JSON data?</p>
+      </article>
+      <article id="unit-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 13</span>
+          <a href="/mern-stack/module-5/part4.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">4. Building Mini APIs</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.1 Greeting API</h4>
+<p class="text-base text-slate-700 leading-relaxed">A simple route returning a greeting message.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/greet&quot;, (req, res) =&gt; {
+res.send(&quot;Hello, welcome to the backend course&quot;);
+});</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.2 User Detail API</h4>
+<p class="text-base text-slate-700 leading-relaxed">Return user information in JSON format.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/user&quot;, (req, res) =&gt; {
+res.json({
+name: &quot;John Doe&quot;,
+age: 22,
+role: &quot;Student&quot;
+});
+});</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.3 Params-Based API</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use route parameters to return dynamic responses.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/welcome/:name&quot;, (req, res) =&gt; {
+res.send(`Hello ${req.params.name}, welcome to our course`);
+});</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example URLs:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">/welcome/Alex</p>
+<p class="text-base text-slate-700 leading-relaxed">/welcome/Praneeth</p>
+<p class="text-base text-slate-700 leading-relaxed">Output changes based on the name in the URL.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">Write a greeting API that returns a welcome message.</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a JSON response API that returns course details.</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a params-based API that takes a username and displays a custom message.</p>
+<p class="text-base text-slate-700 leading-relaxed">When should params be used instead of query?</p>
+<p class="text-base text-slate-700 leading-relaxed">Give an example of a real-world API that uses route parameters.</p>
+      </article>
+      <article id="unit-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 13</span>
+          <a href="/mern-stack/module-5/part5.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">5. Project Setup</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.1 Folder Structure (routes, controllers, models)</h4>
+<p class="text-base text-slate-700 leading-relaxed">A scalable backend project requires a clear and organized folder structure.
+Below is the recommended structure used in modern MERN applications:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">project/
+│   server.js
+│   package.json
+│   .env
+│
+└── src/
+├── routes/
+│   └── studentRoutes.js
+├── controllers/
+│   └── studentController.js
+├── models/
+│   └── studentModel.js
+└── config/
+└── db.js</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Purpose of each folder:</p>
+<p class="text-base text-slate-700 leading-relaxed">routes: Defines API endpoints</p>
+<p class="text-base text-slate-700 leading-relaxed">controllers: Handles logic for each endpoint</p>
+<p class="text-base text-slate-700 leading-relaxed">models: Defines database structure using Mongoose</p>
+<p class="text-base text-slate-700 leading-relaxed">config: Contains database connection and environment configuration</p>
+<p class="text-base text-slate-700 leading-relaxed">This structure aligns with the commonly used MVC pattern (Model–View–Controller).</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.2 Installing Express &amp; Mongoose</h4>
+<p class="text-base text-slate-700 leading-relaxed">Install the required backend dependencies:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install express mongoose dotenv</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">express → Web framework</p>
+<p class="text-base text-slate-700 leading-relaxed">mongoose → Connects Node.js to MongoDB</p>
+<p class="text-base text-slate-700 leading-relaxed">dotenv → Loads environment variables from .env file</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.3 server.js Setup</h4>
+<p class="text-base text-slate-700 leading-relaxed">Create a basic Express server.</p>
+<p class="text-base text-slate-700 leading-relaxed">server.js</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import express from &quot;express&quot;;
+import dotenv from &quot;dotenv&quot;;
+import studentRoutes from &quot;./src/routes/studentRoutes.js&quot;;
+import connectDB from &quot;./src/config/db.js&quot;;
+dotenv.config();
+connectDB();
+const app = express();
+app.use(express.json());
+app.use(&quot;/api/students&quot;, studentRoutes);
+app.listen(process.env.PORT, () =&gt; {
+console.log(`Server running on port ${process.env.PORT}`);
+});</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.4 Configuring .env</h4>
+<p class="text-base text-slate-700 leading-relaxed">Create a .env file to store environment variables.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">PORT=5000
+MONGODB_URL=mongodb://localhost:27017/studentdb</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Never commit .env files to GitHub.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">Why is folder structure important in backend development?</p>
+<p class="text-base text-slate-700 leading-relaxed">What packages are required for this CRUD project?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the role of server.js?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why do we use .env files?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write the command to install express and mongoose.</p>
+      </article>
+      <article id="unit-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 13</span>
+          <a href="/mern-stack/module-5/part6.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">6. MongoDB Integration</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.1 Installing Mongoose</h4>
+<p class="text-base text-slate-700 leading-relaxed">To interact with MongoDB using JavaScript objects:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm install mongoose</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.2 Connecting to Local/Atlas Database</h4>
+<p class="text-base text-slate-700 leading-relaxed">Create a config/db.js file:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import mongoose from &quot;mongoose&quot;;
+const connectDB = async () =&gt; {
+try {
+await mongoose.connect(process.env.MONGODB_URL);
+console.log(&quot;MongoDB Connected&quot;);
+} catch (error) {
+console.error(&quot;Database Connection Error&quot;, error);
+}
+};
+export default connectDB;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Mongoose automatically handles connection pooling and reconnection.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.3 Creating Models &amp; Schemas</h4>
+<p class="text-base text-slate-700 leading-relaxed">A schema defines the structure of a MongoDB document.</p>
+<p class="text-base text-slate-700 leading-relaxed">studentModel.js</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import mongoose from &quot;mongoose&quot;;
+const studentSchema = new mongoose.Schema({
+name: String,
+age: Number,
+department: String
+});
+const Student = mongoose.model(&quot;Student&quot;, studentSchema);
+export default Student;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The model is used to perform CRUD operations on the student collection.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is Mongoose used for?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of db.js?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a schema?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a simple schema with name and marks fields.</p>
+<p class="text-base text-slate-700 leading-relaxed">What does mongoose.connect() do?</p>
+      </article>
+      <article id="unit-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 13</span>
+          <a href="/mern-stack/module-5/part7.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">7. Controllers &amp; Routes</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 What Is a Controller?</h4>
+<p class="text-base text-slate-700 leading-relaxed">A controller contains the logic for handling requests and sending responses.
+It separates business logic from routing.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 What Is a Route?</h4>
+<p class="text-base text-slate-700 leading-relaxed">A route defines the path and method for an API endpoint.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">app.get(&quot;/students&quot;, getStudents);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.3 Mapping Controllers to Routes</h4>
+<p class="text-base text-slate-700 leading-relaxed">Controller (studentController.js):</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Student from &quot;../models/studentModel.js&quot;;
+export const createStudent = async (req, res) =&gt; {
+const student = await Student.create(req.body);
+res.json(student);
+};</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Route (studentRoutes.js):</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import express from &quot;express&quot;;
+import { createStudent } from &quot;../controllers/studentController.js&quot;;
+const router = express.Router();
+router.post(&quot;/&quot;, createStudent);
+export default router;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This keeps the project organized, readable, and scalable.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of a controller?</p>
+<p class="text-base text-slate-700 leading-relaxed">What does a route define?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why should logic be kept in controllers?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a route that calls a controller named getAllStudents.</p>
+<p class="text-base text-slate-700 leading-relaxed">What folder stores controller files?</p>
+      </article>
+      <article id="unit-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 13</span>
+          <a href="/mern-stack/module-5/part8.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">8. CRUD Operations</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.1 POST – Create Data</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">export const createStudent = async (req, res) =&gt; {
+const student = await Student.create(req.body);
+res.status(201).json(student);
+};</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.2 GET – Fetch Data</h4>
+<p class="text-base text-slate-700 leading-relaxed">Fetch all students:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">export const getStudents = async (req, res) =&gt; {
+const students = await Student.find();
+res.json(students);
+};</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Fetch one student:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">export const getStudentById = async (req, res) =&gt; {
+const student = await Student.findById(req.params.id);
+res.json(student);
+};</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.3 PUT – Update Data</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">export const updateStudent = async (req, res) =&gt; {
+const updated = await Student.findByIdAndUpdate(req.params.id, req.body, {
+new: true
+});
+res.json(updated);
+};</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.4 DELETE – Remove Data</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">export const deleteStudent = async (req, res) =&gt; {
+await Student.findByIdAndDelete(req.params.id);
+res.json({ message: &quot;Student deleted&quot; });
+};</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Each CRUD function uses a Mongoose method (create, find, update, delete).</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What does POST do in CRUD?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a Mongoose command to find all students.</p>
+<p class="text-base text-slate-700 leading-relaxed">What does findByIdAndUpdate() return?</p>
+<p class="text-base text-slate-700 leading-relaxed">What happens when findByIdAndDelete() is executed?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why do we return JSON responses?</p>
+      </article>
+      <article id="unit-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 13</span>
+          <a href="/mern-stack/module-5/part9.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">9. Completing the Project</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">5.1 Error Handling</h4>
+<p class="text-base text-slate-700 leading-relaxed">A basic error handling pattern:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">try {
+// database code
+} catch (error) {
+res.status(500).json({ message: &quot;Server Error&quot; });
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Centralized error handlers are typically added at the end of server.js.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">5.2 Clean Folder Structure</h4>
+<p class="text-base text-slate-700 leading-relaxed">A well-organized project is easier to maintain.
+Ensure that:</p>
+<p class="text-base text-slate-700 leading-relaxed">Controllers contain only logic</p>
+<p class="text-base text-slate-700 leading-relaxed">Routes contain only paths</p>
+<p class="text-base text-slate-700 leading-relaxed">Models contain database structure</p>
+<p class="text-base text-slate-700 leading-relaxed">Config folder contains database logic</p>
+<p class="text-base text-slate-700 leading-relaxed">This helps maintain scalability as the project grows.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">5.3 Project Ready for Testing</h4>
+<p class="text-base text-slate-700 leading-relaxed">At this stage:</p>
+<p class="text-base text-slate-700 leading-relaxed">All CRUD routes are functional</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB connection is stable</p>
+<p class="text-base text-slate-700 leading-relaxed">Controllers and routes work correctly</p>
+<p class="text-base text-slate-700 leading-relaxed">The server runs without errors</p>
+<p class="text-base text-slate-700 leading-relaxed">The next step is testing with tools like Postman (covered in Part 6).</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 5 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">Why is error handling important?</p>
+<p class="text-base text-slate-700 leading-relaxed">What belongs inside the controllers folder?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the final step before testing APIs?</p>
+<p class="text-base text-slate-700 leading-relaxed">What should a clean folder structure achieve?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a simple try/catch example for error handling.</p>
+      </article>
+      <article id="unit-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 13</span>
+          <a href="/mern-stack/module-5/part10.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">10. Introduction to Postman</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.1 Installing Postman</h4>
+<p class="text-base text-slate-700 leading-relaxed">Postman is available for Windows, macOS, and Linux.</p>
+<p class="text-base text-slate-700 leading-relaxed">Steps to install:</p>
+<p class="text-base text-slate-700 leading-relaxed">Visit the official Postman website.</p>
+<p class="text-base text-slate-700 leading-relaxed">Download the desktop version.</p>
+<p class="text-base text-slate-700 leading-relaxed">Install and run the application.</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a free Postman account (optional but useful).</p>
+<p class="text-base text-slate-700 leading-relaxed">The desktop app provides more stability than the web version.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.2 Understanding the Interface</h4>
+<p class="text-base text-slate-700 leading-relaxed">The Postman interface is divided into several key sections:</p>
+<p class="text-base text-slate-700 leading-relaxed">Sidebar
+Allows access to collections, history, and workspaces.</p>
+<p class="text-base text-slate-700 leading-relaxed">Request Builder Panel
+Where you set:</p>
+<p class="text-base text-slate-700 leading-relaxed">Request URL</p>
+<p class="text-base text-slate-700 leading-relaxed">HTTP Method (GET, POST, PUT, DELETE)</p>
+<p class="text-base text-slate-700 leading-relaxed">Headers</p>
+<p class="text-base text-slate-700 leading-relaxed">Body</p>
+<p class="text-base text-slate-700 leading-relaxed">Response Panel
+Displays:</p>
+<p class="text-base text-slate-700 leading-relaxed">Response body (JSON, text)</p>
+<p class="text-base text-slate-700 leading-relaxed">Status code</p>
+<p class="text-base text-slate-700 leading-relaxed">Response time</p>
+<p class="text-base text-slate-700 leading-relaxed">Headers</p>
+<p class="text-base text-slate-700 leading-relaxed">Tabs
+You can open multiple API requests simultaneously.</p>
+<p class="text-base text-slate-700 leading-relaxed">Understanding the interface is essential for efficient API testing.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1.3 Collections &amp; Requests</h4>
+<p class="text-base text-slate-700 leading-relaxed">A collection is a group of saved API requests.</p>
+<p class="text-base text-slate-700 leading-relaxed">Why collections are important:</p>
+<p class="text-base text-slate-700 leading-relaxed">Organizes multiple endpoints</p>
+<p class="text-base text-slate-700 leading-relaxed">Allows reusability</p>
+<p class="text-base text-slate-700 leading-relaxed">Enables team collaboration</p>
+<p class="text-base text-slate-700 leading-relaxed">Can be exported and shared</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating a collection:</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “New Collection”.</p>
+<p class="text-base text-slate-700 leading-relaxed">Name the collection (example: &quot;Student Management API&quot;).</p>
+<p class="text-base text-slate-700 leading-relaxed">Save individual requests (GET, POST, etc.) inside the collection.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 1 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is Postman used for?</p>
+<p class="text-base text-slate-700 leading-relaxed">Name the three main areas of the Postman interface.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a Postman collection?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is the response panel important?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you save a request inside a collection?</p>
+      </article>
+      <article id="unit-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 13</span>
+          <a href="/mern-stack/module-5/part11.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">11. Testing CRUD APIs</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.1 Testing GET Requests</h4>
+<p class="text-base text-slate-700 leading-relaxed">To test a GET route:</p>
+<p class="text-base text-slate-700 leading-relaxed">Open Postman</p>
+<p class="text-base text-slate-700 leading-relaxed">Set method to GET</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter URL, for example:
+http://localhost:5000/api/students</p>
+<p class="text-base text-slate-700 leading-relaxed">Click Send</p>
+<p class="text-base text-slate-700 leading-relaxed">Inspect the JSON response</p>
+<p class="text-base text-slate-700 leading-relaxed">GET requests do not require a body.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.2 Testing POST Requests</h4>
+<p class="text-base text-slate-700 leading-relaxed">To send data to the server:</p>
+<p class="text-base text-slate-700 leading-relaxed">Choose POST method</p>
+<p class="text-base text-slate-700 leading-relaxed">Go to the Body tab</p>
+<p class="text-base text-slate-700 leading-relaxed">Select raw → JSON</p>
+<p class="text-base text-slate-700 leading-relaxed">Enter JSON data:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;John&quot;,
+&quot;age&quot;: 22,
+&quot;department&quot;: &quot;CSE&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Click Send</p>
+<p class="text-base text-slate-700 leading-relaxed">The response should show the saved document.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.3 Testing PUT Requests</h4>
+<p class="text-base text-slate-700 leading-relaxed">PUT updates existing data by ID.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example request to:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">PUT /api/students/64a12345</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Body example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;age&quot;: 23
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The server responds with the updated document.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.4 Testing DELETE Requests</h4>
+<p class="text-base text-slate-700 leading-relaxed">To delete a student:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">DELETE /api/students/64a12345</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The response typically returns:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;message&quot;: &quot;Student deleted&quot;
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2.5 Checking Status Codes &amp; Responses</h4>
+<p class="text-base text-slate-700 leading-relaxed">Developers must always verify:</p>
+<p class="text-base text-slate-700 leading-relaxed">200 OK</p>
+<p class="text-base text-slate-700 leading-relaxed">201 Created</p>
+<p class="text-base text-slate-700 leading-relaxed">400 Bad Request</p>
+<p class="text-base text-slate-700 leading-relaxed">404 Not Found</p>
+<p class="text-base text-slate-700 leading-relaxed">500 Server Error</p>
+<p class="text-base text-slate-700 leading-relaxed">Postman displays:</p>
+<p class="text-base text-slate-700 leading-relaxed">Status code</p>
+<p class="text-base text-slate-700 leading-relaxed">Time taken</p>
+<p class="text-base text-slate-700 leading-relaxed">Response size</p>
+<p class="text-base text-slate-700 leading-relaxed">Response body</p>
+<p class="text-base text-slate-700 leading-relaxed">This helps ensure API correctness.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">How do you send a GET request in Postman?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write an example JSON body used for a POST request.</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of a PUT request?</p>
+<p class="text-base text-slate-700 leading-relaxed">What does a DELETE request do?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is checking status codes important in API testing?</p>
+      </article>
+      <article id="unit-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 13</span>
+          <a href="/mern-stack/module-5/part12.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">12. Environment Variables</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.1 Base URL Setup</h4>
+<p class="text-base text-slate-700 leading-relaxed">Environment variables allow reuse of common values such as:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">base_url = http://localhost:5000</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Steps:</p>
+<p class="text-base text-slate-700 leading-relaxed">Click “Environments”</p>
+<p class="text-base text-slate-700 leading-relaxed">Create a new environment</p>
+<p class="text-base text-slate-700 leading-relaxed">Add variable name: base_url</p>
+<p class="text-base text-slate-700 leading-relaxed">Set value: http://localhost:5000</p>
+<p class="text-base text-slate-700 leading-relaxed">Now, you can use:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{{base_url}}/api/students</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3.2 Variables for Testing Different Environments</h4>
+<p class="text-base text-slate-700 leading-relaxed">Typical environments:</p>
+<p class="text-base text-slate-700 leading-relaxed">Development</p>
+<p class="text-base text-slate-700 leading-relaxed">Testing</p>
+<p class="text-base text-slate-700 leading-relaxed">Production</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Dev: http://localhost:5000</p>
+<p class="text-base text-slate-700 leading-relaxed">Prod: https://api.yourapp.com</p>
+<p class="text-base text-slate-700 leading-relaxed">Using environment variables prevents manually changing URLs in every request.</p>
+<p class="text-base text-slate-700 leading-relaxed">Benefits:</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster testing</p>
+<p class="text-base text-slate-700 leading-relaxed">Fewer errors</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy switching between environments</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 3 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of environment variables in Postman?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is a base URL?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you switch between environments in Postman?</p>
+<p class="text-base text-slate-700 leading-relaxed">Give one example of an environment used in real projects.</p>
+<p class="text-base text-slate-700 leading-relaxed">Why do environment variables reduce errors?</p>
+      </article>
+      <article id="unit-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 13</span>
+          <a href="/mern-stack/module-5/part13.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">13. Final API Testing</h2>
+        <h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.1 Testing the Entire CRUD Project</h4>
+<p class="text-base text-slate-700 leading-relaxed">In this step, review and test all endpoints:</p>
+<p class="text-base text-slate-700 leading-relaxed">POST /api/students</p>
+<p class="text-base text-slate-700 leading-relaxed">GET /api/students</p>
+<p class="text-base text-slate-700 leading-relaxed">GET /api/students/:id</p>
+<p class="text-base text-slate-700 leading-relaxed">PUT /api/students/:id</p>
+<p class="text-base text-slate-700 leading-relaxed">DELETE /api/students/:id</p>
+<p class="text-base text-slate-700 leading-relaxed">Check the following:</p>
+<p class="text-base text-slate-700 leading-relaxed">Correct status codes</p>
+<p class="text-base text-slate-700 leading-relaxed">Proper JSON responses</p>
+<p class="text-base text-slate-700 leading-relaxed">Database entries created/updated/deleted properly</p>
+<p class="text-base text-slate-700 leading-relaxed">Error handling works as expected</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.2 Validating Responses</h4>
+<p class="text-base text-slate-700 leading-relaxed">Verify that the response:</p>
+<p class="text-base text-slate-700 leading-relaxed">Contains correct fields</p>
+<p class="text-base text-slate-700 leading-relaxed">Matches schema structure</p>
+<p class="text-base text-slate-700 leading-relaxed">Reflects database changes</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses correct status codes</p>
+<p class="text-base text-slate-700 leading-relaxed">Useful Postman features:</p>
+<p class="text-base text-slate-700 leading-relaxed">Pretty print JSON</p>
+<p class="text-base text-slate-700 leading-relaxed">Response time display</p>
+<p class="text-base text-slate-700 leading-relaxed">Response history</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4.3 Exporting Postman Collection</h4>
+<p class="text-base text-slate-700 leading-relaxed">Steps to export:</p>
+<p class="text-base text-slate-700 leading-relaxed">Go to the collection</p>
+<p class="text-base text-slate-700 leading-relaxed">Click the three dots</p>
+<p class="text-base text-slate-700 leading-relaxed">Choose “Export”</p>
+<p class="text-base text-slate-700 leading-relaxed">Save as JSON file</p>
+<p class="text-base text-slate-700 leading-relaxed">This collection can be:</p>
+<p class="text-base text-slate-700 leading-relaxed">Shared with teammates</p>
+<p class="text-base text-slate-700 leading-relaxed">Uploaded to GitHub</p>
+<p class="text-base text-slate-700 leading-relaxed">Attached to the project submission</p>
+<p class="text-base text-slate-700 leading-relaxed">Exporting collections is common in professional development workflows.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<p class="text-base text-slate-700 leading-relaxed">List all CRUD endpoints you tested.</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is it important to validate database changes after requests?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you export a Postman collection?</p>
+<p class="text-base text-slate-700 leading-relaxed">What information can be seen in Postman’s response panel?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why is full CRUD testing essential before deployment?</p>
+      </article>
+  </main>
+  
+</body>
+</html>

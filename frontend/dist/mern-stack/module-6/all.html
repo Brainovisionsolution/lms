@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: React.js Foundations, JSX, Components &amp; Hooks - Complete Textbook | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-size: 18px; } body, h1, h2, h3, h4, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; } code, pre { font-family: ui-monospace, monospace !important; }</style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/mern-stack/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm"><img src="/brainovision-logo.png" alt="Brainovision" class="h-8 rounded border border-sky-200 px-1" /><span>MERN Stack Home</span></a>
+      <a href="/mern-stack/module-6/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">Part 1 View &rarr;</a>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 4: Frontend Engineering (ReactJS Textbook Parts 1–2) &bull; Weeks 11–12</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 06: React.js Foundations, JSX, Components &amp; Hooks (8 Units)</h1>
+      <div class="flex flex-wrap gap-1.5"><a href="#unit-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">1. Introduction to React</a><a href="#unit-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">2. JSX &amp; Rendering</a><a href="#unit-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">3. Components</a><a href="#unit-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">4. Project – Basic React UI</a><a href="#unit-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">5. useState Hook</a><a href="#unit-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">6. useEffect Hook</a><a href="#unit-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">7. Handling Events &amp; Forms</a><a href="#unit-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-blue-900">8. Project – Interactive Counter &amp; Form</a></div>
+    </div>
+    
+      <article id="unit-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 8</span>
+          <a href="/mern-stack/module-6/part1.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">1. Introduction to React</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is React?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React is a JavaScript library used to build user interfaces, especially for web applications.
+It focuses mainly on the &quot;view&quot; layer of an application, meaning it helps developers design how the UI looks and behaves.</p>
+<p class="text-base text-slate-700 leading-relaxed">React allows developers to build reusable UI components.
+Instead of writing large HTML files, React splits the UI into small, independent, reusable pieces called components.</p>
+<p class="text-base text-slate-700 leading-relaxed">Key idea:
+React makes UI development faster, modular, and easier to maintain.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Why React is used?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React is widely used in modern web development because it provides:</p>
+<p class="text-base text-slate-700 leading-relaxed">Reusable Components
+Build UI parts once and reuse them everywhere.</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster Performance
+Thanks to the Virtual DOM.</p>
+<p class="text-base text-slate-700 leading-relaxed">Strong Community Support
+React is maintained by Meta and used by major companies.</p>
+<p class="text-base text-slate-700 leading-relaxed">Efficient Updates
+React updates only what changes, not the entire page.</p>
+<p class="text-base text-slate-700 leading-relaxed">Easier to Manage State
+State helps manage data inside the application.</p>
+<p class="text-base text-slate-700 leading-relaxed">Support for Large Applications
+React scales easily with routing, API integration, and component architecture.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. SPA (Single Page Application) Concept</h3>
+<p class="text-base text-slate-700 leading-relaxed">A Single Page Application loads a single HTML page once.
+After that, when the user navigates, only specific parts of the page update using JavaScript.</p>
+<p class="text-base text-slate-700 leading-relaxed">The page does not reload completely.
+React handles page changes internally.</p>
+<p class="text-base text-slate-700 leading-relaxed">Advantages of SPA:</p>
+<p class="text-base text-slate-700 leading-relaxed">Faster page transitions</p>
+<p class="text-base text-slate-700 leading-relaxed">Better user experience</p>
+<p class="text-base text-slate-700 leading-relaxed">No full-page reload</p>
+<p class="text-base text-slate-700 leading-relaxed">Smoother navigation</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple SPA flow example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">Home → About → Contact</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">A normal website reloads the entire page each time.
+A React SPA loads once and updates only the content section.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Virtual DOM vs Real DOM</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Real DOM</h4>
+<p class="text-base text-slate-700 leading-relaxed">The Real DOM (Document Object Model) is the actual structure of the web page.
+Updating the real DOM is slow because even small changes can cause the browser to re-render large parts of the page.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Virtual DOM</h4>
+<p class="text-base text-slate-700 leading-relaxed">The Virtual DOM is a lightweight copy of the Real DOM created by React.</p>
+<p class="text-base text-slate-700 leading-relaxed">How it works:</p>
+<p class="text-base text-slate-700 leading-relaxed">You update the UI using React.</p>
+<p class="text-base text-slate-700 leading-relaxed">React updates the Virtual DOM first.</p>
+<p class="text-base text-slate-700 leading-relaxed">React compares the Virtual DOM with the previous version (diffing).</p>
+<p class="text-base text-slate-700 leading-relaxed">Only the changed parts are updated in the Real DOM.</p>
+<p class="text-base text-slate-700 leading-relaxed">This improves speed and performance.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:
+If only one button changes color, React updates just that button, not the whole page.</strong></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Components-Based Architecture</h3>
+<p class="text-base text-slate-700 leading-relaxed">React applications are built using components.
+A component is a small, independent piece of UI.</p>
+<p class="text-base text-slate-700 leading-relaxed">Components can be:</p>
+<p class="text-base text-slate-700 leading-relaxed">A header</p>
+<p class="text-base text-slate-700 leading-relaxed">A footer</p>
+<p class="text-base text-slate-700 leading-relaxed">A button</p>
+<p class="text-base text-slate-700 leading-relaxed">A card</p>
+<p class="text-base text-slate-700 leading-relaxed">A full page section</p>
+<p class="text-base text-slate-700 leading-relaxed">Components make development easier because:</p>
+<p class="text-base text-slate-700 leading-relaxed">They can be reused</p>
+<p class="text-base text-slate-700 leading-relaxed">They are easy to maintain</p>
+<p class="text-base text-slate-700 leading-relaxed">They keep code clean and organized</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple component example:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Welcome() {
+return &lt;h1&gt;Welcome to React&lt;/h1&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This component can be reused anywhere in the application.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Create React App vs Vite</h3>
+<p class="text-base text-slate-700 leading-relaxed">React applications can be created using tools like:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. Create React App (CRA)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Older tool officially supported by Facebook</p>
+<p class="text-base text-slate-700 leading-relaxed">Easy for beginners</p>
+<p class="text-base text-slate-700 leading-relaxed">Slower startup and build times</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses Webpack internally</p>
+<p class="text-base text-slate-700 leading-relaxed">Command to create a project:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npx create-react-app myapp</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Vite</h4>
+<p class="text-base text-slate-700 leading-relaxed">Modern, fast build tool</p>
+<p class="text-base text-slate-700 leading-relaxed">Very fast startup</p>
+<p class="text-base text-slate-700 leading-relaxed">Better developer experience</p>
+<p class="text-base text-slate-700 leading-relaxed">Supports React projects easily</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses ESBuild and Rollup</p>
+<p class="text-base text-slate-700 leading-relaxed">Command to create a project:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">npm create vite@latest</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Conclusion:
+Vite is recommended for modern React development.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">7. Folder Structure Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">A typical React project (Vite or CRA) has this structure:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">myapp/
+├── node_modules/
+├── public/
+├── src/
+│    ├── components/
+│    ├── App.jsx
+│    ├── main.jsx
+│    ├── index.css
+├── package.json
+├── vite.config.js</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Important folders/files:</h4>
+<p class="text-base text-slate-700 leading-relaxed">src/
+Main working folder where all React code is written.</p>
+<p class="text-base text-slate-700 leading-relaxed">components/
+Contains reusable components.</p>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx
+Main application component.</p>
+<p class="text-base text-slate-700 leading-relaxed">main.jsx
+Entry point that renders the application to the DOM.</p>
+<p class="text-base text-slate-700 leading-relaxed">package.json
+Contains project details and dependencies.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">Below is a simple example demonstrating:</p>
+<p class="text-base text-slate-700 leading-relaxed">Components</p>
+<p class="text-base text-slate-700 leading-relaxed">JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Rendering</p>
+<p class="text-base text-slate-700 leading-relaxed">Props</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic folder structure</p>
+<p class="text-base text-slate-700 leading-relaxed">App.jsx and components</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     └── Message.jsx
+├── App.jsx
+├── main.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Message Component (Message.jsx)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Message(props) {
+return &lt;p&gt;Hello, {props.name}&lt;/p&gt;;
+}
+export default Message;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App Component (App.jsx)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Message from &quot;./components/Message&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;h1&gt;React Basics Example&lt;/h1&gt;
+&lt;Message name=&quot;Praneeth&quot; /&gt;
+&lt;Message name=&quot;Student&quot; /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">main.jsx (Entry Point)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import React from &#x27;react&#x27;;
+import ReactDOM from &#x27;react-dom/client&#x27;;
+import App from &#x27;./App&#x27;;
+ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(
+&lt;App /&gt;
+);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">React application structure</p>
+<p class="text-base text-slate-700 leading-relaxed">JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Component creation</p>
+<p class="text-base text-slate-700 leading-relaxed">Passing props</p>
+<p class="text-base text-slate-700 leading-relaxed">Rendering components into the DOM</p>
+<p class="text-base text-slate-700 leading-relaxed">Small SPA layout</p>
+      </article>
+      <article id="unit-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 8</span>
+          <a href="/mern-stack/module-6/part2.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">2. JSX &amp; Rendering</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is JSX?</h3>
+<p class="text-base text-slate-700 leading-relaxed">JSX (JavaScript XML) is a syntax extension for JavaScript used in React.
+It allows developers to write HTML-like code inside JavaScript.</p>
+<p class="text-base text-slate-700 leading-relaxed">React uses JSX to describe how the UI should look.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const element = &lt;h1&gt;Hello React&lt;/h1&gt;;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">JSX is not mandatory, but it is widely used because it makes UI code easier to write and understand.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. JSX Rules &amp; Expressions</h3>
+<p class="text-base text-slate-700 leading-relaxed">JSX follows certain rules:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 1: Return a single parent element</h4>
+<p class="text-base text-slate-700 leading-relaxed">A component must return only one root element.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">return (
+&lt;div&gt;
+&lt;h1&gt;Title&lt;/h1&gt;
+&lt;p&gt;Description&lt;/p&gt;
+&lt;/div&gt;
+);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 2: Use className instead of class</h4>
+<p class="text-base text-slate-700 leading-relaxed">HTML uses &quot;class&quot; but React uses &quot;className&quot;:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;div className=&quot;box&quot;&gt;&lt;/div&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 3: Close all tags</h4>
+<p class="text-base text-slate-700 leading-relaxed">Even empty tags must be closed:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;br /&gt;
+&lt;img src=&quot;logo.png&quot; /&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 4: Write JavaScript inside {}</h4>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const name = &quot;Praneeth&quot;;
+&lt;p&gt;Welcome {name}&lt;/p&gt;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Rendering Elements</h3>
+<p class="text-base text-slate-700 leading-relaxed">React uses the ReactDOM.createRoot and render() method to display JSX in the browser.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import ReactDOM from &quot;react-dom/client&quot;;
+import App from &quot;./App&quot;;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(&lt;App /&gt;);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Here:</p>
+<p class="text-base text-slate-700 leading-relaxed">root is the div in index.html</p>
+<p class="text-base text-slate-700 leading-relaxed">&lt;App /&gt; is the component being rendered</p>
+<p class="text-base text-slate-700 leading-relaxed">Rendering happens only once at the entry point (usually main.jsx).
+After that, React updates UI through components and state.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Embedding JavaScript in JSX</h3>
+<p class="text-base text-slate-700 leading-relaxed">JavaScript expressions can be placed inside {}.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Examples:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using variables:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const age = 21;
+&lt;p&gt;Age: {age}&lt;/p&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using functions:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function getMessage() {
+return &quot;Learning React&quot;;
+}
+&lt;p&gt;{getMessage()}&lt;/p&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using math:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;p&gt;Total: {10 + 20}&lt;/p&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Only expressions are allowed, not statements like if, for, etc.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Conditional Rendering (if, ternary)</h3>
+<p class="text-base text-slate-700 leading-relaxed">React supports conditional UI output.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. Using if (inside JS, not inside JSX):</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">let content;
+if (loggedIn) {
+content = &lt;p&gt;Welcome back&lt;/p&gt;;
+} else {
+content = &lt;p&gt;Please login&lt;/p&gt;;
+}
+return content;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Using ternary operator:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;p&gt;{loggedIn ? &quot;Welcome&quot; : &quot;Login&quot;}&lt;/p&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. Using logical AND:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{isAdmin &amp;&amp; &lt;button&gt;Admin Panel&lt;/button&gt;}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Lists &amp; Keys (map function)</h3>
+<p class="text-base text-slate-700 leading-relaxed">React uses the JavaScript map() function to render lists.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const students = [&quot;Asha&quot;, &quot;Ravi&quot;, &quot;Karan&quot;];</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Rendering list:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;ul&gt;
+{students.map((name, index) =&gt; (
+&lt;li key={index}&gt;{name}&lt;/li&gt;
+))}
+&lt;/ul&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Why keys are important:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Keys help React identify elements and update them efficiently.</p>
+<p class="text-base text-slate-700 leading-relaxed">Good keys:</p>
+<p class="text-base text-slate-700 leading-relaxed">Unique IDs</p>
+<p class="text-base text-slate-700 leading-relaxed">Database values</p>
+<p class="text-base text-slate-700 leading-relaxed">Avoid using:</p>
+<p class="text-base text-slate-700 leading-relaxed">Index as key in dynamic lists</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts (JSX + Expressions + Conditional + List)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Component: StudentList.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function StudentList() {
+const students = [&quot;Arjun&quot;, &quot;Meera&quot;, &quot;Sai&quot;];
+const isLoggedIn = true;
+return (
+&lt;div&gt;
+&lt;h1&gt;Student Dashboard&lt;/h1&gt;
+&lt;p&gt;Status: {isLoggedIn ? &quot;Online&quot; : &quot;Offline&quot;}&lt;/p&gt;
+&lt;h3&gt;Student Names&lt;/h3&gt;
+&lt;ul&gt;
+{students.map((student, index) =&gt; (
+&lt;li key={index}&gt;{student}&lt;/li&gt;
+))}
+&lt;/ul&gt;
+{students.length === 0 &amp;&amp; &lt;p&gt;No students available&lt;/p&gt;}
+&lt;/div&gt;
+);
+}
+export default StudentList;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example includes:</h4>
+<p class="text-base text-slate-700 leading-relaxed">JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Expressions</p>
+<p class="text-base text-slate-700 leading-relaxed">Conditional rendering</p>
+<p class="text-base text-slate-700 leading-relaxed">map() for lists</p>
+<p class="text-base text-slate-700 leading-relaxed">Keys</p>
+<p class="text-base text-slate-700 leading-relaxed">Single parent element rule</p>
+      </article>
+      <article id="unit-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 8</span>
+          <a href="/mern-stack/module-6/part3.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">3. Components</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Function Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">A component is a reusable piece of UI in React.
+Function components are the most common type of components used today.</p>
+<p class="text-base text-slate-700 leading-relaxed">A function component:</p>
+<p class="text-base text-slate-700 leading-relaxed">Is a JavaScript function</p>
+<p class="text-base text-slate-700 leading-relaxed">Returns JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Starts with a capital letter</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic function component:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Welcome() {
+return &lt;h1&gt;Welcome to React&lt;/h1&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Components help break the UI into smaller, manageable parts.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Props (Passing Data Between Components)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Props (short for &quot;properties&quot;) allow data to be passed from one component to another.</p>
+<p class="text-base text-slate-700 leading-relaxed">Props flow is always:
+Parent → Child</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Parent:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Welcome name=&quot;Praneeth&quot; /&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Child:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Welcome(props) {
+return &lt;h1&gt;Hello {props.name}&lt;/h1&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Props are read-only.
+A child component cannot modify the props it receives.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Default Props</h3>
+<p class="text-base text-slate-700 leading-relaxed">Default props are used when no value is provided by the parent.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Component with default prop:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Button({ label }) {
+return &lt;button&gt;{label}&lt;/button&gt;;
+}
+Button.defaultProps = {
+label: &quot;Click Here&quot;
+};</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If parent calls:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Button /&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Output will be:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">Click Here</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Default props ensure the component always has a usable value.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Reusable Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">React components can be reused many times with different data.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Card Component:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Card({ title, description }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{title}&lt;/h3&gt;
+&lt;p&gt;{description}&lt;/p&gt;
+&lt;/div&gt;
+);
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using it multiple times:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Card title=&quot;HTML&quot; description=&quot;Structure of the web&quot; /&gt;
+&lt;Card title=&quot;CSS&quot; description=&quot;Styling the web&quot; /&gt;
+&lt;Card title=&quot;JavaScript&quot; description=&quot;Programming the web&quot; /&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Reusable components reduce code repetition and maintain consistency.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Component Communication (Parent → Child, Child → Parent)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. Parent to Child</h4>
+<p class="text-base text-slate-700 leading-relaxed">Parent sends data using props.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Profile name=&quot;Arun&quot; /&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Child to Parent</h4>
+<p class="text-base text-slate-700 leading-relaxed">Child sends data back by calling a function provided by the parent.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Parent:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Parent() {
+function handleMessage(msg) {
+console.log(&quot;Message from child:&quot;, msg);
+}
+return &lt;Child sendMessage={handleMessage} /&gt;;
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Child:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Child({ sendMessage }) {
+return (
+&lt;button onClick={() =&gt; sendMessage(&quot;Child clicked&quot;)}&gt;
+Send Message
+&lt;/button&gt;
+);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This pattern is used for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling form submissions</p>
+<p class="text-base text-slate-700 leading-relaxed">Button actions</p>
+<p class="text-base text-slate-700 leading-relaxed">State updates in parent components</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts (Function Component + Props + Default Props + Reusable Component + Communication)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     ├── UserCard.jsx
+│     └── UserList.jsx
+├── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserCard Component (Reusable + Props + Default Props)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function UserCard({ name, role }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{name}&lt;/h3&gt;
+&lt;p&gt;{role}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+UserCard.defaultProps = {
+role: &quot;Student&quot;
+};
+export default UserCard;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserList Component (Parent → Child communication)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import UserCard from &quot;./UserCard&quot;;
+function UserList() {
+const users = [
+{ name: &quot;Arjun&quot;, role: &quot;Developer&quot; },
+{ name: &quot;Meera&quot;, role: &quot;Designer&quot; },
+{ name: &quot;Sai&quot; } // default prop will be applied
+];
+return (
+&lt;div&gt;
+{users.map((user, index) =&gt; (
+&lt;UserCard
+key={index}
+name={user.name}
+role={user.role}
+/&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default UserList;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App Component (Child → Parent communication example)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import UserList from &quot;./components/UserList&quot;;
+function App() {
+function handleNotification(message) {
+console.log(&quot;Notification:&quot;, message);
+}
+return (
+&lt;div&gt;
+&lt;UserList /&gt;
+&lt;button onClick={() =&gt; handleNotification(&quot;Button clicked&quot;)}&gt;
+Notify Parent
+&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this final example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Function components</p>
+<p class="text-base text-slate-700 leading-relaxed">Passing and receiving props</p>
+<p class="text-base text-slate-700 leading-relaxed">Default props</p>
+<p class="text-base text-slate-700 leading-relaxed">Mapping an array to create reusable components</p>
+<p class="text-base text-slate-700 leading-relaxed">Parent to child communication , Child to parent communication</p>
+      </article>
+      <article id="unit-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 8</span>
+          <a href="/mern-stack/module-6/part4.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">4. Project – Basic React UI</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This project introduces how to build a simple multi-section React page using components.
+Students will learn how to structure a React UI, split it into reusable components, and pass props to customize content.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Overview</h3>
+<p class="text-base text-slate-700 leading-relaxed">In this mini-project, we will create a basic webpage with these sections:</p>
+<p class="text-base text-slate-700 leading-relaxed">Header</p>
+<p class="text-base text-slate-700 leading-relaxed">Hero Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Card Section</p>
+<p class="text-base text-slate-700 leading-relaxed">Footer</p>
+<p class="text-base text-slate-700 leading-relaxed">Each part will be a separate component to help students understand component-based design.</p>
+<p class="text-base text-slate-700 leading-relaxed">The goal is to show:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure a page using components</p>
+<p class="text-base text-slate-700 leading-relaxed">How to pass props to customize the UI</p>
+<p class="text-base text-slate-700 leading-relaxed">How to reuse components for multiple items</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Folder Structure</h3>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│      ├── Header.jsx
+│      ├── Hero.jsx
+│      ├── Card.jsx
+│      └── Footer.jsx
+├── App.jsx
+└── main.jsx</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating the Components</h3>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Header Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Header.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Header() {
+return (
+&lt;header&gt;
+&lt;h1&gt;My React Website&lt;/h1&gt;
+&lt;/header&gt;
+);
+}
+export default Header;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Hero Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Hero.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Hero({ title, subtitle }) {
+return (
+&lt;section&gt;
+&lt;h2&gt;{title}&lt;/h2&gt;
+&lt;p&gt;{subtitle}&lt;/p&gt;
+&lt;/section&gt;
+);
+}
+export default Hero;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This component accepts props title and subtitle, making it customizable.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Card Component (Reusable)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Card.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Card({ heading, description }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{heading}&lt;/h3&gt;
+&lt;p&gt;{description}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default Card;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This component will be reused to display multiple cards.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">D. Footer Component</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Footer.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Footer() {
+return (
+&lt;footer&gt;
+&lt;p&gt;© 2025 My React Website&lt;/p&gt;
+&lt;/footer&gt;
+);
+}
+export default Footer;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Creating the App Layout</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Header from &quot;./components/Header&quot;;
+import Hero from &quot;./components/Hero&quot;;
+import Card from &quot;./components/Card&quot;;
+import Footer from &quot;./components/Footer&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;Header /&gt;
+&lt;Hero
+title=&quot;Welcome to React&quot;
+subtitle=&quot;Building UI with components&quot;
+/&gt;
+&lt;section&gt;
+&lt;h2&gt;Our Features&lt;/h2&gt;
+&lt;Card
+heading=&quot;Fast Development&quot;
+description=&quot;React makes UI building fast and efficient.&quot;
+/&gt;
+&lt;Card
+heading=&quot;Reusable Components&quot;
+description=&quot;Build once and reuse everywhere.&quot;
+/&gt;
+&lt;Card
+heading=&quot;Modern JavaScript&quot;
+description=&quot;React uses the latest JavaScript features.&quot;
+/&gt;
+&lt;/section&gt;
+&lt;Footer /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. What Students Learn From This Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this project, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">How to structure a page using multiple components</p>
+<p class="text-base text-slate-700 leading-relaxed">How to pass props to customize different sections</p>
+<p class="text-base text-slate-700 leading-relaxed">How to create reusable components (Card)</p>
+<p class="text-base text-slate-700 leading-relaxed">How components combine to form a complete UI</p>
+<p class="text-base text-slate-700 leading-relaxed">The basic layout of a React application</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6. Final Output Structure</h3>
+<p class="text-base text-slate-700 leading-relaxed">The final page will contain:</p>
+<p class="text-base text-slate-700 leading-relaxed">A header with a title</p>
+<p class="text-base text-slate-700 leading-relaxed">A hero section with customizable text</p>
+<p class="text-base text-slate-700 leading-relaxed">A features section with three reusable cards</p>
+<p class="text-base text-slate-700 leading-relaxed">A footer</p>
+<p class="text-base text-slate-700 leading-relaxed">This teaches the foundation of creating structured UI layouts in React.</p>
+      </article>
+      <article id="unit-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 8</span>
+          <a href="/mern-stack/module-6/part5.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">5. useState Hook</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is State?</h3>
+<p class="text-base text-slate-700 leading-relaxed">State represents data that changes over time in a component.
+Whenever state changes, React automatically re-renders the component with updated values.</p>
+<p class="text-base text-slate-700 leading-relaxed">State is used for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Counters</p>
+<p class="text-base text-slate-700 leading-relaxed">Form inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Toggle buttons</p>
+<p class="text-base text-slate-700 leading-relaxed">Showing/hiding content</p>
+<p class="text-base text-slate-700 leading-relaxed">Dynamic UI updates</p>
+<p class="text-base text-slate-700 leading-relaxed">React provides the useState hook to manage state inside function components.</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [value, setValue] = useState(initialValue);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Updating State</h3>
+<p class="text-base text-slate-700 leading-relaxed">State should always be updated using the setter function returned by useState.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [count, setCount] = useState(0);
+function increase() {
+setCount(count + 1);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React updates the UI automatically when setCount runs.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. State Rules</h3>
+<p class="text-base text-slate-700 leading-relaxed">React enforces some important rules when using state:</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 1: State updates are asynchronous</h4>
+<p class="text-base text-slate-700 leading-relaxed">React may batch multiple updates together.
+Never rely on the old value directly when updating multiple times.</p>
+<p class="text-base text-slate-700 leading-relaxed">Correct:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">setCount(prev =&gt; prev + 1);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 2: Do not modify state directly</h4>
+<p class="text-base text-slate-700 leading-relaxed">Incorrect:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">count = 5;   // Not allowed</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Correct:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">setCount(5);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rule 3: Hooks must be called at the top level</h4>
+<p class="text-base text-slate-700 leading-relaxed">Hooks cannot be used:</p>
+<p class="text-base text-slate-700 leading-relaxed">inside loops</p>
+<p class="text-base text-slate-700 leading-relaxed">inside conditions</p>
+<p class="text-base text-slate-700 leading-relaxed">inside nested functions</p>
+<p class="text-base text-slate-700 leading-relaxed">Correct:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function App() {
+const [name] = useState(&quot;React&quot;);
+return &lt;p&gt;{name}&lt;/p&gt;;
+}</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Multiple States in a Component</h3>
+<p class="text-base text-slate-700 leading-relaxed">A component can have more than one state variable.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [name, setName] = useState(&quot;Praneeth&quot;);
+const [age, setAge] = useState(21);
+const [isLoggedIn, setIsLoggedIn] = useState(false);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Each state is independent.
+Updating one state does not affect the others.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Handling Input Fields with State</h3>
+<p class="text-base text-slate-700 leading-relaxed">State is commonly used to store form input values.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [username, setUsername] = useState(&quot;&quot;);
+function handleChange(e) {
+setUsername(e.target.value);
+}
+&lt;input type=&quot;text&quot; value={username} onChange={handleChange} /&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This is called a controlled input, because React controls the input value through state.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">Below is a small example demonstrating:</p>
+<p class="text-base text-slate-700 leading-relaxed">useState</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state</p>
+<p class="text-base text-slate-700 leading-relaxed">Multiple state values</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling input fields</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: UserForm.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function UserForm() {
+const [name, setName] = useState(&quot;&quot;);
+const [age, setAge] = useState(0);
+const [count, setCount] = useState(0);
+function handleSubmit(e) {
+e.preventDefault();
+console.log(&quot;User:&quot;, name, age);
+}
+return (
+&lt;div&gt;
+&lt;h2&gt;Profile Form&lt;/h2&gt;
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+value={name}
+placeholder=&quot;Enter name&quot;
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;input
+type=&quot;number&quot;
+value={age}
+placeholder=&quot;Enter age&quot;
+onChange={(e) =&gt; setAge(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+&lt;h3&gt;Counter Example&lt;/h3&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev + 1)}&gt;Increase&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev - 1)}&gt;Decrease&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default UserForm;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">State creation with useState</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state safely</p>
+<p class="text-base text-slate-700 leading-relaxed">Managing multiple states</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled form inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Component re-rendering based on state changes</p>
+      </article>
+      <article id="unit-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 8</span>
+          <a href="/mern-stack/module-6/part6.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">6. useEffect Hook</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. What is a Side-Effect?</h3>
+<p class="text-base text-slate-700 leading-relaxed">A side-effect is any action in a component that affects something outside the component or needs to happen after the component renders.</p>
+<p class="text-base text-slate-700 leading-relaxed">Common examples of side-effects:</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetching data from an API</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating the page title</p>
+<p class="text-base text-slate-700 leading-relaxed">Setting timers (setTimeout, setInterval)</p>
+<p class="text-base text-slate-700 leading-relaxed">Subscribing/unsubscribing to events</p>
+<p class="text-base text-slate-700 leading-relaxed">Working with localStorage</p>
+<p class="text-base text-slate-700 leading-relaxed">React components must remain pure (they should only return UI).
+Side-effects must be placed inside useEffect.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. useEffect with Dependencies</h3>
+<p class="text-base text-slate-700 leading-relaxed">Basic syntax of useEffect:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+// side-effect code here
+}, [dependencies]);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The dependency array controls when the effect should run.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Dependency Cases:</h4>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Case 1: No dependency array</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+console.log(&quot;Runs on every render&quot;);
+});</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This runs:</p>
+<p class="text-base text-slate-700 leading-relaxed">After every render</p>
+<p class="text-base text-slate-700 leading-relaxed">After every state update</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Case 2: Empty dependency array []</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+console.log(&quot;Runs only once&quot;);
+}, []);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This runs:</p>
+<p class="text-base text-slate-700 leading-relaxed">Only once</p>
+<p class="text-base text-slate-700 leading-relaxed">When the component is mounted
+Commonly used for API calls.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Case 3: Dependencies present</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+console.log(&quot;Runs when value changes&quot;);
+}, [value]);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This runs:</p>
+<p class="text-base text-slate-700 leading-relaxed">When &quot;value&quot; changes
+Useful for re-fetching data or updating UI when a value updates.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. When does useEffect run?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React runs useEffect at specific times.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. On Mount (first render)</h4>
+<p class="text-base text-slate-700 leading-relaxed">When the component appears on the screen.
+Occurs if dependency array is empty.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. On Update (state or props change)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Occurs if:</p>
+<p class="text-base text-slate-700 leading-relaxed">No dependency array</p>
+<p class="text-base text-slate-700 leading-relaxed">Dependency array contains changed values</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+console.log(&quot;Runs when count changes&quot;);
+}, [count]);</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. On Unmount (cleanup phase)</h4>
+<p class="text-base text-slate-700 leading-relaxed">Cleanup happens when:</p>
+<p class="text-base text-slate-700 leading-relaxed">The component is removed</p>
+<p class="text-base text-slate-700 leading-relaxed">The effect is replaced by a new effect</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Cleanup Function (return)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Cleanup is used to remove or stop something created inside useEffect.</p>
+<p class="text-base text-slate-700 leading-relaxed">Common cleanup uses:</p>
+<p class="text-base text-slate-700 leading-relaxed">Clearing timers</p>
+<p class="text-base text-slate-700 leading-relaxed">Removing event listeners</p>
+<p class="text-base text-slate-700 leading-relaxed">Canceling API subscriptions</p>
+<p class="text-base text-slate-700 leading-relaxed">Syntax:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+console.log(&quot;Effect started&quot;);
+return () =&gt; {
+console.log(&quot;Cleanup runs before effect is re-run or component unmounts&quot;);
+};
+}, []);</pre></div>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example of cleanup with interval:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">useEffect(() =&gt; {
+const id = setInterval(() =&gt; {
+console.log(&quot;Running...&quot;);
+}, 1000);
+return () =&gt; clearInterval(id);
+}, []);</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example: Tracking a counter and updating the document title using useEffect on mount and update.</h4>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Counter.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState, useEffect } from &quot;react&quot;;
+function Counter() {
+const [count, setCount] = useState(0);
+const [name, setName] = useState(&quot;&quot;);
+// Runs only once (mount)
+useEffect(() =&gt; {
+console.log(&quot;Component mounted&quot;);
+}, []);
+// Runs when count changes
+useEffect(() =&gt; {
+document.title = `Count: ${count}`;
+}, [count]);
+// Cleanup example
+useEffect(() =&gt; {
+const timer = setInterval(() =&gt; {
+console.log(&quot;Interval running...&quot;);
+}, 2000);
+return () =&gt; {
+clearInterval(timer);
+console.log(&quot;Interval cleared&quot;);
+};
+}, []);
+return (
+&lt;div&gt;
+&lt;h2&gt;Counter Example&lt;/h2&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev + 1)}&gt;Increase&lt;/button&gt;
+&lt;h3&gt;Enter Name&lt;/h3&gt;
+&lt;input
+type=&quot;text&quot;
+value={name}
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;/div&gt;
+);
+}
+export default Counter;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Side-effects (console logs, document title, interval)</p>
+<p class="text-base text-slate-700 leading-relaxed">useEffect with empty dependency (mount)</p>
+<p class="text-base text-slate-700 leading-relaxed">useEffect with dependency (update)</p>
+<p class="text-base text-slate-700 leading-relaxed">Cleanup function to clear interval</p>
+      </article>
+      <article id="unit-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 8</span>
+          <a href="/mern-stack/module-6/part7.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">7. Handling Events &amp; Forms</h2>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. onClick, onChange, onSubmit</h3>
+<p class="text-base text-slate-700 leading-relaxed">React uses event handlers similar to JavaScript, but written in camelCase.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">onClick</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used for button clicks and actions.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increase&lt;/button&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">onChange</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used for detecting changes in input fields.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;input type=&quot;text&quot; onChange={(e) =&gt; setName(e.target.value)} /&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">onSubmit</h4>
+<p class="text-base text-slate-700 leading-relaxed">Used for form submission.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;form onSubmit={handleSubmit}&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">React prevents page reload during form submission, so you must use:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">e.preventDefault();</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Controlled Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">A controlled component is an input element whose value is controlled by React state.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [email, setEmail] = useState(&quot;&quot;);
+&lt;input
+type=&quot;email&quot;
+value={email}
+onChange={(e) =&gt; setEmail(e.target.value)}
+/&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Here:</p>
+<p class="text-base text-slate-700 leading-relaxed">The input displays the value from state.</p>
+<p class="text-base text-slate-700 leading-relaxed">Any user change updates the state.</p>
+<p class="text-base text-slate-700 leading-relaxed">This allows full control over form data.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Form Validation Basics</h3>
+<p class="text-base text-slate-700 leading-relaxed">Basic validation checks:</p>
+<p class="text-base text-slate-700 leading-relaxed">Required fields</p>
+<p class="text-base text-slate-700 leading-relaxed">Minimum length</p>
+<p class="text-base text-slate-700 leading-relaxed">Email format</p>
+<p class="text-base text-slate-700 leading-relaxed">Number ranges</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example (simple validation):</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function handleSubmit(e) {
+e.preventDefault();
+if (name.trim() === &quot;&quot;) {
+setError(&quot;Name is required&quot;);
+return;
+}
+console.log(&quot;Form submitted&quot;);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The goal is to prevent invalid data from being submitted.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Two-Way Binding Concept</h3>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding means:</p>
+<p class="text-base text-slate-700 leading-relaxed">Input value comes from react state</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating the input updates the state again</p>
+<p class="text-base text-slate-700 leading-relaxed">This happens automatically with controlled components.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const [name, setName] = useState(&quot;&quot;);
+&lt;input
+value={name}
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;p&gt;Name: {name}&lt;/p&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">The input updates the state, and the state updates the UI.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example demonstrates:</p>
+<p class="text-base text-slate-700 leading-relaxed">onClick</p>
+<p class="text-base text-slate-700 leading-relaxed">onChange</p>
+<p class="text-base text-slate-700 leading-relaxed">onSubmit</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Form validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: RegistrationForm.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function RegistrationForm() {
+const [username, setUsername] = useState(&quot;&quot;);
+const [age, setAge] = useState(&quot;&quot;);
+const [error, setError] = useState(&quot;&quot;);
+function handleSubmit(e) {
+e.preventDefault();
+if (username.trim() === &quot;&quot;) {
+setError(&quot;Username is required&quot;);
+return;
+}
+if (age &lt; 18) {
+setError(&quot;Age must be 18 or above&quot;);
+return;
+}
+setError(&quot;&quot;);
+console.log(&quot;Form submitted:&quot;, username, age);
+}
+return (
+&lt;div&gt;
+&lt;h2&gt;Registration Form&lt;/h2&gt;
+{error &amp;&amp; &lt;p style={{ color: &quot;red&quot; }}&gt;{error}&lt;/p&gt;}
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+value={username}
+placeholder=&quot;Enter username&quot;
+onChange={(e) =&gt; setUsername(e.target.value)}
+/&gt;
+&lt;input
+type=&quot;number&quot;
+value={age}
+placeholder=&quot;Enter age&quot;
+onChange={(e) =&gt; setAge(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;Typed Username: {username}&lt;/p&gt;
+&lt;p&gt;Typed Age: {age}&lt;/p&gt;
+&lt;button onClick={() =&gt; setUsername(&quot;&quot;)}&gt;
+Clear Username
+&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default RegistrationForm;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this example shows:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Handling events (onClick, onChange, onSubmit)</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Live state updates</p>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Displaying error messages</p>
+      </article>
+      <article id="unit-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold uppercase text-blue-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 8</span>
+          <a href="/mern-stack/module-6/part8.html" class="text-xs font-bold text-blue-700 hover:underline">Open Dedicated Page &rarr;</a>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">8. Project – Interactive Counter &amp; Form</h2>
+        <p class="text-base text-slate-700 leading-relaxed">This project combines two core React concepts:</p>
+<p class="text-base text-slate-700 leading-relaxed">Managing state for a counter</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling form inputs with validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Students will build both features inside React using function components and hooks.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Project Part A: Counter App (Increment / Decrement)</h3>
+<p class="text-base text-slate-700 leading-relaxed">This part teaches:</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating state</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling button click events</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: Counter.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function Counter() {
+const [count, setCount] = useState(0);
+return (
+&lt;div&gt;
+&lt;h2&gt;Counter App&lt;/h2&gt;
+&lt;p&gt;Count: {count}&lt;/p&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev + 1)}&gt;
+Increase
+&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(prev =&gt; prev - 1)}&gt;
+Decrease
+&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(0)}&gt;
+Reset
+&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default Counter;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Covered</h4>
+<p class="text-base text-slate-700 leading-relaxed">useState hook</p>
+<p class="text-base text-slate-700 leading-relaxed">Updating state safely with previous value</p>
+<p class="text-base text-slate-700 leading-relaxed">UI re-rendering</p>
+<p class="text-base text-slate-700 leading-relaxed">Event handling using onClick</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Project Part B: User Registration Form with Validation</h3>
+<p class="text-base text-slate-700 leading-relaxed">This part teaches:</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled components</p>
+<p class="text-base text-slate-700 leading-relaxed">Form submission handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: RegistrationForm.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function RegistrationForm() {
+const [name, setName] = useState(&quot;&quot;);
+const [email, setEmail] = useState(&quot;&quot;);
+const [error, setError] = useState(&quot;&quot;);
+function handleSubmit(e) {
+e.preventDefault();
+if (name.trim() === &quot;&quot;) {
+setError(&quot;Name is required&quot;);
+return;
+}
+if (!email.includes(&quot;@&quot;)) {
+setError(&quot;Enter a valid email&quot;);
+return;
+}
+setError(&quot;&quot;);
+console.log(&quot;Form submitted:&quot;, name, email);
+}
+return (
+&lt;div&gt;
+&lt;h2&gt;User Registration Form&lt;/h2&gt;
+{error &amp;&amp; &lt;p style={{ color: &quot;red&quot; }}&gt;{error}&lt;/p&gt;}
+&lt;form onSubmit={handleSubmit}&gt;
+&lt;input
+type=&quot;text&quot;
+placeholder=&quot;Enter name&quot;
+value={name}
+onChange={(e) =&gt; setName(e.target.value)}
+/&gt;
+&lt;input
+type=&quot;email&quot;
+placeholder=&quot;Enter email&quot;
+value={email}
+onChange={(e) =&gt; setEmail(e.target.value)}
+/&gt;
+&lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;Entered Name: {name}&lt;/p&gt;
+&lt;p&gt;Entered Email: {email}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default RegistrationForm;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Concepts Covered</h4>
+<p class="text-base text-slate-700 leading-relaxed">Controlled inputs (value + onChange)</p>
+<p class="text-base text-slate-700 leading-relaxed">Form validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Error handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Preventing page reload with e.preventDefault</p>
+<p class="text-base text-slate-700 leading-relaxed">Two-way binding</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Integrating Both Components in App.jsx</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">File: App.jsx</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Counter from &quot;./components/Counter&quot;;
+import RegistrationForm from &quot;./components/RegistrationForm&quot;;
+function App() {
+return (
+&lt;div&gt;
+&lt;Counter /&gt;
+&lt;hr /&gt;
+&lt;RegistrationForm /&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. What Students Learn in This Project</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this project, students gain practical experience with:</p>
+<p class="text-base text-slate-700 leading-relaxed">useState</p>
+<p class="text-base text-slate-700 leading-relaxed">Event handling (onClick, onChange, onSubmit)</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled form inputs</p>
+<p class="text-base text-slate-700 leading-relaxed">Simple validation</p>
+<p class="text-base text-slate-700 leading-relaxed">Component structuring</p>
+<p class="text-base text-slate-700 leading-relaxed">Combining multiple components into one project</p>
+      </article>
+  </main>
+  
+</body>
+</html>

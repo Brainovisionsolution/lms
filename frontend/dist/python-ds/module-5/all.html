@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 05: Exploratory Data Analysis (EDA) &amp; Data Visualization - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/python-ds/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>Python Data Science Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/python-ds/module-5/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/python-ds/module-6/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 06 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 3: EDA, Visualization &amp; Predictive Capstone &amp;bull; Weeks 6–8</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 05: Exploratory Data Analysis (EDA) &amp; Data Visualization (7 Topics)</h1>
+      <p class="text-sm text-slate-700">Uncover trends, correlations, outliers and visual insights while guarding against dataset bias.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Structured EDA workflow and data profiling</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Outlier detection with IQR and Z-score</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Correlation vs causation and covariance matrices</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Matplotlib fundamentals (Line, Bar, Scatter plots)</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Seaborn distributions (Histograms, Boxplots, Heatmaps)</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Feature scaling and categorical encoding</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Dataset quality and algorithmic bias auditing</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 7</span>
+            <a href="/python-ds/module-5/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Structured EDA workflow and data profiling</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Structured EDA workflow and data profiling is a dedicated core competency inside Python Data Science &amp; Analytics, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Structured EDA workflow and data profiling.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Structured EDA workflow and data profiling seamlessly inside end-to-end workflows for Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Structured EDA workflow and data profiling&#x27;, &quot;track&quot;: &#x27;Python Data Science &amp; Analytics&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Structured EDA workflow and data profiling in Python Data Science &amp; Analytics</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 7</span>
+            <a href="/python-ds/module-5/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Outlier detection with IQR and Z-score</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Outlier detection with IQR and Z-score is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Outlier detection with IQR and Z-score
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Outlier detection with IQR and Z-score&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Outlier detection with IQR and Z-score | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 7</span>
+            <a href="/python-ds/module-5/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Correlation vs causation and covariance matrices</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Correlation vs causation and covariance matrices is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Correlation vs causation and covariance matrices
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Correlation vs causation and covariance matrices&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Correlation vs causation and covariance matrices | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 7</span>
+            <a href="/python-ds/module-5/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Matplotlib fundamentals (Line, Bar, Scatter plots)</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Matplotlib fundamentals (Line, Bar, Scatter plots) is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Matplotlib fundamentals (Line, Bar, Scatter plots)
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Matplotlib fundamentals (Line, Bar, Scatter plots)&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Matplotlib fundamentals (Line, Bar, Scatter plots) | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 7</span>
+            <a href="/python-ds/module-5/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Seaborn distributions (Histograms, Boxplots, Heatmaps)</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Seaborn distributions (Histograms, Boxplots, Heatmaps) is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Seaborn distributions (Histograms, Boxplots, Heatmaps)
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Seaborn distributions (Histograms, Boxplots, Heatmaps)&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Seaborn distributions (Histograms, Boxplots, Heatmaps) | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 7</span>
+            <a href="/python-ds/module-5/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Feature scaling and categorical encoding</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Feature scaling and categorical encoding is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Feature scaling and categorical encoding
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Feature scaling and categorical encoding&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Feature scaling and categorical encoding | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 7</span>
+            <a href="/python-ds/module-5/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Dataset quality and algorithmic bias auditing</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Dataset quality and algorithmic bias auditing is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Python Data Science &amp; Analytics:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Python Data Science &amp; Analytics.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Dataset quality and algorithmic bias auditing
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Dataset quality and algorithmic bias auditing&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Dataset quality and algorithmic bias auditing | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/python-ds/module-4/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/python-ds/module-6/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 06 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

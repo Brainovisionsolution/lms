@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 05: Deep Learning and Neural Network Architecture - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-5/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-6/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 06 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 2: Machine Learning, Deep Learning and NLP &amp;bull; Weeks 4–6</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 05: Deep Learning and Neural Network Architecture (21 Topics)</h1>
+      <p class="text-sm text-slate-700">Understand how neural networks process information and learn representations.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. Biological neurons vs artificial neurons</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Perceptrons</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Weights and biases</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Activation functions: Sigmoid, ReLU, Tanh and Softmax</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Artificial Neural Networks</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Forward propagation</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Loss calculation</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Backpropagation</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Gradient descent and optimizers</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Learning rate, epochs and batch size</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Multilayer perceptrons</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. Convolutional Neural Networks</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Convolution, filters and pooling</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Recurrent Neural Networks</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Vanishing and exploding gradients</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Long Short-Term Memory</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Gated Recurrent Units</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Autoencoders</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Introduction to GANs and diffusion models</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. PyTorch fundamentals</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Model training and evaluation</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 21</span>
+            <a href="/agentic-ai/module-5/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. Biological neurons vs artificial neurons</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Biological neurons vs artificial neurons explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Biological neurons vs artificial neurons&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Biological neurons vs artificial neurons -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 21</span>
+            <a href="/agentic-ai/module-5/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Perceptrons</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Perceptrons explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Perceptrons&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Perceptrons -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 21</span>
+            <a href="/agentic-ai/module-5/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Weights and biases</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Weights and biases is an essential mathematical and data-engineering building block that transforms raw measurements into clean, normalized numerical signals ready for analytics or machine learning.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Clean Input Guarantee:</strong> Machine learning and vector search fail silently if NaNs, scale skews, or wrong shapes sneak in.</li><li><strong>Vectorized Thinking:</strong> Express transformations cleanly across columns and matrices rather than fragile manual indexes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Applied daily during EDA, embedding normalization, and loss monitoring inside Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto"># Numerical check for: Weights and biases
+values = [12.0, 15.0, 18.0, 21.0, 24.0]
+mean_v = sum(values) / len(values)
+var_v = sum((x - mean_v) ** 2 for x in values) / len(values)
+norm_v = [round((x - mean_v) / (var_v ** 0.5), 3) for x in values]
+print(&#x27;Weights and biases&#x27;, &quot;| Mean:&quot;, mean_v, &quot;| Standardized:&quot;, norm_v)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Weights and biases | Mean: 18.0 | Standardized: [-1.414, -0.707, 0.0, 0.707, 1.414]</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 21</span>
+            <a href="/agentic-ai/module-5/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Activation functions: Sigmoid, ReLU, Tanh and Softmax</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Activation functions: Sigmoid, ReLU, Tanh and Softmax explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Activation functions: Sigmoid, ReLU, Tanh and Softmax&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Activation functions: Sigmoid, ReLU, Tanh and Softmax -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 21</span>
+            <a href="/agentic-ai/module-5/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Artificial Neural Networks</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Artificial Neural Networks explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Artificial Neural Networks&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Artificial Neural Networks -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 21</span>
+            <a href="/agentic-ai/module-5/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Forward propagation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Forward propagation explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Forward propagation&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Forward propagation -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 21</span>
+            <a href="/agentic-ai/module-5/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Loss calculation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Loss calculation is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Loss calculation.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Loss calculation seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Loss calculation&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Loss calculation in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 21</span>
+            <a href="/agentic-ai/module-5/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Backpropagation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Backpropagation explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Backpropagation&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Backpropagation -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 21</span>
+            <a href="/agentic-ai/module-5/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Gradient descent and optimizers</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Gradient descent and optimizers explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Gradient descent and optimizers&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Gradient descent and optimizers -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 21</span>
+            <a href="/agentic-ai/module-5/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Learning rate, epochs and batch size</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Learning rate, epochs and batch size explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Learning rate, epochs and batch size&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Learning rate, epochs and batch size -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 21</span>
+            <a href="/agentic-ai/module-5/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Multilayer perceptrons</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Multilayer perceptrons explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Multilayer perceptrons&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Multilayer perceptrons -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 21</span>
+            <a href="/agentic-ai/module-5/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. Convolutional Neural Networks</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Convolutional Neural Networks explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Convolutional Neural Networks&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Convolutional Neural Networks -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 21</span>
+            <a href="/agentic-ai/module-5/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Convolution, filters and pooling</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Convolution, filters and pooling explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Convolution, filters and pooling&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Convolution, filters and pooling -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 21</span>
+            <a href="/agentic-ai/module-5/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Recurrent Neural Networks</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Recurrent Neural Networks explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Recurrent Neural Networks&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Recurrent Neural Networks -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 21</span>
+            <a href="/agentic-ai/module-5/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Vanishing and exploding gradients</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Vanishing and exploding gradients explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Vanishing and exploding gradients&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Vanishing and exploding gradients -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 21</span>
+            <a href="/agentic-ai/module-5/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Long Short-Term Memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Long Short-Term Memory explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Long Short-Term Memory&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Long Short-Term Memory -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 21</span>
+            <a href="/agentic-ai/module-5/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Gated Recurrent Units</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Gated Recurrent Units explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Gated Recurrent Units&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Gated Recurrent Units -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 21</span>
+            <a href="/agentic-ai/module-5/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Autoencoders</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Autoencoders explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Autoencoders&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Autoencoders -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 21</span>
+            <a href="/agentic-ai/module-5/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Introduction to GANs and diffusion models</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Introduction to GANs and diffusion models explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;Introduction to GANs and diffusion models&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Introduction to GANs and diffusion models -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 21</span>
+            <a href="/agentic-ai/module-5/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. PyTorch fundamentals</h2>
+          <p class="text-base text-slate-700 leading-relaxed">PyTorch fundamentals explains how deep neural architectures stack weighted linear projections with non-linear activations and backpropagation to learn hierarchical representations directly from pixels, sound, or text.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Representation Learning:</strong> Early layers extract simple edges/tokens; deeper layers compose complex semantic concepts automatically.</li><li><strong>Gradient Flow:</strong> Activations (ReLU), skip connections, and optimizers (Adam) keep gradients flowing cleanly during backprop.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Powers vision encoders, sequence models, and the transformer blocks at the core of Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">import math
+def relu(z): return max(0.0, z)
+x = [1.5, -0.5]
+w = [0.8, 0.4]
+bias = -0.2
+z = sum(xi * wi for xi, wi in zip(x, w)) + bias
+print(&#x27;PyTorch fundamentals&#x27;, &quot;-&gt; Pre-act:&quot;, round(z, 2), &quot;| ReLU out:&quot;, round(relu(z), 2))</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> PyTorch fundamentals -&gt; Pre-act: 0.8 | ReLU out: 0.8</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 21</span>
+            <a href="/agentic-ai/module-5/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Model training and evaluation</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Model training and evaluation converts experimental AI demos into trustworthy, auditable systems by catching non-deterministic regressions, red-teaming attacks, and data leakage before users ever encounter them.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Measure What Matters:</strong> Track task trajectory success, faithfulness, p95 latency, and cost per resolved ticket.</li><li><strong>Defense in Depth:</strong> Combine input/output guardrails, PII scrubbing, least-privilege RBAC, and audit trails.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Mandatory verification gate before shipping production agents to real colleges or enterprises.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">eval_record = {&quot;check&quot;: &#x27;Model training and evaluation&#x27;, &quot;passed&quot;: True, &quot;p95_ms&quot;: 420, &quot;pii_detected&quot;: False}
+assert eval_record[&quot;passed&quot;] and not eval_record[&quot;pii_detected&quot;]
+print(&quot;Verified production gate:&quot;, eval_record)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Verified production gate: {&#x27;check&#x27;: &#x27;Model training and evaluation&#x27;, &#x27;passed&#x27;: True, &#x27;p95_ms&#x27;: 420, &#x27;pii_detected&#x27;: False}</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-4/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-6/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 06 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

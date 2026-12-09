@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 6 - Custom Hooks | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 6 &bull; Custom Hooks</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part5.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 5</a>
+        <a href="/mern-stack/module-7/part7.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 7 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 6</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 6 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 67%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 6 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Custom Hooks</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Why Custom Hooks?</h3>
+<p class="text-base text-slate-700 leading-relaxed">React provides built-in hooks like useState, useEffect, and useContext.
+However, sometimes multiple components need the same logic.</p>
+<p class="text-base text-slate-700 leading-relaxed">For example:</p>
+<p class="text-base text-slate-700 leading-relaxed">Fetching data from APIs</p>
+<p class="text-base text-slate-700 leading-relaxed">Form handling</p>
+<p class="text-base text-slate-700 leading-relaxed">Toggling values</p>
+<p class="text-base text-slate-700 leading-relaxed">Managing timers</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling localStorage</p>
+<p class="text-base text-slate-700 leading-relaxed">If this logic is repeated inside many components, the code becomes:</p>
+<p class="text-base text-slate-700 leading-relaxed">Hard to maintain</p>
+<p class="text-base text-slate-700 leading-relaxed">Hard to test</p>
+<p class="text-base text-slate-700 leading-relaxed">Repetitive</p>
+<p class="text-base text-slate-700 leading-relaxed">Custom hooks solve this problem by allowing you to extract reusable logic into a separate function.</p>
+<p class="text-base text-slate-700 leading-relaxed">A custom hook:</p>
+<p class="text-base text-slate-700 leading-relaxed">Is a JavaScript function</p>
+<p class="text-base text-slate-700 leading-relaxed">Starts with the word “use”</p>
+<p class="text-base text-slate-700 leading-relaxed">Uses built-in React hooks inside it</p>
+<p class="text-base text-slate-700 leading-relaxed">Returns values or functions to components</p>
+<p class="text-base text-slate-700 leading-relaxed">Helps reuse stateful logic across components</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Creating Your Own Hooks</h3>
+<p class="text-base text-slate-700 leading-relaxed">A custom hook must:</p>
+<p class="text-base text-slate-700 leading-relaxed">Start with the name useSomething</p>
+<p class="text-base text-slate-700 leading-relaxed">Return data, state, or functions</p>
+<p class="text-base text-slate-700 leading-relaxed">Use React hooks inside its body (useState, useEffect, etc.)</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Simple Example: A toggle hook</h4>
+<p class="text-base text-slate-700 leading-relaxed">useToggle.js</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState } from &quot;react&quot;;
+function useToggle(initialValue = false) {
+const [value, setValue] = useState(initialValue);
+function toggle() {
+setValue(prev =&gt; !prev);
+}
+return [value, toggle];
+}
+export default useToggle;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Now this logic can be reused in any component.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Reusing Logic Between Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">Custom hooks help share logic without repeating code.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using the toggle hook in two different components:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Component A:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useToggle from &quot;./useToggle&quot;;
+function Menu() {
+const [open, toggleOpen] = useToggle(false);
+return (
+&lt;div&gt;
+&lt;button onClick={toggleOpen}&gt;Toggle Menu&lt;/button&gt;
+{open &amp;&amp; &lt;p&gt;Menu is open&lt;/p&gt;}
+&lt;/div&gt;
+);
+}
+export default Menu;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Component B:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useToggle from &quot;./useToggle&quot;;
+function FAQItem() {
+const [expanded, toggleExpand] = useToggle(false);
+return (
+&lt;div&gt;
+&lt;button onClick={toggleExpand}&gt;Show Answer&lt;/button&gt;
+{expanded &amp;&amp; &lt;p&gt;This is the answer.&lt;/p&gt;}
+&lt;/div&gt;
+);
+}
+export default FAQItem;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Both components reuse the exact same toggle logic without duplicating it.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example: Custom Hook for Fetching API Data</h3>
+<p class="text-base text-slate-700 leading-relaxed">This example shows how a custom hook can be used to reuse data fetching logic across multiple pages.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. useFetch.js (custom hook)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useState, useEffect } from &quot;react&quot;;
+function useFetch(url) {
+const [data, setData] = useState(null);
+const [loading, setLoading] = useState(true);
+useEffect(() =&gt; {
+setLoading(true);
+fetch(url)
+.then(res =&gt; res.json())
+.then(result =&gt; {
+setData(result);
+setLoading(false);
+});
+}, [url]);
+return { data, loading };
+}
+export default useFetch;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Posts.jsx (using the custom hook)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useFetch from &quot;../hooks/useFetch&quot;;
+function Posts() {
+const { data: posts, loading } = useFetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;);
+if (loading) return &lt;p&gt;Loading posts...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Posts&lt;/h2&gt;
+{posts.slice(0, 5).map(post =&gt; (
+&lt;p key={post.id}&gt;{post.title}&lt;/p&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Posts;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. Users.jsx (reusing the same hook)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import useFetch from &quot;../hooks/useFetch&quot;;
+function Users() {
+const { data: users, loading } = useFetch(&quot;https://jsonplaceholder.typicode.com/users&quot;);
+if (loading) return &lt;p&gt;Loading users...&lt;/p&gt;;
+return (
+&lt;div&gt;
+&lt;h2&gt;Users&lt;/h2&gt;
+{users.map(user =&gt; (
+&lt;p key={user.id}&gt;{user.name}&lt;/p&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default Users;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this unit, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">Why custom hooks are necessary</p>
+<p class="text-base text-slate-700 leading-relaxed">How to extract reusable logic</p>
+<p class="text-base text-slate-700 leading-relaxed">How to create and export custom hooks</p>
+<p class="text-base text-slate-700 leading-relaxed">How to use custom hooks in multiple components</p>
+<p class="text-base text-slate-700 leading-relaxed">How to avoid duplicated code</p>
+<p class="text-base text-slate-700 leading-relaxed">How hooks improve scalability and maintainability</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part5.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 5</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part7.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 7 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 6
+  </footer>
+  
+</body>
+</html>

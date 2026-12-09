@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 06: Part 3 - Components | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 06: Part 3 &bull; Components</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-6/part2.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 2</a>
+        <a href="/mern-stack/module-6/part4.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 4 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 06</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 3</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 3 of 8</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 38%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 06 &bull; Unit 3 of 8</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Frontend Engineering (ReactJS Textbook Parts 1–2) &bull; Weeks 11–12</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Components</h1>
+      <p class="text-sm sm:text-base text-sky-100">React.js Foundations, JSX, Components &amp; Hooks</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 8 Units in Module 06</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-6/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to React</a><a href="/mern-stack/module-6/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. JSX &amp; Rendering</a><a href="/mern-stack/module-6/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">3. Components</a><a href="/mern-stack/module-6/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Basic React UI</a><a href="/mern-stack/module-6/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. useState Hook</a><a href="/mern-stack/module-6/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. useEffect Hook</a><a href="/mern-stack/module-6/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Handling Events &amp; Forms</a><a href="/mern-stack/module-6/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Interactive Counter &amp; Form</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Function Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">A component is a reusable piece of UI in React.
+Function components are the most common type of components used today.</p>
+<p class="text-base text-slate-700 leading-relaxed">A function component:</p>
+<p class="text-base text-slate-700 leading-relaxed">Is a JavaScript function</p>
+<p class="text-base text-slate-700 leading-relaxed">Returns JSX</p>
+<p class="text-base text-slate-700 leading-relaxed">Starts with a capital letter</p>
+<p class="text-base text-slate-700 leading-relaxed">Basic function component:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Welcome() {
+return &lt;h1&gt;Welcome to React&lt;/h1&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Components help break the UI into smaller, manageable parts.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. Props (Passing Data Between Components)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Props (short for &quot;properties&quot;) allow data to be passed from one component to another.</p>
+<p class="text-base text-slate-700 leading-relaxed">Props flow is always:
+Parent → Child</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Parent:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Welcome name=&quot;Praneeth&quot; /&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Child:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Welcome(props) {
+return &lt;h1&gt;Hello {props.name}&lt;/h1&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Props are read-only.
+A child component cannot modify the props it receives.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Default Props</h3>
+<p class="text-base text-slate-700 leading-relaxed">Default props are used when no value is provided by the parent.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Component with default prop:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Button({ label }) {
+return &lt;button&gt;{label}&lt;/button&gt;;
+}
+Button.defaultProps = {
+label: &quot;Click Here&quot;
+};</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">If parent calls:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Button /&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Output will be:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">Click Here</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Default props ensure the component always has a usable value.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">4. Reusable Components</h3>
+<p class="text-base text-slate-700 leading-relaxed">React components can be reused many times with different data.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Card Component:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Card({ title, description }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{title}&lt;/h3&gt;
+&lt;p&gt;{description}&lt;/p&gt;
+&lt;/div&gt;
+);
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Using it multiple times:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Card title=&quot;HTML&quot; description=&quot;Structure of the web&quot; /&gt;
+&lt;Card title=&quot;CSS&quot; description=&quot;Styling the web&quot; /&gt;
+&lt;Card title=&quot;JavaScript&quot; description=&quot;Programming the web&quot; /&gt;</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Reusable components reduce code repetition and maintain consistency.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">5. Component Communication (Parent → Child, Child → Parent)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. Parent to Child</h4>
+<p class="text-base text-slate-700 leading-relaxed">Parent sends data using props.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&lt;Profile name=&quot;Arun&quot; /&gt;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Child to Parent</h4>
+<p class="text-base text-slate-700 leading-relaxed">Child sends data back by calling a function provided by the parent.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Parent:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Parent() {
+function handleMessage(msg) {
+console.log(&quot;Message from child:&quot;, msg);
+}
+return &lt;Child sendMessage={handleMessage} /&gt;;
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Child:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function Child({ sendMessage }) {
+return (
+&lt;button onClick={() =&gt; sendMessage(&quot;Child clicked&quot;)}&gt;
+Send Message
+&lt;/button&gt;
+);
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This pattern is used for:</p>
+<p class="text-base text-slate-700 leading-relaxed">Handling form submissions</p>
+<p class="text-base text-slate-700 leading-relaxed">Button actions</p>
+<p class="text-base text-slate-700 leading-relaxed">State updates in parent components</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts (Function Component + Props + Default Props + Reusable Component + Communication)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── components/
+│     ├── UserCard.jsx
+│     └── UserList.jsx
+├── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserCard Component (Reusable + Props + Default Props)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function UserCard({ name, role }) {
+return (
+&lt;div&gt;
+&lt;h3&gt;{name}&lt;/h3&gt;
+&lt;p&gt;{role}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+UserCard.defaultProps = {
+role: &quot;Student&quot;
+};
+export default UserCard;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">UserList Component (Parent → Child communication)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import UserCard from &quot;./UserCard&quot;;
+function UserList() {
+const users = [
+{ name: &quot;Arjun&quot;, role: &quot;Developer&quot; },
+{ name: &quot;Meera&quot;, role: &quot;Designer&quot; },
+{ name: &quot;Sai&quot; } // default prop will be applied
+];
+return (
+&lt;div&gt;
+{users.map((user, index) =&gt; (
+&lt;UserCard
+key={index}
+name={user.name}
+role={user.role}
+/&gt;
+))}
+&lt;/div&gt;
+);
+}
+export default UserList;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">App Component (Child → Parent communication example)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import UserList from &quot;./components/UserList&quot;;
+function App() {
+function handleNotification(message) {
+console.log(&quot;Notification:&quot;, message);
+}
+return (
+&lt;div&gt;
+&lt;UserList /&gt;
+&lt;button onClick={() =&gt; handleNotification(&quot;Button clicked&quot;)}&gt;
+Notify Parent
+&lt;/button&gt;
+&lt;/div&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What this final example demonstrates:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Function components</p>
+<p class="text-base text-slate-700 leading-relaxed">Passing and receiving props</p>
+<p class="text-base text-slate-700 leading-relaxed">Default props</p>
+<p class="text-base text-slate-700 leading-relaxed">Mapping an array to create reusable components</p>
+<p class="text-base text-slate-700 leading-relaxed">Parent to child communication , Child to parent communication</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-6/part2.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 2</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-6/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 06 Master View</a>
+        <a href="/mern-stack/module-6/part4.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 4 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 06 Part 3
+  </footer>
+  
+</body>
+</html>

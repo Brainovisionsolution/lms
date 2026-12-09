@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 13: Agent Memory and Context Engineering - Complete Master View | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, p, li, a, span { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/agentic-ai/index.html" class="flex items-center gap-2 text-blue-700 font-extrabold text-sm hover:underline">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain rounded border border-sky-200 px-1" />
+        <span>AI Generalist Home</span>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/agentic-ai/module-13/part1.html" class="px-3 py-1.5 rounded-lg border border-slate-300 font-medium">Part 1 View</a>
+        <a href="/agentic-ai/module-14/part1.html" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">Next: Module 14 &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-6 space-y-3">
+      <div class="text-xs font-bold text-blue-700 uppercase">Phase 5: Memory, Knowledge and Agentic RAG &amp;bull; Weeks 13–15</div>
+      <h1 class="text-2xl font-extrabold text-slate-900">Module 13: Agent Memory and Context Engineering (24 Topics)</h1>
+      <p class="text-sm text-slate-700">Build agents that retain, retrieve and use relevant information across interactions.</p>
+      <div class="flex flex-wrap gap-1.5 pt-2"><a href="#topic-1" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">1. What is context engineering?</a><a href="#topic-2" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">2. Prompt engineering vs context engineering</a><a href="#topic-3" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">3. Context window management</a><a href="#topic-4" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">4. Working memory</a><a href="#topic-5" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">5. Short-term memory</a><a href="#topic-6" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">6. Long-term memory</a><a href="#topic-7" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">7. Episodic memory</a><a href="#topic-8" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">8. Semantic memory</a><a href="#topic-9" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">9. Procedural memory</a><a href="#topic-10" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">10. Conversation history</a><a href="#topic-11" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">11. Session-based memory</a><a href="#topic-12" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">12. User-specific memory</a><a href="#topic-13" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">13. Persistent memory</a><a href="#topic-14" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">14. Memory storage and retrieval</a><a href="#topic-15" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">15. Memory relevance scoring</a><a href="#topic-16" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">16. Memory summarization</a><a href="#topic-17" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">17. Context compression</a><a href="#topic-18" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">18. Context selection and prioritization</a><a href="#topic-19" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">19. Context pollution</a><a href="#topic-20" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">20. Lost-in-the-middle problem</a><a href="#topic-21" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">21. Memory expiration and forgetting strategies</a><a href="#topic-22" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">22. Knowledge graphs</a><a href="#topic-23" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">23. Redis, SQLite and MongoDB integration</a><a href="#topic-24" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 hover:border-blue-500 text-xs font-semibold text-blue-900">24. Memory privacy and access control</a></div>
+    </div>
+    
+        <article id="topic-1" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 1 of 24</span>
+            <a href="/agentic-ai/module-13/part1.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">1. What is context engineering?</h2>
+          <p class="text-base text-slate-700 leading-relaxed">What is context engineering? shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;What is context engineering?&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> What is context engineering? -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-2" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 2 of 24</span>
+            <a href="/agentic-ai/module-13/part2.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">2. Prompt engineering vs context engineering</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Prompt engineering vs context engineering shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Prompt engineering vs context engineering&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Prompt engineering vs context engineering -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-3" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 3 of 24</span>
+            <a href="/agentic-ai/module-13/part3.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">3. Context window management</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Context window management shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Context window management&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Context window management -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-4" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 4 of 24</span>
+            <a href="/agentic-ai/module-13/part4.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">4. Working memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Working memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Working memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Working memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-5" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 5 of 24</span>
+            <a href="/agentic-ai/module-13/part5.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">5. Short-term memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Short-term memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Short-term memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Short-term memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-6" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 6 of 24</span>
+            <a href="/agentic-ai/module-13/part6.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">6. Long-term memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Long-term memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Long-term memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Long-term memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-7" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 7 of 24</span>
+            <a href="/agentic-ai/module-13/part7.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">7. Episodic memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Episodic memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Episodic memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Episodic memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-8" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 8 of 24</span>
+            <a href="/agentic-ai/module-13/part8.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">8. Semantic memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Semantic memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Semantic memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Semantic memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-9" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 9 of 24</span>
+            <a href="/agentic-ai/module-13/part9.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">9. Procedural memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Procedural memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Procedural memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Procedural memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-10" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 10 of 24</span>
+            <a href="/agentic-ai/module-13/part10.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">10. Conversation history</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Conversation history shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Conversation history&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Conversation history -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-11" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 11 of 24</span>
+            <a href="/agentic-ai/module-13/part11.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">11. Session-based memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Session-based memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Session-based memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Session-based memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-12" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 12 of 24</span>
+            <a href="/agentic-ai/module-13/part12.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">12. User-specific memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">User-specific memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;User-specific memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> User-specific memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-13" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 13 of 24</span>
+            <a href="/agentic-ai/module-13/part13.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">13. Persistent memory</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Persistent memory shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Persistent memory&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Persistent memory -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-14" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 14 of 24</span>
+            <a href="/agentic-ai/module-13/part14.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">14. Memory storage and retrieval</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Memory storage and retrieval shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Memory storage and retrieval&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Memory storage and retrieval -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-15" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 15 of 24</span>
+            <a href="/agentic-ai/module-13/part15.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">15. Memory relevance scoring</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Memory relevance scoring shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Memory relevance scoring&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Memory relevance scoring -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-16" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 16 of 24</span>
+            <a href="/agentic-ai/module-13/part16.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">16. Memory summarization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Memory summarization shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Memory summarization&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Memory summarization -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-17" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 17 of 24</span>
+            <a href="/agentic-ai/module-13/part17.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">17. Context compression</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Context compression is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Context compression.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Context compression seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Context compression&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Context compression in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-18" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 18 of 24</span>
+            <a href="/agentic-ai/module-13/part18.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">18. Context selection and prioritization</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Context selection and prioritization is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Context selection and prioritization.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Context selection and prioritization seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Context selection and prioritization&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Context selection and prioritization in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-19" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 19 of 24</span>
+            <a href="/agentic-ai/module-13/part19.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">19. Context pollution</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Context pollution is a dedicated core competency inside Agentic AI &amp; Autonomous Workflows, taught here as a standalone module lesson with practical Python patterns and real-world architecture context.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Core Objective:</strong> Understand exact mechanics, trade-offs, and failure modes of Context pollution.</li><li><strong>Engineering Practice:</strong> Apply clean, readable, testable Python interfaces rather than fragile ad-hoc scripts.</li><li><strong>Production Integration:</strong> Connect Context pollution seamlessly inside end-to-end workflows for Agentic AI &amp; Autonomous Workflows.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">topic_spec = {&quot;topic&quot;: &#x27;Context pollution&#x27;, &quot;track&quot;: &#x27;Agentic AI &amp; Autonomous Workflows&#x27;, &quot;verified&quot;: True}
+print(&quot;Completed lesson check:&quot;, topic_spec[&quot;topic&quot;], &quot;in&quot;, topic_spec[&quot;track&quot;])</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Completed lesson check: Context pollution in Agentic AI &amp; Autonomous Workflows</div>
+          </div>
+        </article>
+        <article id="topic-20" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 20 of 24</span>
+            <a href="/agentic-ai/module-13/part20.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">20. Lost-in-the-middle problem</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Lost-in-the-middle problem shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Lost-in-the-middle problem&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Lost-in-the-middle problem -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-21" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 21 of 24</span>
+            <a href="/agentic-ai/module-13/part21.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">21. Memory expiration and forgetting strategies</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Memory expiration and forgetting strategies shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Memory expiration and forgetting strategies&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Memory expiration and forgetting strategies -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-22" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 22 of 24</span>
+            <a href="/agentic-ai/module-13/part22.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">22. Knowledge graphs</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Knowledge graphs shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Knowledge graphs&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Knowledge graphs -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+        <article id="topic-23" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 23 of 24</span>
+            <a href="/agentic-ai/module-13/part23.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">23. Redis, SQLite and MongoDB integration</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Redis, SQLite and MongoDB integration bridges LLM reasoning with real-world software actions—enforcing structured arguments, bounded execution budgets, error recovery, and clear approval boundaries.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Bounded Autonomy:</strong> Always pair loops with explicit max_steps, timeouts, and cost caps.</li><li><strong>Safe Execution:</strong> Validate tool JSON schemas strictly and require human checkpoints before destructive writes.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> At the core of building dependable, non-runaway Agentic AI &amp; Autonomous Workflows without blind trial-and-error.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">max_steps = 4
+for step in range(1, max_steps + 1):
+    done = (step == 2)
+    if done:
+        print(&#x27;Redis, SQLite and MongoDB integration&#x27;, f&quot;-&gt; Completed cleanly in {step} steps (under budget {max_steps}).&quot;)
+        break</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Redis, SQLite and MongoDB integration -&gt; Completed cleanly in 2 steps (under budget 4).</div>
+          </div>
+        </article>
+        <article id="topic-24" class="scroll-mt-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold uppercase text-brand-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Part 24 of 24</span>
+            <a href="/agentic-ai/module-13/part24.html" class="text-xs font-bold text-brand-700 hover:underline">Open Dedicated Page &rarr;</a>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">24. Memory privacy and access control</h2>
+          <p class="text-base text-slate-700 leading-relaxed">Memory privacy and access control shapes what information enters the LLM&#x27;s finite context window on each turn—balancing rich persistent history against noise, token limits, and the lost-in-the-middle effect.</p>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1"><li><strong>Curate, Don&#x27;t Dump:</strong> More tokens can hurt accuracy if stale chat clutter buries critical facts!</li><li><strong>Memory Types:</strong> Short-term buffer + Episodic past tasks + Semantic facts + Procedural rules.</li><li><strong>Agentic AI &amp; Autonomous Workflows:</strong> Stored persistently in Redis/SQLite/MongoDB so assistants remember users across sessions.</li></ul>
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <pre class="p-3.5 bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">window_budget = 3
+history = [&quot;turn1&quot;, &quot;turn2&quot;, &quot;turn3&quot;, &quot;turn4_latest&quot;]
+active_context = history[-window_budget:]
+print(&#x27;Memory privacy and access control&#x27;, &quot;-&gt; Pruned context:&quot;, active_context)</pre>
+            <div class="px-3.5 py-2 bg-slate-50 font-mono text-xs text-slate-700 border-t border-slate-200"><strong>Output:</strong> Memory privacy and access control -&gt; Pruned context: [&#x27;turn2&#x27;, &#x27;turn3&#x27;, &#x27;turn4_latest&#x27;]</div>
+          </div>
+        </article>
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 flex justify-between">
+      <a href="/agentic-ai/module-12/all.html" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">&larr; Previous Module</a>
+      <a href="/agentic-ai/module-14/part1.html" class="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">Next: Module 14 &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

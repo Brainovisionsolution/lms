@@ -22,13 +22,18 @@ router.get('/dashboard', async (req, res) => {
   try {
     const db = getPool();
     const [enrollments] = await db.query(
-      "SELECT * FROM enrollments WHERE user_id = ? AND status IN ('active', 'completed')",
+      'SELECT * FROM enrollments WHERE user_id = ?',
       [req.user.id]
     );
-    const enrolledIds = enrollments.map(e => e.program_id);
+    const activeEnrollments = enrollments.filter(
+      (e) => e.status === 'active' || e.status === 'completed'
+    );
+    const enrolledIds = activeEnrollments.map(e => e.program_id);
     const enrollmentMap = Object.fromEntries(enrollments.map(e => [e.program_id, e]));
 
-    const [allPrograms] = await db.query('SELECT * FROM programs ORDER BY sort_order ASC');
+    const [allPrograms] = await db.query(
+      'SELECT * FROM programs WHERE COALESCE(is_archived, 0) = 0 AND COALESCE(is_published, 1) = 1 ORDER BY sort_order ASC'
+    );
     const [allModules] = await db.query('SELECT * FROM program_modules ORDER BY sort_order ASC, id ASC');
     const modByProg = {};
     for (const m of allModules) {
@@ -46,6 +51,39 @@ router.get('/dashboard', async (req, res) => {
           progressPct: enr.progress_pct
         };
       });
+
+    // All courses in catalog: enrolled courses are unlocked, remaining courses are locked until Admin grants access
+    const availablePrograms = allPrograms.map(p => {
+      const enr = enrollmentMap[p.id];
+      const isEnrolled = enrolledIds.includes(p.id);
+      const formatted = formatProgram(p, modByProg[p.id] || []);
+      return {
+        ...formatted,
+        programUrl: isEnrolled ? formatted.programUrl : null,
+        isLocked: !isEnrolled,
+        isEnrolled,
+        progressPct: isEnrolled ? enr.progress_pct : 0,
+        accessStatus: isEnrolled
+          ? 'unlocked'
+          : enr?.status === 'requested'
+          ? 'requested'
+          : enr?.status === 'revoked'
+          ? 'revoked'
+          : 'locked',
+        requestedAt: enr?.granted_at || null,
+        modulesCount: (formatted.modules || []).length,
+        modules: isEnrolled
+          ? formatted.modules
+          : (formatted.modules || []).map(m => ({
+              id: m.id,
+              moduleNumber: m.moduleNumber,
+              title: m.title,
+              objective: m.objective,
+              status: 'locked',
+              url: null
+            }))
+      };
+    });
 
     // Quizzes belonging to enrolled programs (or all if admin preview)
     let quizzes = [];
@@ -116,10 +154,50 @@ router.get('/dashboard', async (req, res) => {
       }));
     }
 
-    res.json({ myPrograms, quizzes, assignments });
+    res.json({ myPrograms, availablePrograms, quizzes, assignments });
   } catch (err) {
     console.error('[Student Dashboard Error]', err);
     res.status(500).json({ error: 'Unable to load dashboard data.' });
+  }
+});
+
+// POST /api/student/courses/:programId/request-access — Request Admin unlock for a locked course
+router.post('/courses/:programId/request-access', async (req, res) => {
+  try {
+    const db = getPool();
+    const { programId } = req.params;
+    const [[prog]] = await db.query(
+      'SELECT id, short_name, title FROM programs WHERE id = ? AND COALESCE(is_archived, 0) = 0',
+      [programId]
+    );
+    if (!prog) return res.status(404).json({ error: 'Course not found.' });
+
+    const [existing] = await db.query(
+      'SELECT id, status FROM enrollments WHERE user_id = ? AND program_id = ?',
+      [req.user.id, programId]
+    );
+
+    if (existing.length > 0 && ['active', 'completed'].includes(existing[0].status)) {
+      return res.status(400).json({ error: 'You already have active access to this course.' });
+    }
+    if (existing.length > 0 && existing[0].status === 'requested') {
+      return res.json({ message: `Access request for ${prog.short_name} is already pending Admin approval.`, accessStatus: 'requested' });
+    }
+
+    await db.query(
+      `INSERT INTO enrollments (user_id, program_id, status, completed_modules_json, progress_pct)
+       VALUES (?, ?, 'requested', '[]', 0)
+       ON DUPLICATE KEY UPDATE status = 'requested', granted_at = NOW()`,
+      [req.user.id, programId]
+    );
+
+    res.json({
+      message: `Access requested for ${prog.short_name}. Only Admin can unlock this course for you.`,
+      accessStatus: 'requested'
+    });
+  } catch (err) {
+    console.error('[Course Access Request Error]', err);
+    res.status(500).json({ error: 'Failed to submit course access request.' });
   }
 });
 

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 02: Part 6 - Understanding Document Structure | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 02: Part 6 &bull; Understanding Document Structure</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-2/part5.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 5</a>
+        <a href="/mern-stack/module-2/part7.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 7 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 02</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 6</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 6 of 13</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 46%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 02 &bull; Unit 6 of 13</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 2: Database Engineering (MongoDB Textbook Parts 1–3) &bull; Weeks 3–4</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Understanding Document Structure</h1>
+      <p class="text-sm sm:text-base text-sky-100">MongoDB Foundations, Data &amp; CRUD</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 13 Units in Module 02</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-2/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Introduction to Databases</a><a href="/mern-stack/module-2/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. MongoDB Architecture Overview</a><a href="/mern-stack/module-2/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Installing &amp; Setting Up MongoDB</a><a href="/mern-stack/module-2/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Introduction to MongoDB Tools</a><a href="/mern-stack/module-2/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. MongoDB Data Types</a><a href="/mern-stack/module-2/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">6. Understanding Document Structure</a><a href="/mern-stack/module-2/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with Documents in Compass</a><a href="/mern-stack/module-2/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Create Your First MongoDB Database</a><a href="/mern-stack/module-2/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Create Operations</a><a href="/mern-stack/module-2/part10.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">10. Read Operations</a><a href="/mern-stack/module-2/part11.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">11. Update Operations</a><a href="/mern-stack/module-2/part12.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">12. Delete Operations</a><a href="/mern-stack/module-2/part13.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">13. Project – Student Records Management</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">MongoDB stores information in documents. Each document is made up of fields, values, nested structures, and arrays. This unit explains how MongoDB documents are organized and how data can be structured efficiently.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.1 Key–Value Pairs</h3>
+<p class="text-base text-slate-700 leading-relaxed">A MongoDB document is built using key–value pairs.
+The key represents the field name, and the value represents the data stored in that field.</p>
+<p class="text-base text-slate-700 leading-relaxed">Format:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">&quot;key&quot;: value</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Multiple key–value pairs form a complete document.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Rohan&quot;,
+&quot;age&quot;: 16,
+&quot;city&quot;: &quot;Hyderabad&quot;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">In this example:</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;name&quot; is the key and &quot;Rohan&quot; is the value</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;age&quot; is the key and 16 is the value</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;city&quot; is the key and &quot;Hyderabad&quot; is the value</p>
+<p class="text-base text-slate-700 leading-relaxed">Key–value pairs are the basic building blocks of all MongoDB documents.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.2 Nested Objects</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows storing another document inside a document.
+This is known as a nested object or embedded document.</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested objects help group related information together.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example:</strong></div>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;name&quot;: &quot;Aisha&quot;,
+&quot;contact&quot;: {
+&quot;email&quot;: &quot;aisha@example.com&quot;,
+&quot;phone&quot;: &quot;9876543210&quot;
+}
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Here:</p>
+<p class="text-base text-slate-700 leading-relaxed">&quot;contact&quot; is a key</p>
+<p class="text-base text-slate-700 leading-relaxed">The value is another document containing email and phone</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested objects help store structured data without needing separate tables as in SQL databases.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.3 Nested Arrays</h3>
+<p class="text-base text-slate-700 leading-relaxed">A nested array is an array that contains:</p>
+<p class="text-base text-slate-700 leading-relaxed">values</p>
+<p class="text-base text-slate-700 leading-relaxed">objects</p>
+<p class="text-base text-slate-700 leading-relaxed">or other arrays</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB supports all types of nested arrays, allowing flexible data representation.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Array of values</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;skills&quot;: [&quot;JavaScript&quot;, &quot;Python&quot;, &quot;MongoDB&quot;]
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Array of objects</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;students&quot;: [
+{ &quot;name&quot;: &quot;Arjun&quot;, &quot;marks&quot;: 88 },
+{ &quot;name&quot;: &quot;Riya&quot;, &quot;marks&quot;: 92 }
+]
+}</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Array inside an object inside another array</h4>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB allows any level of nesting if needed.</p>
+<p class="text-base text-slate-700 leading-relaxed">Nested arrays are especially useful for lists of items, comments, reviews, tags, and more.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">6.4 Document Size Limits</h3>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB sets a maximum size for each document to maintain performance and reliability.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Document Size Limit:</h4>
+<p class="text-base text-slate-700 leading-relaxed">16 MB per document</p>
+<p class="text-base text-slate-700 leading-relaxed">This limit ensures:</p>
+<p class="text-base text-slate-700 leading-relaxed">Efficient data retrieval</p>
+<p class="text-base text-slate-700 leading-relaxed">Stable performance</p>
+<p class="text-base text-slate-700 leading-relaxed">Proper indexing</p>
+<p class="text-base text-slate-700 leading-relaxed">Controlled memory usage</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">What This Means:</h4>
+<p class="text-base text-slate-700 leading-relaxed">A single MongoDB document cannot exceed 16 megabytes.
+If data grows beyond this limit, it should be stored as:</p>
+<p class="text-base text-slate-700 leading-relaxed">Multiple documents</p>
+<p class="text-base text-slate-700 leading-relaxed">Referenced documents</p>
+<p class="text-base text-slate-700 leading-relaxed">GridFS (for very large files)</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example Scenario:
+A user profile document should not store thousands of photos inside a single document.
+Instead, store photos separately and reference them as needed.</strong></div>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 2 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is a key–value pair in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Define a nested object and give an example.</p>
+<p class="text-base text-slate-700 leading-relaxed">What types of data can nested arrays contain?</p>
+<p class="text-base text-slate-700 leading-relaxed">What is the maximum document size in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">Why does MongoDB enforce a document size limit?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">Key–value pairs are used to build:
+a) Databases
+b) Documents
+c) Servers</p>
+<p class="text-base text-slate-700 leading-relaxed">A nested object is:
+a) A document inside an array
+b) A document inside another document
+c) A value inside a number</p>
+<p class="text-base text-slate-700 leading-relaxed">MongoDB’s maximum document size is:
+a) 5 MB
+b) 10 MB
+c) 16 MB</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Create a MongoDB document that includes all of the following:</p>
+<p class="text-base text-slate-700 leading-relaxed">At least two key–value pairs</p>
+<p class="text-base text-slate-700 leading-relaxed">One nested object</p>
+<p class="text-base text-slate-700 leading-relaxed">One nested array</p>
+<p class="text-base text-slate-700 leading-relaxed">Template:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">{
+&quot;title&quot;: &quot;&quot;,
+&quot;details&quot;: {
+&quot;author&quot;: &quot;&quot;,
+&quot;year&quot;:
+},
+&quot;tags&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;]
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Write your own version based on this structure.</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-2/part5.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 5</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-2/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 02 Master View</a>
+        <a href="/mern-stack/module-2/part7.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 7 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 02 Part 6
+  </footer>
+  
+</body>
+</html>

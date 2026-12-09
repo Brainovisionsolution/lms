@@ -5,213 +5,286 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/brainovision-logo.png" />
   <title>Generative AI and Large Language Models | Brainovision LMS</title>
-<script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
-              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
-            }
-          },
-          fontFamily: {
-            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
-            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
-          }
-        }
-      }
-    }
-  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html { font-size: 18px; }
-    body, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, button, input, select, .font-heading { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
-    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+    body, h1, h2, h3, p, li, a, span, button { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
   </style>
 </head>
-<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
-
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 group">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 py-0.5 border border-sky-200 shadow-sm" />
-        <div class="leading-tight">
-          <div class="text-sm font-semibold text-brand-700 uppercase tracking-wider">Brainovision LMS</div>
-          <div class="text-lg sm:text-xl font-heading font-bold text-slate-900">Generative AI Course</div>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/brainovision-logo.png" alt="Brainovision" class="h-10 w-auto object-contain bg-white rounded-lg px-1.5 border border-sky-200" />
+        <div>
+          <div class="text-xs font-bold text-blue-700 uppercase">Brainovision LMS</div>
+          <div class="text-base sm:text-lg font-bold text-slate-900">Gen AI &amp; LLMs</div>
         </div>
       </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#overview" class="hover:text-brand-700 transition-colors">Overview</a>
-        <a href="#modules" class="hover:text-brand-700 transition-colors">Modules</a>
-        <a href="/" class="hover:text-brand-700 transition-colors">Main LMS</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#modules" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shadow-sm">
-          <span>View Modules</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-        <button id="menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="/" class="text-slate-600 hover:text-blue-700 font-medium hidden sm:inline">Main LMS</a>
+        <a href="/gen-ai/module-1/part1.html" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Start Module 01 &rarr;</a>
       </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm">
-      <a href="#overview" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Overview</a>
-      <a href="#modules" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Modules</a>
-      <a href="/" class="block py-1.5 font-medium text-slate-700 hover:text-brand-700">Main LMS</a>
     </div>
   </header>
 
-  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-14">
-
-    <section id="overview" class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-700 rounded-3xl p-8 sm:p-12 text-white shadow-lg">
-      <div class="max-w-6xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-50 text-sm font-medium">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>10-Week Specialization &bull; AICTE Aligned</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight leading-tight">
-          Generative AI &amp; Large Language Models
-        </h1>
-
-        <p class="text-lg sm:text-xl text-sky-50 leading-relaxed max-w-5xl">
-          Build production LLM applications—covering transformers, prompt design, RAG pipelines, vector search, LoRA fine-tuning, and fast API serving.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-1 text-sm font-medium text-sky-50">
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">7 Core Modules</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">10 Weeks</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">3 Capstone Apps</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">Upcoming Cohort</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#modules" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-brand-50 text-blue-900 font-semibold text-sm transition-colors shadow-sm">
-            <span>Browse Modules</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-          <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-colors">
-            <span>Back to Main LMS</span>
-          </a>
-        </div>
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-10 flex-1 space-y-10">
+    <section class="bg-gradient-to-br from-sky-500 via-blue-600 to-blue-800 rounded-3xl p-8 sm:p-10 text-white shadow-lg space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+        11 Modules &bull; 234 Dedicated Topic Files &bull; 12 Weeks (120 Hours)
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Generative AI and Large Language Models</h1>
+      <p class="text-base sm:text-lg text-sky-50 max-w-5xl leading-relaxed">Structured Generative AI engineering track progressing sequentially from AI Foundations, Python, Math, ML, Deep Learning &amp; NLP through Transformers, LLM App Engineering, Small Language Models (Ollama/LoRA/QLoRA), Enterprise RAG, Evaluation &amp; GenAI Deployment.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/gen-ai/module-1/part1.html" class="px-6 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm shadow">Start Module 01: Part 1 &rarr;</a>
+        <a href="#modules" class="px-6 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-semibold text-sm">Browse All 11 Modules</a>
       </div>
     </section>
 
     <section id="modules" class="space-y-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900 tracking-tight">Course Modules</h2>
-        <p class="text-base text-slate-500 mt-1">7 practical modules covering LLM engineering from prompting to model serving.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+      <div class="flex flex-wrap gap-2"><button type="button" data-phase="all" onclick="selectPhase('all')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white">All (11)</button><button type="button" data-phase="1" onclick="selectPhase('1')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 1: AI</button><button type="button" data-phase="2" onclick="selectPhase('2')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 2: Machine Learning</button><button type="button" data-phase="3" onclick="selectPhase('3')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 3: Generative AI &amp; LLM Engineering</button><button type="button" data-phase="4" onclick="selectPhase('4')" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">Phase 4: RAG &amp; Multimodal GenAI Deployment</button></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 01</span>
-              <span class="text-slate-400 font-medium">Foundations</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 01 &bull; 15 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Transformers &amp; Attention Basics</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Understand how modern LLMs work under the hood using tokens, embeddings, and self-attention.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Introduction and Evolution of Artificial Intelligence</h3>
+            <p class="text-sm text-slate-600">Understand the history, capabilities, limitations and evolution of intelligent systems.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-1/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. What is intelligence?</a><a href="/gen-ai/module-1/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Human intelligence vs artificial intelligence</a><a href="/gen-ai/module-1/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. History and evolution of AI</a><a href="/gen-ai/module-1/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Symbolic AI and rule-based systems</a><a href="/gen-ai/module-1/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Expert systems and knowledge representation</a><a href="/gen-ai/module-1/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Artificial Narrow Intelligence, AGI and ASI</a><div class="text-xs font-bold text-blue-700 mt-1">+ 9 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Compare a rule-based chatbot, an LLM chatbot, a traditional automation system and an AI agent.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-1/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-1/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 15 Parts</a>
+          </div>
         </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 02</span>
-              <span class="text-slate-400 font-medium">Prompting</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 02 &bull; 21 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Prompt Engineering &amp; Reasoning</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Design reliable prompts, few-shot templates, and structured JSON outputs for real apps.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Python Programming for AI Engineering</h3>
+            <p class="text-sm text-slate-600">Learn the programming concepts required to develop AI applications without unnecessary theory.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-2/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Python environment setup</a><a href="/gen-ai/module-2/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Variables and data types</a><a href="/gen-ai/module-2/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Conditional statements and loops</a><a href="/gen-ai/module-2/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Lists, tuples, sets and dictionaries</a><a href="/gen-ai/module-2/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Functions and lambda functions</a><a href="/gen-ai/module-2/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. List and dictionary comprehensions</a><div class="text-xs font-bold text-blue-700 mt-1">+ 15 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a Python application that retrieves information from external APIs, validates responses and stores results in a database.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-2/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-2/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 21 Parts</a>
+          </div>
         </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="1" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 03</span>
-              <span class="text-slate-400 font-medium">RAG</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 03 &bull; 20 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 1</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">RAG Pipelines with LangChain</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Connect LLMs to private documents using LangChain and LlamaIndex workflows.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Mathematics, Statistics and Data Foundations</h3>
+            <p class="text-sm text-slate-600">Understand the mathematical concepts behind AI without requiring advanced mathematical expertise.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-3/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Scalars, vectors, matrices and tensors</a><a href="/gen-ai/module-3/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Matrix multiplication</a><a href="/gen-ai/module-3/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Dot product</a><a href="/gen-ai/module-3/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Vector magnitude and normalization</a><a href="/gen-ai/module-3/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Euclidean distance</a><a href="/gen-ai/module-3/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Cosine similarity</a><div class="text-xs font-bold text-blue-700 mt-1">+ 14 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a vector similarity engine using NumPy and analyze a real-world dataset.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-3/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-3/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 20 Parts</a>
+          </div>
         </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 04</span>
-              <span class="text-slate-400 font-medium">Vector Search</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 04 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Vector Databases &amp; Search</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Index embeddings and tune semantic retrieval across ChromaDB, Pinecone, and Qdrant.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Machine Learning Fundamentals</h3>
+            <p class="text-sm text-slate-600">Understand how machines learn patterns and make predictions from data.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-4/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Traditional programming vs machine learning</a><a href="/gen-ai/module-4/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Features, labels and datasets</a><a href="/gen-ai/module-4/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Supervised learning</a><a href="/gen-ai/module-4/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Unsupervised learning</a><a href="/gen-ai/module-4/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Semi-supervised learning</a><a href="/gen-ai/module-4/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Self-supervised learning</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Train, evaluate and save a customer churn prediction or spam detection model.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-4/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-4/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
+          </div>
         </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 05</span>
-              <span class="text-slate-400 font-medium">Fine-Tuning</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 05 &bull; 21 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Fine-Tuning with LoRA &amp; QLoRA</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Adapt open-source Llama models to custom domains using parameter-efficient tuning.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Deep Learning and Neural Network Architecture</h3>
+            <p class="text-sm text-slate-600">Understand how neural networks process information and learn representations.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-5/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Biological neurons vs artificial neurons</a><a href="/gen-ai/module-5/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Perceptrons</a><a href="/gen-ai/module-5/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Weights and biases</a><a href="/gen-ai/module-5/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Activation functions: Sigmoid, ReLU, Tanh and Softmax</a><a href="/gen-ai/module-5/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Artificial Neural Networks</a><a href="/gen-ai/module-5/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Forward propagation</a><div class="text-xs font-bold text-blue-700 mt-1">+ 15 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Implement a simple neural network from scratch and train an image classification model using PyTorch.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-5/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-5/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 21 Parts</a>
+          </div>
         </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="2" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 06</span>
-              <span class="text-slate-400 font-medium">Multimodal</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 06 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 2</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Vision &amp; Audio AI Models</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Build applications that understand images, documents, and speech alongside text.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Natural Language Processing and Embeddings</h3>
+            <p class="text-sm text-slate-600">Understand how computers represent, process and interpret human language.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-6/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to NLP</a><a href="/gen-ai/module-6/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Text cleaning and normalization</a><a href="/gen-ai/module-6/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Tokenization</a><a href="/gen-ai/module-6/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Stop words</a><a href="/gen-ai/module-6/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Stemming and lemmatization</a><a href="/gen-ai/module-6/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Bag of Words</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a semantic search application and a basic next-word prediction model.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-6/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-6/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
+          </div>
         </article>
-
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-brand-300 hover:shadow-md transition-all">
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">Module 07</span>
-              <span class="text-slate-400 font-medium">Deployment</span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 07 &bull; 22 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
             </div>
-            <h3 class="text-base font-heading font-bold text-slate-900 leading-snug">Evaluation, Guardrails &amp; Serving</h3>
-            <p class="text-base text-slate-600 leading-relaxed">Evaluate answer quality, add safety checks, and serve models with vLLM and FastAPI.</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Transformers and Large Language Models</h3>
+            <p class="text-sm text-slate-600">Understand the architecture behind modern language models.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-7/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Evolution from RNNs to transformers</a><a href="/gen-ai/module-7/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Attention mechanism</a><a href="/gen-ai/module-7/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Query, Key and Value</a><a href="/gen-ai/module-7/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Scaled dot-product attention</a><a href="/gen-ai/module-7/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Self-attention</a><a href="/gen-ai/module-7/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Multi-head attention</a><div class="text-xs font-bold text-blue-700 mt-1">+ 16 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Implement a simplified attention mechanism and train a tiny character-level transformer.
+            </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 text-sm text-slate-400 font-medium">Course Preview</div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-7/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-7/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 22 Parts</a>
+          </div>
+        </article>
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 08 &bull; 25 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">LLM Application Development and Prompt Engineering</h3>
+            <p class="text-sm text-slate-600">Build reliable applications using commercial and open-weight language models.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-8/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Foundation models and model providers</a><a href="/gen-ai/module-8/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Proprietary vs open-weight models</a><a href="/gen-ai/module-8/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Gemini API</a><a href="/gen-ai/module-8/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. OpenRouter API</a><a href="/gen-ai/module-8/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. OpenAI-compatible APIs</a><a href="/gen-ai/module-8/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Hugging Face ecosystem</a><div class="text-xs font-bold text-blue-700 mt-1">+ 19 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a multi-model AI assistant with structured responses, streaming, token tracking and fallback mechanisms.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-8/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-8/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 25 Parts</a>
+          </div>
+        </article>
+        <article data-phase="3" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 09 &bull; 20 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 3</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Small Language Models, Fine-Tuning and Local AI</h3>
+            <p class="text-sm text-slate-600">Understand how to customize, optimize and run language models independently.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-9/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Large Language Models vs Small Language Models</a><a href="/gen-ai/module-9/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Model parameter sizes</a><a href="/gen-ai/module-9/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Model selection criteria</a><a href="/gen-ai/module-9/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Hugging Face Transformers</a><a href="/gen-ai/module-9/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Model weights and checkpoints</a><a href="/gen-ai/module-9/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Local model inference</a><div class="text-xs font-bold text-blue-700 mt-1">+ 14 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Run an open-weight SLM locally and fine-tune a small model using a domain-specific dataset.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-9/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-9/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 20 Parts</a>
+          </div>
+        </article>
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 10 &bull; 27 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 4</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Retrieval-Augmented Generation and Knowledge Engineering</h3>
+            <p class="text-sm text-slate-600">Connect AI systems to external, private and domain-specific knowledge.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-10/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to RAG</a><a href="/gen-ai/module-10/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Parametric vs external knowledge</a><a href="/gen-ai/module-10/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. RAG vs fine-tuning</a><a href="/gen-ai/module-10/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Document ingestion</a><a href="/gen-ai/module-10/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. PDF, Word, CSV, HTML and JSON processing</a><a href="/gen-ai/module-10/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Document parsing and OCR fundamentals</a><div class="text-xs font-bold text-blue-700 mt-1">+ 21 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a college knowledge assistant capable of answering questions from institutional documents with source citations.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-10/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-10/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 27 Parts</a>
+          </div>
+        </article>
+        <article data-phase="4" class="module-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 hover:shadow-md transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-blue-800 bg-sky-100 px-2.5 py-0.5 rounded-md">Module 11 &bull; 19 Parts</span>
+              <span class="text-slate-500 font-semibold">Phase 4</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Multimodal AI and Applied Intelligent Systems</h3>
+            <p class="text-sm text-slate-600">Expand AI applications beyond text-based interaction.</p>
+            <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5 space-y-1">
+              <a href="/gen-ai/module-11/part1.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 1. Introduction to multimodal AI</a><a href="/gen-ai/module-11/part2.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 2. Text-to-image generation</a><a href="/gen-ai/module-11/part3.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 3. Image-to-text understanding</a><a href="/gen-ai/module-11/part4.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 4. Vision-Language Models</a><a href="/gen-ai/module-11/part5.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 5. Image classification and object detection</a><a href="/gen-ai/module-11/part6.html" class="block truncate text-xs text-slate-700 hover:text-blue-700">&bull; 6. Document intelligence</a><div class="text-xs font-bold text-blue-700 mt-1">+ 13 more dedicated topic parts</div>
+            </div>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5">
+              <strong>Practical:</strong> Build a multimodal voice assistant that accepts speech, text, images and documents and uses tools to complete tasks.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+            <a href="/gen-ai/module-11/part1.html" class="font-semibold text-blue-700 hover:text-blue-900">Start Part 1 &rarr;</a>
+            <a href="/gen-ai/module-11/all.html" class="text-slate-500 hover:text-slate-800 font-medium">All 19 Parts</a>
+          </div>
         </article>
       </div>
     </section>
-
   </main>
 
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="w-full px-4 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-      <div class="flex items-center gap-2.5">
-        <img src="/brainovision-logo.png" alt="Brainovision Solutions" class="h-7 w-auto object-contain bg-white rounded px-1 py-0.5 border border-sky-200" />
-        <span>Brainovision Solutions India Pvt. Ltd. &bull; Generative AI &amp; LLMs</span>
-      </div>
-      <a href="/" class="hover:text-brand-700 font-medium">Back to Main LMS</a>
-    </div>
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
+    Brainovision Solutions India Pvt. Ltd. &bull; Generative AI and Large Language Models
   </footer>
 
   <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    function selectPhase(phase) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b.dataset.phase === String(phase);
+        b.className = active
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50';
+      });
+      document.querySelectorAll('.module-card').forEach(c => {
+        c.classList.toggle('hidden', String(phase) !== 'all' && c.dataset.phase !== String(phase));
+      });
+    }
   </script>
 </body>
 </html>

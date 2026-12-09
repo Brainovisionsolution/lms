@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 03: Part 4 - Working with Projections | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 03: Part 4 &bull; Working with Projections</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-3/part3.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 3</a>
+        <a href="/mern-stack/module-3/part5.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 5 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 03</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 4</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 4 of 26</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 15%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 03 &bull; Unit 4 of 26</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 2: Database Mastery (MongoDB Textbook Parts 4–9) &bull; Weeks 5–6</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Working with Projections</h1>
+      <p class="text-sm sm:text-base text-sky-100">MongoDB Querying, Indexing, Aggregation &amp; Atlas Cloud</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 26 Units in Module 03</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-3/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. Advanced Query Operators</a><a href="/mern-stack/module-3/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Array Query Operators</a><a href="/mern-stack/module-3/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">3. Sorting &amp; Pagination</a><a href="/mern-stack/module-3/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">4. Working with Projections</a><a href="/mern-stack/module-3/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Understanding Indexes</a><a href="/mern-stack/module-3/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Types of Indexes</a><a href="/mern-stack/module-3/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Performance Tools</a><a href="/mern-stack/module-3/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Indexing Best Practices</a><a href="/mern-stack/module-3/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Introduction to Aggregation</a><a href="/mern-stack/module-3/part10.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">10. Core Aggregation Stages</a><a href="/mern-stack/module-3/part11.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">11. Intermediate Aggregation Stages</a><a href="/mern-stack/module-3/part12.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">12. Project – Analytics Dashboard</a><a href="/mern-stack/module-3/part13.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">13. Schema Design Basics</a><a href="/mern-stack/module-3/part14.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">14. Relationship Types</a><a href="/mern-stack/module-3/part15.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">15. Real System Modeling</a><a href="/mern-stack/module-3/part16.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">16. Project – E-Commerce Data Model</a><a href="/mern-stack/module-3/part17.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">17. Setting Up MongoDB Atlas</a><a href="/mern-stack/module-3/part18.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">18. Managing Data in Atlas</a><a href="/mern-stack/module-3/part19.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">19. Security &amp; Access</a><a href="/mern-stack/module-3/part20.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">20. Monitoring &amp; Backups</a><a href="/mern-stack/module-3/part21.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">21. Project – Deploy Your Database on Atlas</a><a href="/mern-stack/module-3/part22.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">22. Movie &amp; OTT Database Project</a><a href="/mern-stack/module-3/part23.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">23. Gaming Leaderboard &amp; Player Stats Project</a><a href="/mern-stack/module-3/part24.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">24. Anime &amp; Cartoon Universe Data Modeling Project</a><a href="/mern-stack/module-3/part25.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">25. Social Media Mini-Database Project</a><a href="/mern-stack/module-3/part26.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">26. Sports Stats &amp; Match Analytics Project</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <p class="text-base text-slate-700 leading-relaxed">Projections in MongoDB are used to control which fields appear in the output of a query.
+They allow the inclusion or exclusion of specific fields, helping reduce unnecessary data transfer and improving query readability.
+This unit covers how projections are used and how they can be combined with conditions.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">17.1 Including and Excluding Fields</h3>
+<p class="text-base text-slate-700 leading-relaxed">A projection is specified as the second argument to the find() method.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Rules:</h4>
+<p class="text-base text-slate-700 leading-relaxed">Use 1 to include a field</p>
+<p class="text-base text-slate-700 leading-relaxed">Use 0 to exclude a field</p>
+<p class="text-base text-slate-700 leading-relaxed">You cannot mix inclusion and exclusion except when excluding _id</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">A. Including Fields</h4>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Include name and marks only</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;name&quot;: 1, &quot;marks&quot;: 1 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Include department only</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find({}, { &quot;department&quot;: 1 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns documents with only the specified fields plus _id.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">B. Excluding Fields</h4>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Exclude age</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;age&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Exclude _id field</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;_id&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Exclude multiple fields</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;age&quot;: 0, &quot;department&quot;: 0 }
+)</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This returns all other fields except those excluded.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">17.2 Projection with Conditions</h3>
+<p class="text-base text-slate-700 leading-relaxed">A projection can be combined with filters to retrieve only the required fields from matching documents.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 1: Find CSE students but include only name and marks</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{ &quot;department&quot;: &quot;CSE&quot; },
+{ &quot;name&quot;: 1, &quot;marks&quot;: 1, &quot;_id&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 2: Students with marks above 80, include only their names</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{ &quot;marks&quot;: { &quot;$gt&quot;: 80 } },
+{ &quot;name&quot;: 1, &quot;_id&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 3: Find active students and exclude age</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{ &quot;active&quot;: true },
+{ &quot;age&quot;: 0 }
+)</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example 4: Combine sorting and projection</h4>
+<p class="text-base text-slate-700 leading-relaxed">List top scoring students but show only name and marks:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">db.students.find(
+{},
+{ &quot;name&quot;: 1, &quot;marks&quot;: 1 }
+).sort({ &quot;marks&quot;: -1 })</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Projections help create clean, minimal result sets that are suitable for dashboards, reports, and APIs.</p>
+<div class="mt-6 pt-4 border-t-2 border-sky-200"><h3 class="text-lg font-extrabold text-blue-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 inline-block">Unit 4 – Mini Assessment</h3></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">A. Short Answer Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">What is the purpose of projections in MongoDB?</p>
+<p class="text-base text-slate-700 leading-relaxed">How do you include a field in a projection?</p>
+<p class="text-base text-slate-700 leading-relaxed">What special rule applies when mixing inclusion and exclusion?</p>
+<p class="text-base text-slate-700 leading-relaxed">Write a query that finds students with marks greater than 70 and returns only their names.</p>
+<p class="text-base text-slate-700 leading-relaxed">How do projections improve query efficiency?</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">B. Multiple Choice Questions</h3>
+<p class="text-base text-slate-700 leading-relaxed">To exclude a field, use the value:
+a) 1
+b) -1
+c) 0</p>
+<p class="text-base text-slate-700 leading-relaxed">Projections are specified in the:
+a) filter section
+b) second argument of find()
+c) database name</p>
+<p class="text-base text-slate-700 leading-relaxed">To include only name and department fields, you write:
+a) { &quot;name&quot;: 0, &quot;department&quot;: 0 }
+b) { &quot;name&quot;: 1, &quot;department&quot;: 1 }
+c) { &quot;name&quot;: 2, &quot;department&quot;: 2 }</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">C. Practical Task</h3>
+<p class="text-base text-slate-700 leading-relaxed">Write a query to retrieve only the names and departments of all students.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve documents where age is less than 18 and exclude the _id field.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve students from the ECE department and return only name, marks, and active.</p>
+<p class="text-base text-slate-700 leading-relaxed">Retrieve all documents, exclude the age field, and sort by marks in descending order.</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-3/part3.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 3</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-3/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 03 Master View</a>
+        <a href="/mern-stack/module-3/part5.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 5 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 03 Part 4
+  </footer>
+  
+</body>
+</html>

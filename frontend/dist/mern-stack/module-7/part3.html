@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/brainovision-logo.png" />
+  <title>Module 07: Part 3 - State Management Basics | Brainovision LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+              500: '#0ea5e9', 600: '#0284c7', 700: '#2563eb', 800: '#1d4ed8', 900: '#0369a1', 950: '#0284c7'
+            }
+          },
+          fontFamily: {
+            sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            body: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+            heading: ['Cambria', 'Georgia', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 18px; }
+    body, h1, h2, h3, h4, h5, p, li, td, th, a, span, button, input { font-family: 'Cambria', Georgia, 'Times New Roman', serif; }
+    code, pre, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/70 via-white to-blue-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/mern-stack/index.html" class="flex items-center gap-2 text-brand-700 font-extrabold text-sm hover:underline flex-shrink-0">
+          <img src="/brainovision-logo.png" alt="Brainovision" class="h-8 w-auto object-contain bg-white rounded px-1.5 border border-sky-200" />
+          <span class="hidden sm:inline">MERN Stack Home</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-sm font-semibold text-slate-600 truncate">Module 07: Part 3 &bull; State Management Basics</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm flex-shrink-0">
+        <a href="/mern-stack/module-7/part2.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">Prev: Part 2</a>
+        <a href="/mern-stack/module-7/part4.html" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm">Next: Part 4 &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-brand-50 border-b border-brand-100 py-2.5 px-4">
+    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+      <div class="flex items-center gap-2 text-slate-600">
+        <a href="/" class="hover:text-brand-700">LMS</a><span>/</span>
+        <a href="/mern-stack/index.html" class="hover:text-brand-700">MERN Stack</a><span>/</span>
+        <span>Module 07</span><span>/</span>
+        <span class="text-brand-800 font-bold">Part 3</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500">
+        <span class="font-semibold text-brand-700">Part 3 of 9</span>
+        <span class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden inline-block">
+          <span class="block h-full bg-brand-600" style="width: 33%;"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full px-4 sm:px-8 lg:px-12 py-8 flex-1 space-y-6">
+    <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-blue-700 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-white uppercase tracking-widest">Module 07 &bull; Unit 3 of 9</span>
+        <span class="text-xs sm:text-sm text-sky-100 font-semibold">Phase 4: Full-Stack Integration (ReactJS Textbook Parts 3–5) &bull; Weeks 13–14</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">State Management Basics</h1>
+      <p class="text-sm sm:text-base text-sky-100">React Router, API Integration, Context &amp; Portfolio Capstone</p>
+    </div>
+
+    <details class="bg-sky-50/70 rounded-2xl border border-sky-200 p-4">
+      <summary class="text-sm font-bold text-blue-900 cursor-pointer">Browse All 9 Units in Module 07</summary>
+      <div class="flex flex-wrap gap-1.5 mt-3"><a href="/mern-stack/module-7/part1.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">1. React Router</a><a href="/mern-stack/module-7/part2.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">2. Fetching Data from APIs</a><a href="/mern-stack/module-7/part3.html" class="px-2.5 py-1 rounded-full border text-xs bg-brand-600 text-white border-brand-600 font-bold">3. State Management Basics</a><a href="/mern-stack/module-7/part4.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">4. Project – Mini Blog App</a><a href="/mern-stack/module-7/part5.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">5. Performance Optimization</a><a href="/mern-stack/module-7/part6.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">6. Custom Hooks</a><a href="/mern-stack/module-7/part7.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">7. Working with External Libraries</a><a href="/mern-stack/module-7/part8.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">8. Project – Advanced Dashboard</a><a href="/mern-stack/module-7/part9.html" class="px-2.5 py-1 rounded-full border text-xs bg-white text-slate-700 border-sky-200 hover:border-blue-500">9. Final Integration Project – React Portfolio Website</a></div>
+    </details>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">1. Prop Drilling Problem</h3>
+<p class="text-base text-slate-700 leading-relaxed">Prop drilling happens when data is passed from a top-level component to many nested child components that do not directly need the data.</p>
+<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-sm text-slate-800 my-2"><strong>Example problem:</strong></div>
+<p class="text-base text-slate-700 leading-relaxed">Parent → Child A → Child B → Child C
+Only Child C needs the data, but all components in the chain must pass it down.</p>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Example of prop drilling:</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function App() {
+return &lt;Parent name=&quot;Praneeth&quot; /&gt;;
+}
+function Parent({ name }) {
+return &lt;ChildA name={name} /&gt;;
+}
+function ChildA({ name }) {
+return &lt;ChildB name={name} /&gt;;
+}
+function ChildB({ name }) {
+return &lt;ChildC name={name} /&gt;;
+}
+function ChildC({ name }) {
+return &lt;p&gt;User: {name}&lt;/p&gt;;
+}</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">This becomes difficult to manage in larger applications.</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">2. useContext (Context API)</h3>
+<p class="text-base text-slate-700 leading-relaxed">Context API solves the prop drilling problem.</p>
+<p class="text-base text-slate-700 leading-relaxed">It allows:</p>
+<p class="text-base text-slate-700 leading-relaxed">Sharing data across multiple components</p>
+<p class="text-base text-slate-700 leading-relaxed">Without passing props manually</p>
+<p class="text-base text-slate-700 leading-relaxed">Accessing values directly anywhere in the component tree</p>
+<p class="text-base text-slate-700 leading-relaxed">Components can access global values using:</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">const value = useContext(MyContext);</pre></div>
+<p class="text-base text-slate-700 leading-relaxed">Context API consists of:</p>
+<p class="text-base text-slate-700 leading-relaxed">Creating a context</p>
+<p class="text-base text-slate-700 leading-relaxed">Providing the context value</p>
+<p class="text-base text-slate-700 leading-relaxed">Consuming the value inside any component</p>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">3. Creating and Using Global Context</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 1: Create Context</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { createContext } from &quot;react&quot;;
+export const UserContext = createContext();</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 2: Create a Provider Component</h4>
+<p class="text-base text-slate-700 leading-relaxed">A Provider wraps the components that need access to the shared value.</p>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">function UserProvider({ children }) {
+const user = { name: &quot;Praneeth&quot;, role: &quot;Developer&quot; };
+return (
+&lt;UserContext.Provider value={user}&gt;
+{children}
+&lt;/UserContext.Provider&gt;
+);
+}
+export default UserProvider;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 3: Wrap App with Provider</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import UserProvider from &quot;./UserProvider&quot;;
+function App() {
+return (
+&lt;UserProvider&gt;
+&lt;Home /&gt;
+&lt;/UserProvider&gt;
+);
+}
+export default App;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Step 4: Use Context in Any Component</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useContext } from &quot;react&quot;;
+import { UserContext } from &quot;./UserProvider&quot;;
+function Home() {
+const user = useContext(UserContext);
+return (
+&lt;div&gt;
+&lt;h2&gt;User Info&lt;/h2&gt;
+&lt;p&gt;Name: {user.name}&lt;/p&gt;
+&lt;p&gt;Role: {user.role}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default Home;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">Final Example Using All Concepts (Prop Drilling → Context API Solution)</h3>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">Folder Structure</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">src/
+├── context/
+│     └── UserContext.jsx
+├── components/
+│     ├── Dashboard.jsx
+│     └── Profile.jsx
+└── App.jsx</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">1. UserContext.jsx (Global Context)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { createContext, useState } from &quot;react&quot;;
+export const UserContext = createContext();
+function UserProvider({ children }) {
+const [user] = useState({
+name: &quot;Praneeth&quot;,
+email: &quot;praneeth@example.com&quot;
+});
+return (
+&lt;UserContext.Provider value={user}&gt;
+{children}
+&lt;/UserContext.Provider&gt;
+);
+}
+export default UserProvider;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">2. Dashboard.jsx (Parent Component)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Profile from &quot;./Profile&quot;;
+function Dashboard() {
+return (
+&lt;div&gt;
+&lt;h1&gt;Dashboard&lt;/h1&gt;
+&lt;Profile /&gt;
+&lt;/div&gt;
+);
+}
+export default Dashboard;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">3. Profile.jsx (Accessing Global Context)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import { useContext } from &quot;react&quot;;
+import { UserContext } from &quot;../context/UserContext&quot;;
+function Profile() {
+const user = useContext(UserContext);
+return (
+&lt;div&gt;
+&lt;h2&gt;Profile Section&lt;/h2&gt;
+&lt;p&gt;Name: {user.name}&lt;/p&gt;
+&lt;p&gt;Email: {user.email}&lt;/p&gt;
+&lt;/div&gt;
+);
+}
+export default Profile;</pre></div>
+<h4 class="text-base font-bold text-blue-900 mt-3 mb-1">4. App.jsx (Wrap Everything in Provider)</h4>
+<div class="rounded-xl border border-slate-200 overflow-hidden my-3"><pre class="p-4 bg-slate-900 text-slate-100 font-mono text-sm overflow-x-auto leading-relaxed">import Dashboard from &quot;./components/Dashboard&quot;;
+import UserProvider from &quot;./context/UserContext&quot;;
+function App() {
+return (
+&lt;UserProvider&gt;
+&lt;Dashboard /&gt;
+&lt;/UserProvider&gt;
+);
+}
+export default App;</pre></div>
+<h3 class="text-lg font-extrabold text-slate-900 mt-5 mb-2 border-b border-slate-100 pb-1.5">What Students Learn in This Unit</h3>
+<p class="text-base text-slate-700 leading-relaxed">By completing this unit, students understand:</p>
+<p class="text-base text-slate-700 leading-relaxed">The prop drilling problem and why it becomes difficult to maintain</p>
+<p class="text-base text-slate-700 leading-relaxed">How useContext eliminates unnecessary prop passing</p>
+<p class="text-base text-slate-700 leading-relaxed">How to build global state using Context API</p>
+<p class="text-base text-slate-700 leading-relaxed">How to provide and consume global context across components</p>
+    </section>
+
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="/mern-stack/module-7/part2.html" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold text-center">&larr; Prev: Part 2</a>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <a href="/mern-stack/module-7/all.html" class="px-4 py-2.5 rounded-lg border border-brand-300 text-brand-800 hover:bg-brand-50 text-sm font-semibold text-center">Module 07 Master View</a>
+        <a href="/mern-stack/module-7/part4.html" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm">Next: Part 4 &rarr;</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-5 text-sm text-slate-500 text-center">
+    Brainovision Solutions India Pvt. Ltd. &bull; Full Stack Web Development with MERN &bull; Module 07 Part 3
+  </footer>
+  
+</body>
+</html>
